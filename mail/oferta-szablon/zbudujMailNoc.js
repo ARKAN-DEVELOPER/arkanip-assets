@@ -1,4 +1,4 @@
-// Runda 16 (29.11.2026, Arek): d.wstepPrzyPodpisie — wstęp handlowca nie pod tytułem, tylko nad „Z wyrazami szacunku”; d.konfigTytul. Runda 13 (29.11.2026, Arek): tytuły w dwóch linijkach przy SW; d.modulyStyl 'opis' (nowe krótkie teksty łamane ręcznie) albo 'nazwa' (obraz + sama nazwa modułu). Runda 12 (29.11.2026): d.srodekModuly / d.srodekWszystko — wyśrodkowany tekst (karty modułów i nagłówek sekcji / cały mail). Runda 11 (29.11.2026, Arek po TEST 2): obrazy strat statyczne, dół kart strat wyśrodkowany, karty modułów równej wysokości, ścieżka klienta 1–7
+// Runda 17 (29.11.2026, Arek): d.pakiet 'standard' | 'medium' | 'rozwoj' — konfiguracja jako pakiet (schodki + kafle w grupach), „Co to zatrzyma” tylko dla strat zatrzymywanych przez pakiet. Runda 16 (29.11.2026, Arek): d.wstepPrzyPodpisie — wstęp handlowca nie pod tytułem, tylko nad „Z wyrazami szacunku”; d.konfigTytul. Runda 13 (29.11.2026, Arek): tytuły w dwóch linijkach przy SW; d.modulyStyl 'opis' (nowe krótkie teksty łamane ręcznie) albo 'nazwa' (obraz + sama nazwa modułu). Runda 12 (29.11.2026): d.srodekModuly / d.srodekWszystko — wyśrodkowany tekst (karty modułów i nagłówek sekcji / cały mail). Runda 11 (29.11.2026, Arek po TEST 2): obrazy strat statyczne, dół kart strat wyśrodkowany, karty modułów równej wysokości, ścieżka klienta 1–7
 // (konsultacja, umowa, protokół konfiguracyjny, baza wiedzy, wdrożenie techniczne, testy, aktywacja), przycisk wyśrodkowany, telefon/e-mail jako własne linki,
 // numery w stopce bez auto-linków. Runda 8 (27.11.2026): konfiguracja = karty modułów jak na arkanip.pl (scena + działanie + zdanie), „Jak zaczynamy” = J2 „28 dni” (wybór Arka).
 // Runda 5 (27.11.2026, Arek: „popraw cztery kroki, asystentów / www / komunikację / wsparcie, w »Co to zatrzyma« ładniejsze animacje”):
@@ -24,7 +24,7 @@ function zbudujMailNoc(d) {
   // Obiekty 2D: stałe grafiki w stylu kart arkanip.pl (JPG na tle Noc). W mailu jako załączniki cid (klucze mail_noc_o_*), w podglądzie z d.obiekty.
   const OBIEKTY = { nieodebrane: 's_nieodebrane', czat: 's_czat', pusteFotele: 's_pusteFotele', uspionaKartoteka: 's_uspionaKartoteka' }; // runda 11: obrazy statyczne (GIF-y w Gmailu ścinały)
   const cidObj = [];
-  const obr = (n) => { const ext = /\.gif$/.test(n) ? '.gif' : '.jpg'; n = n.replace(/\.gif$/, ''); const k = /^(o2_|ik_|a_|b_|s_|j[0-9]|kroki|m_)/.test(n) ? n : 'o_' + n; if (d.obiekty) return d.obiekty + k + ext; if (cidObj.indexOf(k) < 0) cidObj.push(k); return 'cid:' + k; };
+  const obr = (n) => { const ext = /\.gif$/.test(n) ? '.gif' : '.jpg'; n = n.replace(/\.gif$/, ''); const k = /^(o2_|ik_|a_|b_|s_|p_|j[0-9]|kroki|m_)/.test(n) ? n : 'o_' + n; if (d.obiekty) return d.obiekty + k + ext; if (cidObj.indexOf(k) < 0) cidObj.push(k); return 'cid:' + k; };
   const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const lb = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;');
   const zl = (n) => lb(n) + '&nbsp;zł';
@@ -54,6 +54,15 @@ function zbudujMailNoc(d) {
     + (pr < 100 ? '<td style="padding:0 0 0 ' + (pr > 0 ? '3px' : '0') + ';"><div style="height:' + h + 'px;line-height:' + h + 'px;font-size:0;border-radius:' + (h / 2) + 'px;background-color:' + TOR + ';background-image:linear-gradient(' + TOR + ',' + TOR + ');">&nbsp;</div></td>' : '')
     + '</tr></table>'; };
 
+  // Runda 17 (29.11.2026, Arek): pakiety narastająco — STANDARD, MEDIUM (= Standard + Medium), ROZWÓJ (= Standard + Medium + Rozwój).
+  const PAKIETY = [
+    ['standard', 'Standard', ['asystent_glosowy', 'sms_potwierdzenia', 'sms_obecnosc', 'sms_przypomnienia']],
+    ['medium', 'Medium', ['asystent_tekstowy', 'chatbot', 'reputacja']],
+    ['rozwoj', 'Rozwój', ['opinie', 'reaktywacja', 'booking']]
+  ];
+  const pakIdx = PAKIETY.findIndex(p => p[0] === d.pakiet);
+  const wPakiecie = pakIdx < 0 ? null : [].concat(...PAKIETY.slice(0, pakIdx + 1).map(p => p[2]));
+  const STRATA_MODUL = { nieodebrane: 'asystent_glosowy', pusteFotele: 'sms_obecnosc', uspionaKartoteka: 'reaktywacja', czat: 'asystent_tekstowy' };
   const H = [];
   const R = '20px';
   H.push(obraz(OBRAZY + 'naglowek-noc.jpg', 260, 'ARKANIP — Wirtualna Recepcja dla Stomatologii', R + ' ' + R + ' 0 0', 'https://arkanip.pl'));
@@ -76,6 +85,7 @@ function zbudujMailNoc(d) {
 
   // 2. Rachunek (jak kalkulator na arkanip.pl): niebieska karta, źródła strat w wierszach, suma i to, co wraca
   const zr = d.bole.slice().sort((a, b) => b.kwota - a.kwota);
+  const zrStop = wPakiecie ? zr.filter(x => !STRATA_MODUL[x.klucz] || wPakiecie.indexOf(STRATA_MODUL[x.klucz]) >= 0) : zr;
   const pr = d.strata > 0 ? d.odzysk * 100 / d.strata : 0;
   const RB = '#1B3BD4';
   const wierszR = (t, k, mocny) => '<tr><td style="padding:7px 0;font-family:' + F + ';font-size:14px;line-height:1.35;font-weight:' + (mocny ? 700 : 500) + ';color:' + (mocny ? W : W8) + ';">' + chron(t) + '</td><td align="right" style="padding:7px 0 7px 12px;font-family:' + F + ';font-size:14px;line-height:1.35;font-weight:700;color:' + W + ';white-space:nowrap;">' + chron(k) + '</td></tr>';
@@ -94,9 +104,9 @@ function zbudujMailNoc(d) {
   // 3. Co to zatrzyma — runda 9 (Arek: „zdjęcia z »Co to zatrzyma« nie pasują do R8, przygotuj coś naprawdę dobrego”): karta w języku kart modułów,
   // na całą szerokość. U góry animacja PRZED → PO (b_<klucz>.gif, 504×230: problem z czerwoną pigułką, kula ARKANIP, rozwiązanie, licznik po prawej),
   // pod nią nazwa straty, kwota i moduł. Pierwsza klatka = stan po (Outlook). UCHYLONE: małe karty z plakietką obok tekstu (rundy 3–6).
-  if (zr.length) {
+  if (zrStop.length) {
     H.push(wiersz(etyk('CO TO ZATRZYMA', false, true) + tytul('Każdą z&nbsp;tych strat' + (SW ? '<br>' : ' ') + 'zatrzymuje konkretny moduł', false, true), '44px ' + P + ' 0'));
-    zr.forEach((x, i) => {
+    zrStop.forEach((x, i) => {
       const ob = OBIEKTY[x.klucz] ? obr(OBIEKTY[x.klucz]) : '';
       H.push(wiersz('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + KAF + '" style="' + tlo(KAF) + 'border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);">'
         + (ob ? '<tr><td style="padding:0;line-height:0;font-size:0;"><img src="' + esc(ob) + '" width="504" alt="" style="display:block;border:0;width:100%;height:auto;border-radius:18px 18px 0 0;"></td></tr>' : '')
@@ -140,6 +150,24 @@ function zbudujMailNoc(d) {
   if (d.konfigObraz && kartyM.length) { // podgląd wariantów K4 / K5 / K6 (obraz zamiast kart)
     H.push(wiersz(etyk('PAŃSTWA KONFIGURACJA · ' + kartyM.length + ' ' + odm(kartyM.length, 'MODUŁ', 'MODUŁY', 'MODUŁÓW'), SM, !!HA) + tytul(d.konfigTytul || ('Pracuje za recepcję' + (SW ? '<br>' : ' ') + 'całą dobę, 7&nbsp;dni w&nbsp;tygodniu'), SM, !!HA) + chron('<div style="' + (HA ? tn() : ta(SM)) + 'padding-top:6px;font-size:14px;line-height:1.5;font-weight:500;color:' + W6 + ';">' + (d.model === 2 ? 'Model II · z&nbsp;integracją z&nbsp;systemem kliniki' : 'Model I · bez integracji z&nbsp;systemem kliniki') + '</div>'), '44px ' + P + ' 0'));
     H.push(wiersz('<img src="' + esc(d.konfigObraz) + '" width="504" alt="' + esc(kartyM.map(m => m.nazwa).join(', ')) + '" style="display:block;border:0;outline:none;width:100%;max-width:504px;height:auto;">', '16px ' + P + ' 0'));
+  } else if (wPakiecie) {
+    // Runda 17: konfiguracja jako PAKIET — schodki Standard / Medium / Rozwój (obraz p_<pakiet>), pod nimi kafle obraz + nazwa w grupach pakietów
+    const nazwaM = {}; d.moduly.forEach(m => { nazwaM[m.klucz] = m.nazwa; });
+    const domyslne = { asystent_glosowy: 'Asystent Głosowy', asystent_tekstowy: 'Asystent Tekstowy', chatbot: 'Webchat', booking: 'Booking Page', sms_potwierdzenia: 'Potwierdzenie rezerwacji', sms_obecnosc: 'Potwierdzenie obecności', sms_przypomnienia: 'Przypomnienie o wizycie', reputacja: 'Tarcza Reputacji', opinie: 'Asystent Opinii', reaktywacja: 'Reaktywacja Pacjenta' };
+    const kafelP = (k) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + KAF + '" style="' + tlo(KAF) + 'border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);"><tr><td style="padding:0;line-height:0;font-size:0;">'
+      + '<img src="' + esc(obr('m_' + k)) + '" width="242" alt="" style="display:block;border:0;width:100%;height:auto;border-radius:18px 18px 0 0;"></td></tr>'
+      + '<tr><td class="mn" align="center" height="24" valign="middle" style="text-align:center;height:24px;padding:12px 10px 14px;font-family:' + F + ';vertical-align:middle;">' + chron('<div class="mt" style="text-align:center;font-size:16px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:' + W + ';">' + esc(nazwaM[k] || domyslne[k]) + '</div>') + '</td></tr></table>';
+    const siatka = (lista) => { let rz = ''; for (let i = 0; i < lista.length; i += 2) { const para = lista.slice(i, i + 2);
+      rz += para.length === 2 ? '<tr>' + para.map((k, j) => '<td width="50%" valign="top" style="padding:' + (i ? '10px' : '0') + ' ' + (j ? '0 0 5px' : '5px 0 0') + ';">' + kafelP(k) + '</td>').join('') + '</tr>'
+        : '<tr><td colspan="2" align="center" style="padding:' + (i ? '10px' : '0') + ' 0 0;"><table role="presentation" width="50%" cellpadding="0" cellspacing="0" border="0" align="center" style="width:50%;"><tr><td style="padding:0 2.5px;">' + kafelP(para[0]) + '</td></tr></table></td></tr>'; }
+      return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rz + '</table>'; };
+    const ile = wPakiecie.length, nazwaPak = PAKIETY[pakIdx][1];
+    H.push(wiersz(etyk('PAŃSTWA PAKIET · ' + nazwaPak.toUpperCase() + ' · ' + ile + ' ' + odm(ile, 'MODUŁ', 'MODUŁY', 'MODUŁÓW'), SM, !!HA) + tytul(d.konfigTytul || ('Pracuje za recepcję' + (SW ? '<br>' : ' ') + 'całą dobę, 7&nbsp;dni w&nbsp;tygodniu'), SM, !!HA) + chron('<div style="' + (HA ? tn() : ta(SM)) + 'padding-top:6px;font-size:14px;line-height:1.5;font-weight:500;color:' + W6 + ';">' + (d.model === 2 ? 'Model II · z&nbsp;integracją z&nbsp;systemem kliniki' : 'Model I · bez integracji z&nbsp;systemem kliniki') + '</div>'), '44px ' + P + ' 0'));
+    H.push(wiersz('<img src="' + esc(obr('p_' + d.pakiet)) + '" width="504" alt="Pakiety ARKANIP: Standard (4 moduły), Medium (7 modułów), Rozwój (10 modułów). Państwa pakiet: ' + nazwaPak + '." style="display:block;border:0;outline:none;width:100%;max-width:504px;height:auto;">', '18px ' + P + ' 0'));
+    PAKIETY.slice(0, pakIdx + 1).forEach((p, i) => {
+      H.push(wiersz(chron('<div style="text-align:center;font-size:11.5px;line-height:1.3;font-weight:700;letter-spacing:.1em;color:' + JASNY + ';">' + (i === 0 ? 'PAKIET STANDARD' : 'DOCHODZI W PAKIECIE ' + p[1].toUpperCase()) + '</div>'), (i ? '26px ' : '22px ') + P + ' 0'));
+      H.push(wiersz(siatka(p[2]), '12px ' + P + ' 0'));
+    });
   } else if (kartyM.length) {
     const kartaOpis = (m) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + KAF + '" style="' + tlo(KAF) + 'border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);"><tr><td style="padding:0;line-height:0;font-size:0;">'
       + '<img src="' + esc(obr('m_' + m.klucz)) + '" width="242" alt="" style="display:block;border:0;width:100%;height:auto;border-radius:18px 18px 0 0;"></td></tr>'
@@ -246,8 +274,9 @@ function zbudujMailNoc(d) {
   const T = [];
   T.push(d.klinika + ' traci rocznie ' + zt(d.strata) + '. Z ARKANIP może z tego wrócić ok. ' + zt(d.odzysk) + '.', '');
   (wstep.length ? wstep : ['Dziękujemy za spotkanie. Oto, co razem policzyliśmy.']).forEach(x => T.push(x, ''));
-  if (zr.length) { T.push('SKĄD STRATA I CO JĄ ZATRZYMA'); zr.forEach(x => T.push('- ' + x.tytul + ': ' + zt(x.kwota) + (x.opis ? '. ' + x.opis : '') + (x.modul ? ' → ' + x.modul.nazwa + ' ' + x.modul.zdanie : ''))); T.push(''); }
-  if (kartyM.length) { T.push('PAŃSTWA KONFIGURACJA (' + (d.model === 2 ? 'Model II, z integracją z systemem kliniki' : 'Model I, bez integracji z systemem kliniki') + ')'); kartyM.forEach(m => T.push('- ' + m.nazwa + ': ' + MOD[m.klucz][0].replace(/&nbsp;/g, ' ') + '. ' + MOD[m.klucz][1].replace(/&nbsp;/g, ' '))); T.push(''); }
+  if (zrStop.length) { T.push('SKĄD STRATA I CO JĄ ZATRZYMA'); zrStop.forEach(x => T.push('- ' + x.tytul + ': ' + zt(x.kwota) + (x.opis ? '. ' + x.opis : '') + (x.modul ? ' → ' + x.modul.nazwa + ' ' + x.modul.zdanie : ''))); T.push(''); }
+  if (wPakiecie) { T.push('PAŃSTWA PAKIET: ' + PAKIETY[pakIdx][1].toUpperCase() + ' (' + (d.model === 2 ? 'Model II, z integracją z systemem kliniki' : 'Model I, bez integracji z systemem kliniki') + ')'); PAKIETY.slice(0, pakIdx + 1).forEach((p, i) => T.push((i ? 'Dochodzi w pakiecie ' + p[1] : 'Pakiet Standard') + ': ' + p[2].map(k => (d.moduly.find(m => m.klucz === k) || {}).nazwa || k).join(', '))); T.push(''); }
+  else if (kartyM.length) { T.push('PAŃSTWA KONFIGURACJA (' + (d.model === 2 ? 'Model II, z integracją z systemem kliniki' : 'Model I, bez integracji z systemem kliniki') + ')'); kartyM.forEach(m => T.push('- ' + m.nazwa + ': ' + MOD[m.klucz][0].replace(/&nbsp;/g, ' ') + '. ' + MOD[m.klucz][1].replace(/&nbsp;/g, ' '))); T.push(''); }
   T.push('OFERTA', 'Abonament: ' + zt(o.abonament) + ' netto miesięcznie', 'Wdrożenie: ' + zt(o.wdrozenie) + ' netto, jednorazowo');
   if (pule.length) T.push('W abonamencie co miesiąc: ' + pule.map(x => x[0] + ' ' + x[1]).join(', ').replace(/&nbsp;/g, ' ') + '.');
   T.push('', 'JAK ZACZYNAMY (aktywacja do 28 dni)', '1. Umowa — teraz, podpis online, bez wychodzenia z kliniki', '2. Spotkanie konfiguracyjne — z opiekunem ARKANIP', '3. Wdrożenie', '4. Testy', '5. Aktywacja i szkolenie');

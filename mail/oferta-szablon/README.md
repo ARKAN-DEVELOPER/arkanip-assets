@@ -29,6 +29,12 @@ wstepPrzyPodpisie: true, dataKonsultacji: <data spotkania>, kartaAbonamentu: 'ci
 9. Wstęp handlowca (z panelu) nad „Z wyrazami szacunku”, podpis handlowca na środku (inicjały/zdjęcie nad nazwiskiem, „Zadzwonię …”, telefon i e-mail jako białe linki).
 10. Stopka (adres Korfantego 141B, KRS/NIP/REGON bez auto-linków, sąd, kapitał), ikony, horyzont.
 
+## Pakiety (runda 17, 29.11.2026) — TEST 11
+- `d.pakiet`: 'standard' | 'medium' | 'rozwoj' (narastająco). Standard = Asystent Głosowy, Potwierdzenie rezerwacji, Potwierdzenie obecności, Przypomnienie o wizycie; Medium = + Asystent Tekstowy, Webchat, Tarcza Reputacji; Rozwój = + Asystent Opinii, Reaktywacja Pacjenta, Booking Page.
+- Sekcja: „PAŃSTWA PAKIET · <NAZWA> · N MODUŁÓW” / tytuł konfiguracji / Model; schodki Standard–Medium–Rozwój z wybranym pakietem (`p_<pakiet>.jpg`, źródło `pakiety.html`); kafle obraz + nazwa w grupach „PAKIET STANDARD” / „DOCHODZI W PAKIECIE …” (nieparzysty ostatni kafel na środku).
+- „Co to zatrzyma” pokazuje tylko straty zatrzymywane przez pakiet (np. bez Reaktywacji karta „Uśpiona kartoteka” znika; w rachunku strata zostaje).
+- TEST 11 wysłany z obrazami z serwera (bez cid): assets 80f09ba mail/oferta-r17/mail_<pakiet>.html.
+
 ## Zasady, które zostają
 - Tryb ciemny Gmaila: w osłonie gm-s/gm-d tylko neutralny biały/szary tekst; kolorowe tła (pigułki, przyciski, paski) poza osłoną jako background-image gradient.
 - Obrazy 2× (karta 2,5×), bez animacji (GIF-y w Gmailu ścinały).
