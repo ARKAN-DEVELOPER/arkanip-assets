@@ -1,0 +1,36 @@
+# Mail oferty „Noc” — szablon zatwierdzony (29.11.2026)
+
+Arek, 29.11: „Ten test dziewiąty, podsumowanie konsultacji — to jest to.” Wzór = **TEST 9** (wysłany 29.11, Resend przez TMP Iybedh5eNU4fx2Ax).
+
+## Gdzie co leży
+| Co | Gdzie |
+|---|---|
+| Builder | `mail/oferta-szablon/zbudujMailNoc.js` w tym repo (kopia `oferta_noc16.js`, funkcja `zbudujMailNoc(d)` → `{ html, text, cid }`) |
+| HTML + obrazy wzoru | repo `ARKAN-DEVELOPER/arkanip-assets`, commit `cd6d13f`, `mail/oferta-r16/` (`mail.html` z cid, `mail_zdalne.html` z obrazami z serwera — commit `07ac034`) |
+| Źródła obrazów | `k2-noc-2611/oferta-noc/obiekty/`: `moduly.html` (m_*), `anim2.html` → `s_*` (stan końcowy, statyczne), `karta3d.html`, `start5.html` (#v4b → `j4b`) |
+
+## Ustawienia wzoru (parametry `d`)
+```
+srodekWszystko: true, naglowki: 'prawo', modulyStyl: 'nazwa',
+krokiObraz: 'j4b', krokiTytul: 'Od umowy do aktywacji',
+konfigTytul: 'Pracuje za recepcję całą dobę,<br>w&nbsp;weekendy i&nbsp;w&nbsp;święta',
+wstepPrzyPodpisie: true, dataKonsultacji: <data spotkania>, kartaAbonamentu: 'cid'
+```
+
+## Układ (od góry)
+1. Nagłówek Noc (obraz).
+2. Do prawej: „PODSUMOWANIE KONSULTACJI” / nazwa kliniki (biała, 19 px) / data · doradca, ARKANIP; 4 kreski; „Tyle może wrócić / do Państwa kliniki” (bez tekstu pod spodem).
+3. Karta „Rachunek strat” (na środku, kula nad tekstem).
+4. Do prawej: „CO TO ZATRZYMA” / „Każdą z tych strat / zatrzymuje konkretny moduł”; karty strat: obraz statyczny + nazwa, kwota „rocznie”, pigułka modułu (na środku).
+5. Do prawej: „PAŃSTWA KONFIGURACJA · N MODUŁÓW” / tytuł konfiguracji / „Model I|II …”; kafle 2 kolumny (także na telefonie): obraz + nazwa modułu.
+6. Na środku: „OFERTA” / „Abonament dla Państwa kliniki” + karta 3D (render per mail, zapas: karta HTML).
+7. Na środku: „JAK ZACZYNAMY” / „Od umowy do aktywacji” + j4b: Teraz: Umowa → Spotkanie konfiguracyjne (z opiekunem) → Wdrożenie → Testy → Aktywacja i szkolenie (do 28 dni).
+8. Przycisk „Sprawdź warunki współpracy” + „Wzór umowy i warunki w jednym miejscu. / Nic Państwa nie zobowiązuje.”
+9. Wstęp handlowca (z panelu) nad „Z wyrazami szacunku”, podpis handlowca na środku (inicjały/zdjęcie nad nazwiskiem, „Zadzwonię …”, telefon i e-mail jako białe linki).
+10. Stopka (adres Korfantego 141B, KRS/NIP/REGON bez auto-linków, sąd, kapitał), ikony, horyzont.
+
+## Zasady, które zostają
+- Tryb ciemny Gmaila: w osłonie gm-s/gm-d tylko neutralny biały/szary tekst; kolorowe tła (pigułki, przyciski, paski) poza osłoną jako background-image gradient.
+- Obrazy 2× (karta 2,5×), bez animacji (GIF-y w Gmailu ścinały).
+- Wysyłka: HTML i obrazy z repo przypiętego do commita, nic przepisywanego ręcznie; TMP sprawdza bajty, cid ↔ załączniki, brak @import, tekst ≥ 500 znaków.
+- Do sprawdzenia przy wdrożeniu: pusty ciemny pas pod mailem w Gmailu iOS. TEST 10 = TEST 9 z obrazami z serwera zamiast załączników cid — jeśli tam pasa nie ma, przyczyną są załączniki inline (a szablon idzie z obrazami z serwera; minus: Thunderbird pyta o zdalną treść).

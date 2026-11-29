@@ -1,0 +1,94 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="wspolne.css"><style>
+/* scena w języku kart modułów (runda 8): niebieski gradient + siatka, ciemne szkło; 504 × 230 */
+.s{width:504px;height:230px;position:relative;overflow:hidden;
+ background:radial-gradient(70% 90% at 75% 0%,rgba(91,134,255,.5),rgba(91,134,255,0) 60%),linear-gradient(160deg,#22339A 0%,#16226F 55%,#0F1858 100%)}
+.s:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/18px 18px;pointer-events:none}
+.c{position:absolute;border-radius:14px;background:rgba(10,18,70,.74);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 14px 30px rgba(0,4,40,.5);color:#fff;padding:10px 11px;font-size:11px;line-height:1.35;font-weight:500}
+.et{font-size:8.5px;font-weight:700;letter-spacing:.07em;color:#9FB8FF;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.r{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.07);margin-top:5px;font-size:10.5px;font-weight:600;position:relative}
+.av{width:20px;height:20px;border-radius:50%;background:rgba(143,176,255,.2);color:#CFDBFF;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.t2{font-size:8.5px;color:rgba(255,255,255,.6);font-weight:500}
+.pgw{margin-left:auto;position:relative;width:82px;height:18px;flex:none}
+.pg{position:absolute;right:0;top:0;font-size:8.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ok{background:linear-gradient(180deg,#4A76FF,#2453F0);color:#fff;box-shadow:0 3px 10px rgba(61,107,255,.5)}.lt{background:rgba(143,176,255,.18);color:#C9D7FF}.zl{background:rgba(255,120,110,.18);color:#FFB3AC}
+.licz{position:absolute;right:22px;top:22px;width:150px;text-align:right;color:#fff}
+.licz .e{font-size:8.5px;font-weight:700;letter-spacing:.08em;color:#9FB8FF}
+.licz .w{position:relative;height:40px;margin-top:4px}.licz .w div{position:absolute;right:0;top:0;font-size:32px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.licz .p{position:relative;height:14px;margin-top:2px}.licz .p div{position:absolute;right:0;top:0;font-size:10px;font-weight:600;color:rgba(255,255,255,.65);white-space:nowrap}
+.kula{border-radius:50%;background:url(ball-384.webp) center/cover}
+.fala{position:absolute;border-radius:50%;border:2px solid rgba(143,176,255,.7)}
+.bb{max-width:170px;padding:6px 9px;border-radius:12px;font-size:10px;line-height:1.35;font-weight:500;margin-top:5px}
+.bp{background:rgba(255,255,255,.12);border-bottom-left-radius:3px}.ba{background:linear-gradient(180deg,#4A76FF,#2453F0);border-bottom-right-radius:3px;margin-left:auto}
+@keyframes wej{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes zn{from{opacity:1}to{opacity:0}}
+@keyframes poj{from{opacity:0}to{opacity:1}}
+@keyframes fala{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes jedz{from{transform:translateX(0)}to{transform:translateX(var(--d))}}
+@keyframes szary{from{filter:none;opacity:1}to{filter:saturate(.3);opacity:.55}}
+.a{opacity:0;animation:wej .45s cubic-bezier(.2,.8,.2,1) forwards}
+.p{opacity:0;animation:pop .4s cubic-bezier(.2,.8,.2,1) forwards}
+</style>
+
+<!-- 1 TELEFONY: 3 nieodebrane → kula odbiera → 3 umówione; licznik 3 nieodebrane → +3 wizyty -->
+<div class="s" id="b_nieodebrane">
+ <div class="c" style="left:22px;top:22px;width:262px">
+  <div class="et"><div class="kula" style="width:13px;height:13px"></div>POŁĄCZENIA · WTOREK</div>
+  <div class="r a" style="animation-delay:.1s"><div class="av">AK</div><div>+48 491 *** 214<div class="t2">21:38 · po godzinach</div></div><div class="pgw"><div class="pg zl" style="animation:zn .2s 1.9s forwards">Nieodebrane</div><div class="pg ok p" style="animation-delay:2s">Umówiono</div></div></div>
+  <div class="r a" style="animation-delay:.4s"><div class="av">MN</div><div>+48 492 *** 069<div class="t2">13:05 · linia zajęta</div></div><div class="pgw"><div class="pg zl" style="animation:zn .2s 2.4s forwards">Nieodebrane</div><div class="pg ok p" style="animation-delay:2.5s">Umówiono</div></div></div>
+  <div class="r a" style="animation-delay:.7s"><div class="av">PW</div><div>+48 493 *** 557<div class="t2">7:52 · przed otwarciem</div></div><div class="pgw"><div class="pg zl" style="animation:zn .2s 2.9s forwards">Nieodebrane</div><div class="pg ok p" style="animation-delay:3s">Umówiono</div></div></div>
+ </div>
+ <div class="kula p" style="position:absolute;left:300px;top:96px;width:46px;height:46px;animation-delay:1.3s;box-shadow:0 0 22px rgba(74,118,255,.8)"></div>
+ <div class="fala" style="left:300px;top:96px;width:42px;height:42px;opacity:0;animation:fala 1s 1.5s forwards"></div>
+ <div class="licz"><div class="e">DZIŚ W KLINICE</div>
+  <div class="w"><div style="animation:zn .25s 3.2s forwards">3</div><div style="opacity:0;animation:pop .4s 3.3s forwards">+3</div></div>
+  <div class="p"><div style="animation:zn .25s 3.2s forwards">nieodebrane połączenia</div><div style="opacity:0;animation:poj .3s 3.3s forwards;color:#C9D7FF">nowe wizyty w kalendarzu</div></div></div>
+</div>
+
+<!-- 2 WIADOMOŚCI: pytania bez odpowiedzi → ARKANIP odpisuje → wizyta -->
+<div class="s" id="b_czat">
+ <div class="c" style="left:22px;top:22px;width:270px;height:150px">
+  <div class="et"><img src="ms.webp" style="width:12px;height:12px;border-radius:4px"><img src="ig.webp" style="width:12px;height:12px;border-radius:4px"><img src="wa.webp" style="width:12px;height:12px;border-radius:4px">WIADOMOŚCI · NIEDZIELA</div>
+  <div class="bb bp a" style="animation-delay:.1s">Czy jest wolny termin w sobotę?</div>
+  <div style="position:relative;height:40px">
+   <div class="t2 a" style="position:absolute;left:2px;top:6px;animation:wej .3s .6s forwards,zn .2s 1.8s forwards">bez odpowiedzi od 22:14</div>
+   <div class="bb ba a" style="position:absolute;right:0;top:0;animation-delay:1.9s">Tak, sobota 10:30. Zapisać Panią na przegląd?</div></div>
+  <div class="bb bp a" style="max-width:96px;animation-delay:2.7s">Tak, poproszę</div>
+ </div>
+ <div class="kula p" style="position:absolute;left:306px;top:90px;width:46px;height:46px;animation-delay:1.3s;box-shadow:0 0 22px rgba(74,118,255,.8)"></div>
+ <div class="fala" style="left:306px;top:90px;width:42px;height:42px;opacity:0;animation:fala 1s 1.5s forwards"></div>
+ <div class="licz"><div class="e">ODPOWIEDŹ</div>
+  <div class="w"><div style="animation:zn .25s 3s forwards">10 h</div><div style="opacity:0;animation:pop .4s 3.1s forwards">8 s</div></div>
+  <div class="p"><div style="animation:zn .25s 3s forwards">czekania na recepcję</div><div style="opacity:0;animation:poj .3s 3.1s forwards;color:#C9D7FF">wizyta w kalendarzu</div></div></div>
+</div>
+
+<!-- 3 PUSTE FOTELE: pusty fotel → SMS → pacjent z listy -->
+<div class="s" id="b_pusteFotele">
+ <div class="c" style="left:22px;top:22px;width:262px">
+  <div class="et">GRAFIK NA JUTRO · GABINET 1</div>
+  <div class="r"><b style="width:30px">9:00</b>Przegląd<div class="pgw"><div class="pg lt">Potwierdzona</div></div></div>
+  <div class="r" style="outline:0 solid #4A76FF;animation:poj 0s 2.4s forwards"><b style="width:30px">11:30</b>
+   <div style="position:relative;flex:1;height:24px"><div style="position:absolute;inset:0;animation:zn .25s 2.2s forwards">Pusty fotel<div class="t2">pacjent odwołał · NIE</div></div><div class="a" style="position:absolute;inset:0;animation-delay:2.3s">Przegląd<div class="t2">z listy oczekujących</div></div></div>
+   <div class="pgw"><div class="pg zl a" style="animation:wej .3s .4s forwards,zn .2s 2.2s forwards">Odwołana</div><div class="pg ok p" style="animation-delay:2.4s">Nowy pacjent</div></div></div>
+  <div class="r"><b style="width:30px">14:00</b>Higienizacja<div class="pgw"><div class="pg lt">Potwierdzona</div></div></div>
+ </div>
+ <div class="c a" style="left:302px;top:112px;width:176px;padding:8px 9px;animation-delay:1.1s"><div class="et" style="margin-bottom:2px">SMS · LISTA OCZEKUJĄCYCH</div>Zwolnił się termin jutro 11:30. Pasuje?</div>
+ <div class="c a" style="left:418px;top:168px;width:40px;padding:6px 9px;text-align:center;animation-delay:1.8s;background:linear-gradient(180deg,#4A76FF,#2453F0)">TAK</div>
+ <div class="licz"><div class="e">FOTEL 11:30</div>
+  <div class="w"><div style="animation:zn .25s 2.9s forwards;color:#FFB3AC">pusty</div><div style="opacity:0;animation:pop .4s 3s forwards">zajęty</div></div>
+  <div class="p"><div style="animation:zn .25s 2.9s forwards">strata wizyty</div><div style="opacity:0;animation:poj .3s 3s forwards;color:#C9D7FF">bez telefonu recepcji</div></div></div>
+</div>
+
+<!-- 4 KARTOTEKA: uśpieni pacjenci (szarzy) → SMS → wracają po kolei -->
+<div class="s" id="b_uspionaKartoteka">
+ <div class="c" style="left:22px;top:22px;width:262px">
+  <div class="et"><img src="sms.webp" style="width:12px;height:12px;border-radius:4px">KARTOTEKA · BEZ WIZYTY 12+ MIES.</div>
+  <div class="r"><div class="av">EK</div><div>Ewa K.<div class="t2">ostatnio 14 mies. temu</div></div><div class="pgw"><div class="pg lt" style="animation:zn .2s 1.2s forwards">Uśpiona</div><div class="pg ok p" style="animation-delay:1.3s">Wraca 12.12</div></div></div>
+  <div class="r"><div class="av">TM</div><div>Tomasz M.<div class="t2">ostatnio 18 mies. temu</div></div><div class="pgw"><div class="pg lt" style="animation:zn .2s 2s forwards">Uśpiony</div><div class="pg ok p" style="animation-delay:2.1s">Wraca 15.12</div></div></div>
+  <div class="r"><div class="av">JS</div><div>Julia S.<div class="t2">ostatnio 13 mies. temu</div></div><div class="pgw"><div class="pg lt" style="animation:zn .2s 2.8s forwards">Uśpiona</div><div class="pg ok p" style="animation-delay:2.9s">Wraca 18.12</div></div></div>
+ </div>
+ <div class="c a" style="left:300px;top:120px;width:150px;padding:8px 9px;animation-delay:.6s"><div class="et" style="margin-bottom:2px">SMS · REAKTYWACJA</div>Minął rok od przeglądu. Wolne: środa 16:00.</div>
+ <div class="licz"><div class="e">WRACA DO KLINIKI</div>
+  <div class="w"><div style="animation:zn .25s 3.2s forwards">0</div><div style="opacity:0;animation:pop .4s 3.3s forwards">3</div></div>
+  <div class="p"><div style="animation:zn .25s 3.2s forwards">pacjentów z kartoteki</div><div style="opacity:0;animation:poj .3s 3.3s forwards;color:#C9D7FF">pacjentów z kartoteki</div></div></div>
+</div>

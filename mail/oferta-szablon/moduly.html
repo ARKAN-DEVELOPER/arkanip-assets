@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="wspolne.css"><style>
+.s{width:240px;height:150px;position:relative;overflow:hidden;margin:0 10px 10px 0;display:inline-block;vertical-align:top;
+ background:radial-gradient(90% 80% at 70% 0%,rgba(91,134,255,.55),rgba(91,134,255,0) 60%),linear-gradient(160deg,#22339A 0%,#16226F 55%,#0F1858 100%)}
+.s:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/16px 16px;pointer-events:none}
+.c{position:absolute;border-radius:12px;background:rgba(10,18,70,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 10px 24px rgba(0,4,40,.45);color:#fff;padding:8px 9px;font-size:8.5px;line-height:1.35;font-weight:500}
+.et{font-size:7px;font-weight:700;letter-spacing:.06em;color:#9FB8FF;margin-bottom:3px}
+.r{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:7px;background:rgba(255,255,255,.07);margin-top:4px;font-size:8px;font-weight:600}
+.pg{margin-left:auto;font-size:7px;font-weight:700;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.ok{background:linear-gradient(180deg,#4A76FF,#2453F0);color:#fff}.lt{background:rgba(143,176,255,.18);color:#C9D7FF}.cz{background:rgba(255,170,90,.18);color:#FFC48A}
+.bb{position:absolute;max-width:130px;padding:6px 8px;border-radius:11px;font-size:8.5px;line-height:1.35;font-weight:500;color:#fff}
+.bp{background:rgba(255,255,255,.12);border-bottom-left-radius:3px}.ba{background:linear-gradient(180deg,#4A76FF,#2453F0);border-bottom-right-radius:3px}
+.ik{position:absolute;width:18px;height:18px;border-radius:5px}
+.gw{color:#FFC24A;letter-spacing:.5px}
+</style>
+<!-- asystent_glosowy -->
+<div class="s" id="m_asystent_glosowy"><div class="c" style="left:58px;top:20px;width:124px;height:104px;border-radius:18px;text-align:center;padding:10px">
+ <div class="et" style="color:rgba(255,255,255,.6)">POŁĄCZENIE PRZYCHODZĄCE</div><div style="font-size:12px;font-weight:700">Pacjentka</div><div style="font-size:7.5px;color:rgba(255,255,255,.6)">komórka · 21:38</div>
+ <div class="kula" style="width:30px;height:30px;margin:8px auto 3px;box-shadow:0 0 0 4px rgba(74,118,255,.25),0 0 16px rgba(74,118,255,.8)"></div><div style="font-size:7.5px;font-weight:700;color:#C9D7FF">ARKANIP odbiera</div></div>
+ <svg width="240" height="150" style="position:absolute;inset:0"><g fill="#8FB0FF" opacity=".55"><rect x="20" y="66" width="3" height="18" rx="1.5"/><rect x="27" y="60" width="3" height="30" rx="1.5"/><rect x="34" y="68" width="3" height="14" rx="1.5"/><rect x="41" y="56" width="3" height="38" rx="1.5"/><rect x="203" y="64" width="3" height="22" rx="1.5"/><rect x="210" y="58" width="3" height="34" rx="1.5"/><rect x="217" y="67" width="3" height="16" rx="1.5"/></g></svg></div>
+<!-- asystent_tekstowy (runda 11: ikony kanałów większe, w szklanym pasku, równe odstępy) -->
+<div class="s" id="m_asystent_tekstowy">
+ <div style="position:absolute;left:30px;top:12px;width:180px;height:34px;border-radius:12px;background:rgba(10,18,70,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 8px 18px rgba(0,4,40,.45);display:flex;align-items:center;justify-content:space-evenly">
+  <img src="ms.webp" style="width:20px;height:20px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)"><img src="ig.webp" style="width:20px;height:20px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)"><img src="wa.webp" style="width:20px;height:20px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)"><img src="tt.webp" style="width:20px;height:20px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)"><img src="sms.webp" style="width:20px;height:20px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)"><img src="mail.webp" style="width:20px;height:20px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)"></div>
+ <div class="bb bp" style="left:26px;top:60px">Czy są wolne terminy w sobotę?</div>
+ <div class="bb ba" style="right:24px;top:96px">Tak: sobota 10:00 albo 12:30. Który zarezerwować?</div></div>
+<!-- chatbot / Webchat -->
+<div class="s" id="m_chatbot"><div class="c" style="left:22px;top:18px;width:196px;height:114px;padding:0;overflow:hidden">
+ <div style="height:14px;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:3px;padding-left:7px"><i style="width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4)"></i><i style="width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4)"></i><i style="width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4)"></i><span style="margin-left:8px;font-size:6.5px;color:rgba(255,255,255,.55)">panstwa-klinika.pl</span></div>
+ <div style="padding:10px"><div style="font-size:10px;font-weight:700;width:80px;line-height:1.2">Zdrowy uśmiech bez czekania.</div><div style="margin-top:6px;width:54px;height:12px;border-radius:999px;background:#2453F0"></div></div>
+ <div class="c" style="right:8px;bottom:8px;width:92px;padding:6px 7px;background:rgba(20,30,100,.95)"><div class="et">CZAT · ARKANIP</div><div style="font-size:7.5px">Dzień dobry! W czym mogę pomóc?</div></div>
+ <div class="kula" style="position:absolute;right:6px;top:22px;width:16px;height:16px"></div></div></div>
+<!-- booking -->
+<div class="s" id="m_booking"><div class="c" style="left:28px;top:16px;width:184px;height:118px">
+ <div class="et">REZERWACJA ONLINE · PRZEGLĄD</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px">
+ <div class="pg lt" style="text-align:center">pon</div><div class="pg ok" style="text-align:center">wt</div><div class="pg lt" style="text-align:center">śr</div><div class="pg lt" style="text-align:center">czw</div>
+ <div class="pg lt" style="text-align:center">9:00</div><div class="pg lt" style="text-align:center">10:30</div><div class="pg ok" style="text-align:center">12:00</div><div class="pg lt" style="text-align:center">15:30</div></div>
+ <div style="margin-top:9px;height:18px;border-radius:999px;background:linear-gradient(180deg,#4A76FF,#2453F0);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700">Rezerwuję wt. 12:00</div></div></div>
+<!-- sms_potwierdzenia -->
+<div class="s" id="m_sms_potwierdzenia"><div class="c" style="left:20px;top:24px;width:118px"><div class="et">SMS · PO REZERWACJI</div>Wizyta potwierdzona: czw. 14:30, przegląd. Do zobaczenia!</div>
+ <div class="c" style="right:18px;top:52px;width:82px;text-align:center;padding:8px 6px"><div class="et" style="color:rgba(255,255,255,.6)">CZWARTEK</div><div style="font-size:18px;font-weight:700">14:30</div><div class="pg ok" style="display:inline-block;margin-top:4px">W kalendarzu</div></div></div>
+<!-- sms_obecnosc -->
+<div class="s" id="m_sms_obecnosc"><div class="c" style="left:12px;top:22px;width:88px"><div class="et">SMS · DZIEŃ PRZED</div>Wizyta jutro o 14:30. Odpisz TAK albo NIE.</div>
+ <div class="c" style="right:12px;top:16px;width:108px;padding:7px"><div class="et">GRAFIK NA JUTRO</div>
+ <div class="r">9:00<span class="pg lt">Potwierdzona</span></div><div class="r" style="box-shadow:inset 0 0 0 1px #4A76FF">14:30<span class="pg ok">TAK</span></div><div class="r">16:00<span class="pg lt">Potwierdzona</span></div></div></div>
+<!-- sms_przypomnienia -->
+<div class="s" id="m_sms_przypomnienia"><div class="c" style="left:30px;top:30px;width:180px;display:flex;gap:8px;align-items:center;padding:9px">
+ <div style="width:26px;height:26px;border-radius:8px;background:linear-gradient(155deg,#4A76FF,#1F4BE8);display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 34V22a12 12 0 0 1 24 0v12l4 4H8z"/><path d="M20 42a4 4 0 0 0 8 0"/></svg></div>
+ <div><div class="et" style="margin:0">SMS · ZA 2 GODZINY</div>Przypominamy: dziś 14:30 przegląd w Państwa klinice.</div></div>
+ <div class="c" style="left:70px;top:92px;width:100px;text-align:center;padding:5px"><span style="font-size:8px;font-weight:700">12:30</span> <span style="color:rgba(255,255,255,.5)">→</span> <span style="font-size:8px;font-weight:700;color:#C9D7FF">14:30 wizyta</span></div></div>
+<!-- reputacja / Tarcza -->
+<div class="s" id="m_reputacja"><div class="c" style="left:16px;top:16px;width:110px"><div class="et">SMS · PO WIZYCIE</div>Jak ocenia Pani wizytę? Opinia w Google: link poniżej.</div>
+ <div class="c" style="right:12px;top:62px;width:128px"><div style="display:flex;justify-content:space-between;white-space:nowrap"><b style="font-size:8px">Państwa klinika</b><span style="font-size:7.5px">4,9 <span class="gw">★★★★★</span></span></div>
+ <div style="display:flex;gap:5px;margin-top:5px;align-items:center"><div style="width:14px;height:14px;border-radius:50%;background:#7C5CE0;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center">M</div><div><b style="font-size:7.5px">Marta W.</b> <span class="gw" style="font-size:7px">★★★★★</span></div></div>
+ <div style="font-size:7.5px;margin-top:3px;color:rgba(255,255,255,.8)">Szybki termin i bardzo miła obsługa.</div></div></div>
+<!-- opinie / Asystent Opinii -->
+<div class="s" id="m_opinie"><div class="c" style="left:16px;top:16px;width:128px"><div style="display:flex;gap:5px;align-items:center"><img src="g.webp" style="width:12px;height:12px"><b style="font-size:7.5px">Tomasz K.</b><span class="gw" style="font-size:7px">★★★★☆</span></div><div style="margin-top:3px">Długo czekałem w poczekalni, ale leczenie super.</div></div>
+ <div class="c" style="right:14px;top:74px;width:128px;background:rgba(36,83,240,.85)"><div class="et" style="color:#DCE6FF">ODPOWIEDŹ KLINIKI</div>Dziękujemy, Panie Tomaszu! Pracujemy nad krótszym czekaniem.</div></div>
+<!-- reaktywacja -->
+<div class="s" id="m_reaktywacja"><div class="c" style="left:16px;top:20px;width:130px"><div class="et">SMS · REAKTYWACJA PACJENTA</div>Od ostatniego przeglądu minął rok. Wolne terminy: środa 16:00 lub piątek 9:30.</div>
+ <div class="bb bp" style="right:18px;top:84px">Środa</div><div class="pg ok" style="position:absolute;right:18px;top:112px">Wraca 12.12</div></div>
