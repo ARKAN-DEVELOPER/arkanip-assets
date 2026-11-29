@@ -29,7 +29,11 @@ wstepPrzyPodpisie: true, dataKonsultacji: <data spotkania>, kartaAbonamentu: 'ci
 9. Wstęp handlowca (z panelu) nad „Z wyrazami szacunku”, podpis handlowca na środku (inicjały/zdjęcie nad nazwiskiem, „Zadzwonię …”, telefon i e-mail jako białe linki).
 10. Stopka (adres Korfantego 141B, KRS/NIP/REGON bez auto-linków, sąd, kapitał), ikony, horyzont.
 
-## Pakiety — P2 jako obraz premium (runda 20, 29.11.2026) — TEST 14
+## Pakiety — runda 21 (29.11.2026) — TEST 15
+- Źródło obrazów `tab_<pakiet>` = `pakiety4.html`: równe wiersze (56 px), grupy (40 px), nagłówek (76 px), kolumny 218 + 3 × 80 px, równe marginesy panelu (17 px); bez kreski w pasie i bez odznaki „PAŃSTWA”; lewy górny róg: „PAŃSTWA PAKIET” + nazwa pakietu.
+- TEST 15: assets 4014857 mail/oferta-r21 (obrazy 7b42753).
+
+## Pakiety — P2 jako obraz premium (runda 20) — TEST 14 (uchylone: nierówne wiersze, kreska w pasie, odznaka, pusty róg)
 - `d.pakietWidok: 'tabelaObraz'`: tabela porównania jako obraz `tab_<pakiet>.jpg` (źródło `pakiety3.html`): szklany panel z połyskiem, kolumna kliniki jako błyszczący pas z „PAŃSTWA”, znaczki, bez ikon przy modułach (Arek: „nie dodawaj ikon do modułów”), stopka z kulą „W pakiecie … dodatkowo”.
 - Powód: tabela HTML (runda 19) w Gmailu się rozjeżdżała.
 - TEST 14: assets 0801c78 mail/oferta-r20 (obrazy 462b6a5).
