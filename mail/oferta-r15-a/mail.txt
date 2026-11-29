@@ -1,0 +1,48 @@
+Klinika Uśmiech Przykład traci rocznie 448 800 zł. Z ARKANIP może z tego wrócić ok. 292 000 zł.
+
+Dzień dobry,
+
+dziękujemy za dzisiejsze spotkanie. Poniżej to, co razem policzyliśmy, i jak ARKANIP to zatrzyma.
+
+SKĄD STRATA I CO JĄ ZATRZYMA
+- Nieodebrane telefony: 187 200 zł. Około 18 połączeń tygodniowo zostaje bez odpowiedzi, część po godzinach pracy recepcji. → Asystent Głosowy odbiera każdy telefon, także po godzinach, i od razu umawia wizytę.
+- Puste fotele: 124 800 zł. Nieodwołane wizyty i późne rezygnacje — około 6 w tygodniu. → Potwierdzenie obecności pacjent odpisuje TAK albo NIE, a zwolniony termin wraca do grafiku.
+- Uśpiona kartoteka: 74 400 zł. Pacjenci, którzy nie byli od ponad roku. → Reaktywacja Pacjenta odzywa się do pacjentów, którzy dawno nie byli, i zaprasza na wizytę.
+- Wiadomości bez odpowiedzi: 62 400 zł → Asystent Tekstowy 
+
+PAŃSTWA KONFIGURACJA (Model I, bez integracji z systemem kliniki)
+- Asystent Głosowy: Odbiera każdy<br>telefon. Także po godzinach.<br>Umawia wizyty.
+- Asystent Tekstowy: Odpisuje<br>w każdym kanale. Messenger, WhatsApp,<br>Instagram i SMS.
+- Webchat: Czat na stronie<br>kliniki. Odpowiada i prowadzi<br>do rezerwacji.
+- Booking Page: Rezerwacja<br>online. Pacjent sam wybiera<br>termin wizyty.
+- Potwierdzenie rezerwacji: Potwierdza<br>rezerwację. SMS z datą i godziną<br>zaraz po umówieniu.
+- Potwierdzenie obecności: Potwierdza<br>obecność. SMS dzień przed.<br>Odpowiedź w grafiku.
+- Przypomnienie o wizycie: Przypomina<br>o wizycie. SMS na 2 godziny<br>przed wizytą.
+- Tarcza Reputacji: Prosi o opinię<br>po wizycie. Zadowoleni piszą<br>opinię w Google.
+- Asystent Opinii: Odpowiada<br>na opinie. Odpisuje na opinie<br>w imieniu kliniki.
+- Reaktywacja Pacjenta: Wraca<br>do pacjentów. Zaprasza na przegląd<br>dawnych pacjentów.
+
+OFERTA
+Abonament: 2 490 zł netto miesięcznie
+Wdrożenie: 0 zł netto, jednorazowo
+W abonamencie co miesiąc: 1 500 minut rozmów, 3 000 wiadomości, 1 200 SMS‑ów.
+
+JAK ZACZYNAMY
+✓ Konsultacja — dziś
+1. Umowa — podpis online w Autenti
+2. Protokół Konfiguracyjny — z opiekunem ARKANIP
+3. Start — do 28 dni od Protokołu
+
+Sprawdź warunki współpracy: https://arkanip.pl
+Wzór umowy i warunki w jednym miejscu. Nic Państwa nie zobowiązuje.
+
+Z wyrazami szacunku,
+Anna Przykładowa
+Doradca ARKANIP · ARKANIP sp. z o.o.
+Zadzwonię w poniedziałek.
+Telefon: +48 491 234 567
+E-mail: anna.przykladowa@example.com
+
+ARKANIP sp. z o.o. · Wirtualna Recepcja dla Stomatologii
+Al. Wojciecha Korfantego 141B, 40-154 Katowice | KRS 0001264519 | NIP 9542910915 | REGON 545098913
+arkanip.pl | instagram.com/arkanip.pl | facebook.com/profile.php?id=61578468789429
