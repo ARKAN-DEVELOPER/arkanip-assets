@@ -1,5 +1,10 @@
 # Mail oferty „Noc” — szablon zatwierdzony (29.11.2026)
 
+**Dwie wersje (Arek, 29.11):**
+- **Wersja 1 — pakiety** (TEST 15): `pakiet: 'standard'|'medium'|'rozwoj'`, `pakietWidok: 'tabelaObraz'` → tabela porównania `tab_<pakiet>.jpg`.
+- **Wersja 2 — moduły** (TEST 9): bez `pakiet`, `modulyStyl: 'nazwa'` → kafle obraz + nazwa dla modułów z umowy.
+- Obie wysłane 29.11 jako „Wersja 1 · pakiety” / „Wersja 2 · moduły”: assets 800ea7f mail/oferta-wersje (obrazy 7724c77, z serwera).
+
 Arek, 29.11: „Ten test dziewiąty, podsumowanie konsultacji — to jest to.” Wzór = **TEST 9** (wysłany 29.11, Resend przez TMP Iybedh5eNU4fx2Ax).
 
 ## Gdzie co leży
