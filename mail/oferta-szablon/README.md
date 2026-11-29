@@ -29,7 +29,12 @@ wstepPrzyPodpisie: true, dataKonsultacji: <data spotkania>, kartaAbonamentu: 'ci
 9. Wstęp handlowca (z panelu) nad „Z wyrazami szacunku”, podpis handlowca na środku (inicjały/zdjęcie nad nazwiskiem, „Zadzwonię …”, telefon i e-mail jako białe linki).
 10. Stopka (adres Korfantego 141B, KRS/NIP/REGON bez auto-linków, sąd, kapitał), ikony, horyzont.
 
-## Pakiety (runda 17, 29.11.2026) — TEST 11
+## Pakiety — WYBRANE P2 „Porównanie” (runda 19, 29.11.2026) — TEST 13
+- `d.pakiet` + `d.pakietWidok: 'tabela'`: tabela HTML jak cennik — moduły w grupach STANDARD / + MEDIUM / + ROZWÓJ, kolumny Standard / Medium / Rozwój z liczbą modułów (na telefonie bez liczby), kolumna kliniki jako ciągły niebieski pas z „PAŃSTWA PAKIET”, znaczki PNG (`t_tak`, `t_ma`, `t_wyz`, `t_nie`, źródło `znaczki.html`), pod tabelą zdanie „W pakiecie <następny> dodatkowo: …”.
+- UCHYLONE: schodki + kafle w grupach (r17), P1 karta pakietu i P3 warstwy (r18).
+- TEST 13: assets 93f1785 mail/oferta-r19/mail_<pakiet>.html (obrazy 7e8cc11, z serwera).
+
+## Pakiety (runda 17, 29.11.2026) — TEST 11 (uchylone)
 - `d.pakiet`: 'standard' | 'medium' | 'rozwoj' (narastająco). Standard = Asystent Głosowy, Potwierdzenie rezerwacji, Potwierdzenie obecności, Przypomnienie o wizycie; Medium = + Asystent Tekstowy, Webchat, Tarcza Reputacji; Rozwój = + Asystent Opinii, Reaktywacja Pacjenta, Booking Page.
 - Sekcja: „PAŃSTWA PAKIET · <NAZWA> · N MODUŁÓW” / tytuł konfiguracji / Model; schodki Standard–Medium–Rozwój z wybranym pakietem (`p_<pakiet>.jpg`, źródło `pakiety.html`); kafle obraz + nazwa w grupach „PAKIET STANDARD” / „DOCHODZI W PAKIECIE …” (nieparzysty ostatni kafel na środku).
 - „Co to zatrzyma” pokazuje tylko straty zatrzymywane przez pakiet (np. bez Reaktywacji karta „Uśpiona kartoteka” znika; w rachunku strata zostaje).

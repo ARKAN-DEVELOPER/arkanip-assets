@@ -1,4 +1,4 @@
-// Runda 17 (29.11.2026, Arek): d.pakiet 'standard' | 'medium' | 'rozwoj' — konfiguracja jako pakiet (schodki + kafle w grupach), „Co to zatrzyma” tylko dla strat zatrzymywanych przez pakiet. Runda 16 (29.11.2026, Arek): d.wstepPrzyPodpisie — wstęp handlowca nie pod tytułem, tylko nad „Z wyrazami szacunku”; d.konfigTytul. Runda 13 (29.11.2026, Arek): tytuły w dwóch linijkach przy SW; d.modulyStyl 'opis' (nowe krótkie teksty łamane ręcznie) albo 'nazwa' (obraz + sama nazwa modułu). Runda 12 (29.11.2026): d.srodekModuly / d.srodekWszystko — wyśrodkowany tekst (karty modułów i nagłówek sekcji / cały mail). Runda 11 (29.11.2026, Arek po TEST 2): obrazy strat statyczne, dół kart strat wyśrodkowany, karty modułów równej wysokości, ścieżka klienta 1–7
+// Runda 19 (29.11.2026): P2 wybrany, tabela dopracowana (grupy, nagłówki z liczbą modułów, znaczki PNG, zdanie o kolejnym pakiecie). Runda 18 (29.11.2026, Arek: „cały koncept nie podoba się, trzy całkowicie inne”): d.pakietWidok 'karta' | 'tabela' | 'warstwy'. UCHYLONE: schodki pakietów + kafle w grupach (runda 17). Runda 17 (29.11.2026, Arek): d.pakiet 'standard' | 'medium' | 'rozwoj' — konfiguracja jako pakiet (schodki + kafle w grupach), „Co to zatrzyma” tylko dla strat zatrzymywanych przez pakiet. Runda 16 (29.11.2026, Arek): d.wstepPrzyPodpisie — wstęp handlowca nie pod tytułem, tylko nad „Z wyrazami szacunku”; d.konfigTytul. Runda 13 (29.11.2026, Arek): tytuły w dwóch linijkach przy SW; d.modulyStyl 'opis' (nowe krótkie teksty łamane ręcznie) albo 'nazwa' (obraz + sama nazwa modułu). Runda 12 (29.11.2026): d.srodekModuly / d.srodekWszystko — wyśrodkowany tekst (karty modułów i nagłówek sekcji / cały mail). Runda 11 (29.11.2026, Arek po TEST 2): obrazy strat statyczne, dół kart strat wyśrodkowany, karty modułów równej wysokości, ścieżka klienta 1–7
 // (konsultacja, umowa, protokół konfiguracyjny, baza wiedzy, wdrożenie techniczne, testy, aktywacja), przycisk wyśrodkowany, telefon/e-mail jako własne linki,
 // numery w stopce bez auto-linków. Runda 8 (27.11.2026): konfiguracja = karty modułów jak na arkanip.pl (scena + działanie + zdanie), „Jak zaczynamy” = J2 „28 dni” (wybór Arka).
 // Runda 5 (27.11.2026, Arek: „popraw cztery kroki, asystentów / www / komunikację / wsparcie, w »Co to zatrzyma« ładniejsze animacje”):
@@ -24,7 +24,7 @@ function zbudujMailNoc(d) {
   // Obiekty 2D: stałe grafiki w stylu kart arkanip.pl (JPG na tle Noc). W mailu jako załączniki cid (klucze mail_noc_o_*), w podglądzie z d.obiekty.
   const OBIEKTY = { nieodebrane: 's_nieodebrane', czat: 's_czat', pusteFotele: 's_pusteFotele', uspionaKartoteka: 's_uspionaKartoteka' }; // runda 11: obrazy statyczne (GIF-y w Gmailu ścinały)
   const cidObj = [];
-  const obr = (n) => { const ext = /\.gif$/.test(n) ? '.gif' : '.jpg'; n = n.replace(/\.gif$/, ''); const k = /^(o2_|ik_|a_|b_|s_|p_|j[0-9]|kroki|m_)/.test(n) ? n : 'o_' + n; if (d.obiekty) return d.obiekty + k + ext; if (cidObj.indexOf(k) < 0) cidObj.push(k); return 'cid:' + k; };
+  const obr = (n) => { const ext = /\.gif$/.test(n) ? '.gif' : /^t_/.test(n) ? '.png' : '.jpg'; n = n.replace(/\.gif$/, ''); const k = /^(o2_|ik_|a_|b_|s_|p_|t_|j[0-9]|kroki|m_|karta_|warstwy_)/.test(n) ? n : 'o_' + n; if (d.obiekty) return d.obiekty + k + ext; if (cidObj.indexOf(k) < 0) cidObj.push(k); return 'cid:' + k; };
   const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const lb = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;');
   const zl = (n) => lb(n) + '&nbsp;zł';
@@ -163,11 +163,44 @@ function zbudujMailNoc(d) {
       return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rz + '</table>'; };
     const ile = wPakiecie.length, nazwaPak = PAKIETY[pakIdx][1];
     H.push(wiersz(etyk('PAŃSTWA PAKIET · ' + nazwaPak.toUpperCase() + ' · ' + ile + ' ' + odm(ile, 'MODUŁ', 'MODUŁY', 'MODUŁÓW'), SM, !!HA) + tytul(d.konfigTytul || ('Pracuje za recepcję' + (SW ? '<br>' : ' ') + 'całą dobę, 7&nbsp;dni w&nbsp;tygodniu'), SM, !!HA) + chron('<div style="' + (HA ? tn() : ta(SM)) + 'padding-top:6px;font-size:14px;line-height:1.5;font-weight:500;color:' + W6 + ';">' + (d.model === 2 ? 'Model II · z&nbsp;integracją z&nbsp;systemem kliniki' : 'Model I · bez integracji z&nbsp;systemem kliniki') + '</div>'), '44px ' + P + ' 0'));
+    const widok = d.pakietWidok || 'schodki';
+    const altPak = 'Pakiet ' + nazwaPak + ': ' + wPakiecie.map(k => nazwaM[k] || domyslne[k]).join(', ') + '.';
+    if (widok === 'karta' || widok === 'warstwy') {
+      // Runda 18: P1 „Karta pakietu” (jedna karta z listą modułów) / P3 „Warstwy” (Standard na dole, wyższe pakiety jako kolejne warstwy z modułami)
+      H.push(wiersz('<img src="' + esc(obr(widok + '_' + d.pakiet)) + '" width="504" alt="' + esc(altPak) + '" style="display:block;border:0;outline:none;width:100%;max-width:504px;height:auto;">', '18px ' + P + ' 0'));
+    } else if (widok === 'tabela') {
+      // Runda 19 (Arek: „biorę P2, dopracuj wygląd tabeli”): grupy modułów (W PAKIECIE STANDARD / DOCHODZI W MEDIUM / DOCHODZI W ROZWÓJ),
+      // nagłówki z liczbą modułów, kolumna kliniki jako ciągły niebieski pas z „Państwa pakiet”, znaczki jako obrazki PNG (t_tak w kolumnie kliniki,
+      // t_ma w niższych pakietach, t_wyz w wyższych, t_nie — brak), pod tabelą jedno zdanie o kolejnym pakiecie.
+      // UCHYLONE (runda 18): znaki ✓ / – jako tekst, nagłówki bez liczby modułów, płaska lista bez grup.
+      const KOL = '#2252E8', kolTlo = 'background-color:' + KOL + ';background-image:linear-gradient(' + KOL + ',' + KOL + ');'; // jednolity kolor — gradient w każdej komórce dawał pasy
+      const ileDo = (i) => PAKIETY.slice(0, i + 1).reduce((a, p) => a + p[2].length, 0);
+      const zn = (n, alt) => '<img src="' + esc(obr(n)) + '" width="22" height="22" alt="' + alt + '" class="tz" style="display:block;margin:0 auto;border:0;width:22px;height:22px;">';
+      const kom = (i, styl, tresc, ost) => '<td align="center" width="17%" class="tk" style="' + (i === pakIdx ? kolTlo + (ost ? 'border-radius:0 0 14px 14px;' : '') : '') + styl + '">' + tresc + '</td>';
+      const glowa = '<tr><td class="tn1" style="padding:0;"></td>' + PAKIETY.map((p, i) => '<td align="center" width="17%" class="tk" style="vertical-align:bottom;padding:0 3px;">'
+        + '<div style="' + (i === pakIdx ? kolTlo + 'border-radius:14px 14px 0 0;padding:10px 2px 12px;' : 'padding:10px 2px 12px;') + '">'
+        + (i === pakIdx ? chron('<div class="tkp" style="text-align:center;font-size:9.5px;line-height:1.25;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.85);padding-bottom:5px;">PAŃSTWA<br>PAKIET</div>') : '')
+        + chron('<div class="tkn" style="text-align:center;font-size:15px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:' + (i <= pakIdx ? W : W6) + ';">' + p[1] + '</div><div class="tkm" style="text-align:center;padding-top:3px;font-size:11.5px;line-height:1.2;font-weight:600;color:' + (i === pakIdx ? 'rgba(255,255,255,.82)' : W6) + ';">' + ileDo(i) + ' ' + odm(ileDo(i), 'moduły', 'moduły', 'modułów') + '</div>')
+        + '</div></td>').join('') + '</tr>';
+      let wiersze = '';
+      PAKIETY.forEach((g, gi) => {
+        wiersze += '<tr><td class="tn1" style="padding:16px 8px 6px 0;font-family:' + F + ';">' + chron('<div class="tng" style="font-size:10.5px;line-height:1.2;font-weight:700;letter-spacing:.1em;color:' + (gi <= pakIdx ? JASNY : 'rgba(255,255,255,.45)') + ';">' + (gi ? '+ ' + g[1].toUpperCase() : 'STANDARD') + '</div>') + '</td>'
+          + PAKIETY.map((p, i) => kom(i, 'padding:16px 3px 6px;font-size:0;line-height:0;', '&nbsp;')).join('') + '</tr>';
+        g[2].forEach((k, ki) => { const ost = gi === PAKIETY.length - 1 && ki === g[2].length - 1;
+          wiersze += '<tr><td class="tn1" style="padding:10px 8px 10px 0;border-top:1px solid rgba(255,255,255,.08);font-family:' + F + ';">' + chron('<div class="tnn" style="font-size:15px;line-height:1.3;font-weight:600;color:' + (gi <= pakIdx ? W : 'rgba(255,255,255,.5)') + ';">' + esc(nazwaM[k] || domyslne[k]) + '</div>') + '</td>'
+            + PAKIETY.map((p, i) => kom(i, 'padding:9px 3px;border-top:1px solid ' + (i === pakIdx ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.08)') + ';' + (ost && i === pakIdx ? 'padding-bottom:14px;' : ''), i < gi ? zn('t_nie', 'nie') : i === pakIdx ? zn('t_tak', 'tak') : i < pakIdx ? zn('t_ma', 'tak') : zn('t_wyz', 'tak'), ost)).join('') + '</tr>'; });
+      });
+      const dalej = PAKIETY[pakIdx + 1];
+      H.push(wiersz('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + KAF + '" style="' + tlo(KAF) + 'border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);"><tr><td class="kp" style="padding:18px 18px 18px 20px;font-family:' + F + ';"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + glowa + wiersze + '</table>'
+        + (dalej ? chron('<div class="tnd" style="padding-top:16px;font-size:13px;line-height:1.5;font-weight:500;color:' + W6 + ';text-align:center;">W pakiecie ' + dalej[1] + ' dodatkowo: ' + dalej[2].map(k => nazwaM[k] || domyslne[k]).join(', ') + '.</div>') : '')
+        + '</td></tr></table>', '18px ' + P + ' 0'));
+    } else {
     H.push(wiersz('<img src="' + esc(obr('p_' + d.pakiet)) + '" width="504" alt="Pakiety ARKANIP: Standard (4 moduły), Medium (7 modułów), Rozwój (10 modułów). Państwa pakiet: ' + nazwaPak + '." style="display:block;border:0;outline:none;width:100%;max-width:504px;height:auto;">', '18px ' + P + ' 0'));
     PAKIETY.slice(0, pakIdx + 1).forEach((p, i) => {
       H.push(wiersz(chron('<div style="text-align:center;font-size:11.5px;line-height:1.3;font-weight:700;letter-spacing:.1em;color:' + JASNY + ';">' + (i === 0 ? 'PAKIET STANDARD' : 'DOCHODZI W PAKIECIE ' + p[1].toUpperCase()) + '</div>'), (i ? '26px ' : '22px ') + P + ' 0'));
       H.push(wiersz(siatka(p[2]), '12px ' + P + ' 0'));
     });
+    }
   } else if (kartyM.length) {
     const kartaOpis = (m) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + KAF + '" style="' + tlo(KAF) + 'border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);"><tr><td style="padding:0;line-height:0;font-size:0;">'
       + '<img src="' + esc(obr('m_' + m.klucz)) + '" width="242" alt="" style="display:block;border:0;width:100%;height:auto;border-radius:18px 18px 0 0;"></td></tr>'
@@ -260,7 +293,7 @@ function zbudujMailNoc(d) {
     + 'u + .body .gm-d{background:#000 !important;mix-blend-mode:difference !important}'
     + '@media only screen and (max-width:520px){.px{padding-left:22px !important;padding-right:22px !important}.kp{padding-left:18px !important;padding-right:18px !important}'
     + '.kol{display:block !important;width:100% !important;padding-left:0 !important;padding-right:0 !important}.kol2{padding-top:16px !important}'
-    + '.h1{font-size:26px !important}.h2{font-size:20px !important}.kw{font-size:30px !important}.pl{font-size:18px !important}.mp{padding:10px 10px 12px !important}.mh{height:122px !important}.mh2{height:100px !important}.mn{height:36px !important;padding:10px 8px 12px !important}.kol2p{text-align:left !important;padding-top:10px !important}.me{font-size:8.5px !important;letter-spacing:.05em !important}.mt{font-size:13.5px !important}.md{font-size:11.5px !important;line-height:1.4 !important}.ob{width:100% !important;max-width:380px !important}.btn{padding:15px 24px !important}}'
+    + '.h1{font-size:26px !important}.h2{font-size:20px !important}.kw{font-size:30px !important}.pl{font-size:18px !important}.mp{padding:10px 10px 12px !important}.mh{height:122px !important}.mh2{height:100px !important}.mn{height:36px !important;padding:10px 8px 12px !important}.tnn{font-size:13px !important}.tkn{font-size:12.5px !important}.tkm{display:none !important}.tkp{font-size:8px !important}.tng{font-size:9.5px !important}.tz{width:20px !important;height:20px !important}.tnd{font-size:12px !important}.kol2p{text-align:left !important;padding-top:10px !important}.me{font-size:8.5px !important;letter-spacing:.05em !important}.mt{font-size:13.5px !important}.md{font-size:11.5px !important;line-height:1.4 !important}.ob{width:100% !important;max-width:380px !important}.btn{padding:15px 24px !important}}'
     + '@media only screen and (max-width:440px){.px{padding-left:18px !important;padding-right:18px !important}}'
     + '@media only screen and (max-width:380px){.px{padding-left:16px !important;padding-right:16px !important}.sk{width:15px !important;height:15px !important}.sl{font-size:11.5px !important}.sg{padding-right:5px !important}}';
   const pre = esc(d.klinika) + ': z ARKANIP może wrócić ok. ' + zl(d.odzysk) + ' rocznie.';
