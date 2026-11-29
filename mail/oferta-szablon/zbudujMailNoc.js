@@ -24,7 +24,7 @@ function zbudujMailNoc(d) {
   // Obiekty 2D: stałe grafiki w stylu kart arkanip.pl (JPG na tle Noc). W mailu jako załączniki cid (klucze mail_noc_o_*), w podglądzie z d.obiekty.
   const OBIEKTY = { nieodebrane: 's_nieodebrane', czat: 's_czat', pusteFotele: 's_pusteFotele', uspionaKartoteka: 's_uspionaKartoteka' }; // runda 11: obrazy statyczne (GIF-y w Gmailu ścinały)
   const cidObj = [];
-  const obr = (n) => { const ext = /\.gif$/.test(n) ? '.gif' : /^t_/.test(n) ? '.png' : '.jpg'; n = n.replace(/\.gif$/, ''); const k = /^(o2_|ik_|a_|b_|s_|p_|t_|j[0-9]|kroki|m_|karta_|warstwy_)/.test(n) ? n : 'o_' + n; if (d.obiekty) return d.obiekty + k + ext; if (cidObj.indexOf(k) < 0) cidObj.push(k); return 'cid:' + k; };
+  const obr = (n) => { const ext = /\.gif$/.test(n) ? '.gif' : /^t_/.test(n) ? '.png' : '.jpg'; n = n.replace(/\.gif$/, ''); const k = /^(o2_|ik_|a_|b_|s_|p_|t_|j[0-9]|kroki|m_|karta_|warstwy_|tab_)/.test(n) ? n : 'o_' + n; if (d.obiekty) return d.obiekty + k + ext; if (cidObj.indexOf(k) < 0) cidObj.push(k); return 'cid:' + k; };
   const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const lb = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;');
   const zl = (n) => lb(n) + '&nbsp;zł';
@@ -165,9 +165,11 @@ function zbudujMailNoc(d) {
     H.push(wiersz(etyk('PAŃSTWA PAKIET · ' + nazwaPak.toUpperCase() + ' · ' + ile + ' ' + odm(ile, 'MODUŁ', 'MODUŁY', 'MODUŁÓW'), SM, !!HA) + tytul(d.konfigTytul || ('Pracuje za recepcję' + (SW ? '<br>' : ' ') + 'całą dobę, 7&nbsp;dni w&nbsp;tygodniu'), SM, !!HA) + chron('<div style="' + (HA ? tn() : ta(SM)) + 'padding-top:6px;font-size:14px;line-height:1.5;font-weight:500;color:' + W6 + ';">' + (d.model === 2 ? 'Model II · z&nbsp;integracją z&nbsp;systemem kliniki' : 'Model I · bez integracji z&nbsp;systemem kliniki') + '</div>'), '44px ' + P + ' 0'));
     const widok = d.pakietWidok || 'schodki';
     const altPak = 'Pakiet ' + nazwaPak + ': ' + wPakiecie.map(k => nazwaM[k] || domyslne[k]).join(', ') + '.';
-    if (widok === 'karta' || widok === 'warstwy') {
+    if (widok === 'karta' || widok === 'warstwy' || widok === 'tabelaObraz') {
+      // Runda 20 (Arek: „rozjechane wszystko, dodaj 2D, połysk, bardziej premium”, „nie dodawaj ikon do modułów”): tabela P2 jako obraz tab_<pakiet>
+      // (szklany panel z połyskiem, kolumna kliniki jako błyszczący pas, znaczki), źródło obiekty/pakiety3.html. UCHYLONA tabela HTML (runda 19) — w Gmailu się rozjeżdżała.
       // Runda 18: P1 „Karta pakietu” (jedna karta z listą modułów) / P3 „Warstwy” (Standard na dole, wyższe pakiety jako kolejne warstwy z modułami)
-      H.push(wiersz('<img src="' + esc(obr(widok + '_' + d.pakiet)) + '" width="504" alt="' + esc(altPak) + '" style="display:block;border:0;outline:none;width:100%;max-width:504px;height:auto;">', '18px ' + P + ' 0'));
+      H.push(wiersz('<img src="' + esc(obr((widok === 'tabelaObraz' ? 'tab' : widok) + '_' + d.pakiet)) + '" width="504" alt="' + esc(altPak) + '" style="display:block;border:0;outline:none;width:100%;max-width:504px;height:auto;">', '18px ' + P + ' 0'));
     } else if (widok === 'tabela') {
       // Runda 19 (Arek: „biorę P2, dopracuj wygląd tabeli”): grupy modułów (W PAKIECIE STANDARD / DOCHODZI W MEDIUM / DOCHODZI W ROZWÓJ),
       // nagłówki z liczbą modułów, kolumna kliniki jako ciągły niebieski pas z „Państwa pakiet”, znaczki jako obrazki PNG (t_tak w kolumnie kliniki,

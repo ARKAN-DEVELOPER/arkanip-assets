@@ -29,7 +29,12 @@ wstepPrzyPodpisie: true, dataKonsultacji: <data spotkania>, kartaAbonamentu: 'ci
 9. Wstęp handlowca (z panelu) nad „Z wyrazami szacunku”, podpis handlowca na środku (inicjały/zdjęcie nad nazwiskiem, „Zadzwonię …”, telefon i e-mail jako białe linki).
 10. Stopka (adres Korfantego 141B, KRS/NIP/REGON bez auto-linków, sąd, kapitał), ikony, horyzont.
 
-## Pakiety — WYBRANE P2 „Porównanie” (runda 19, 29.11.2026) — TEST 13
+## Pakiety — P2 jako obraz premium (runda 20, 29.11.2026) — TEST 14
+- `d.pakietWidok: 'tabelaObraz'`: tabela porównania jako obraz `tab_<pakiet>.jpg` (źródło `pakiety3.html`): szklany panel z połyskiem, kolumna kliniki jako błyszczący pas z „PAŃSTWA”, znaczki, bez ikon przy modułach (Arek: „nie dodawaj ikon do modułów”), stopka z kulą „W pakiecie … dodatkowo”.
+- Powód: tabela HTML (runda 19) w Gmailu się rozjeżdżała.
+- TEST 14: assets 0801c78 mail/oferta-r20 (obrazy 462b6a5).
+
+## Pakiety — P2 tabela HTML (runda 19) — TEST 13 (uchylone: rozjeżdżała się)
 - `d.pakiet` + `d.pakietWidok: 'tabela'`: tabela HTML jak cennik — moduły w grupach STANDARD / + MEDIUM / + ROZWÓJ, kolumny Standard / Medium / Rozwój z liczbą modułów (na telefonie bez liczby), kolumna kliniki jako ciągły niebieski pas z „PAŃSTWA PAKIET”, znaczki PNG (`t_tak`, `t_ma`, `t_wyz`, `t_nie`, źródło `znaczki.html`), pod tabelą zdanie „W pakiecie <następny> dodatkowo: …”.
 - UCHYLONE: schodki + kafle w grupach (r17), P1 karta pakietu i P3 warstwy (r18).
 - TEST 13: assets 93f1785 mail/oferta-r19/mail_<pakiet>.html (obrazy 7e8cc11, z serwera).
