@@ -1,0 +1,213 @@
+/* ARKANIP · raporty dla klinik · wspólny arkusz wydruku A4
+   Jedna strona = jeden element .strona (210 × 297 mm). Wydruk: @page A4, bez marginesów przeglądarki.
+   Kolory tylko z tokenów niżej. Jeden akcent na stronę: błękit marki. */
+
+@font-face { font-family: "Inter"; src: url("zasoby/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+2248, U+2264-2265; }
+@font-face { font-family: "Inter"; src: url("zasoby/inter-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: block;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; src: url("zasoby/serif-latin.woff2") format("woff2"); font-weight: 200 900; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: "Source Serif 4"; src: url("zasoby/serif-latin-ext.woff2") format("woff2"); font-weight: 200 900; font-display: block;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --atrament: #0E1630;      /* liczby, nagłówki — kontrast 17,9 : 1 */
+  --tekst: #2B3346;         /* tekst ciągły — 12,6 : 1 */
+  --szary: #5A6377;         /* podpisy, przypisy — 6,1 : 1 */
+  --wlos: #DFE4EE;          /* linie tabel */
+  --pas: #F4F6FB;           /* tło bloków */
+  --blekit: #1546E0;        /* akcent marki, kierunek „w górę” — 6,9 : 1 */
+  --blekit-tor: #E3E9FB;    /* tor pasków */
+  --cegla: #A8461A;         /* kierunek „w dół” — 5,9 : 1 */
+  --czerwien: #B42318;      /* wyłącznie punkt odniesienia „strata z konsultacji” — 6,5 : 1 */
+  --cyfry: "tnum" 1, "lnum" 1;
+}
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Inter", system-ui, sans-serif; font-size: 10.5pt; line-height: 1.5; color: var(--tekst);
+  font-weight: 420; font-feature-settings: "cv11" 1, "ss01" 0; background: #E9ECF2;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+@media print { body { background: none; } .strona { margin: 0 !important; box-shadow: none !important; } }
+
+.strona {
+  width: 210mm; height: 297mm; margin: 10mm auto; background: #fff; position: relative; overflow: hidden;
+  padding: 16mm 18mm 0 18mm; display: flex; flex-direction: column; page-break-after: always; break-after: page;
+  box-shadow: 0 2px 18px rgba(14, 22, 48, .10);
+}
+.strona:last-child { page-break-after: auto; break-after: auto; }
+.tresc { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+/* ——— główka i stopka każdej strony ——— */
+.glowka { display: flex; justify-content: space-between; align-items: center; padding-bottom: 4mm; border-bottom: .3mm solid var(--atrament); margin-bottom: 8mm; }
+.glowka img { height: 4.2mm; display: block; }
+.glowka .meta { font-size: 8pt; color: var(--szary); text-align: right; letter-spacing: .01em; }
+.glowka .meta b { color: var(--atrament); font-weight: 600; }
+
+.stopka { margin-top: auto; padding: 4mm 0 9mm; border-top: .2mm solid var(--wlos); display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm;
+  font-size: 8pt; line-height: 1.45; color: var(--szary); }
+.stopka .firma b { color: var(--atrament); font-weight: 600; }
+.stopka .nr { text-align: right; white-space: nowrap; }
+.stopka .nr b { color: var(--atrament); font-weight: 600; }
+.poufne { letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--atrament); font-size: 8pt; }
+
+/* ——— typografia ——— */
+.nadtytul { font-size: 8.5pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--szary); }
+.nadtytul.blekit { color: var(--blekit); }
+h1.tytul { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 36pt; line-height: 1.08; color: var(--atrament);
+  letter-spacing: -.01em; font-variation-settings: "opsz" 60; }
+h2 { font-size: 17pt; line-height: 1.25; font-weight: 700; color: var(--atrament); letter-spacing: -.012em; max-width: 160mm; text-wrap: balance; }
+h3 { font-size: 11pt; font-weight: 650; color: var(--atrament); }
+p { max-width: 70ch; text-wrap: pretty; }
+.lead { font-size: 12pt; line-height: 1.5; color: var(--tekst); max-width: 62ch; }
+.podpis { font-size: 8.5pt; line-height: 1.45; color: var(--szary); text-wrap: pretty; }
+.cyfry, .liczba, .kwota, td.l, th.l, .zm, .nr-strony { font-feature-settings: var(--cyfry); }
+.sekcja { margin-bottom: 8.5mm; }
+.tresc > :last-child { margin-bottom: 0; }
+.sekcja > h2 + * { margin-top: 4.5mm; }
+.odstep-s { margin-top: 3mm; } .odstep { margin-top: 6mm; } .odstep-l { margin-top: 10mm; }
+.nb { white-space: nowrap; }
+
+/* ——— liczby ——— */
+.bohater { display: flex; align-items: baseline; gap: 2.6mm; color: var(--atrament); }
+.bohater .liczba { font-size: 68pt; line-height: .95; font-weight: 700; letter-spacing: -.035em; }
+.bohater .jedn { font-size: 27pt; font-weight: 600; letter-spacing: -.015em; color: var(--atrament); }
+.srednia .liczba { font-size: 32pt; line-height: 1; font-weight: 650; letter-spacing: -.025em; color: var(--atrament); }
+.srednia .jedn { font-size: 13pt; font-weight: 600; margin-left: 1.5mm; color: var(--atrament); }
+.srednia .przybl { font-size: 24pt; font-weight: 500; color: var(--atrament); margin-right: 1.5mm; }
+.etykieta { font-size: 9pt; font-weight: 600; color: var(--atrament); margin-bottom: 2mm; }
+.szac { display: inline-block; font-size: 8pt; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--szary); }
+
+/* ——— blok szacunku (format H) ——— */
+.szacunek { border-left: .8mm solid var(--blekit); padding: 1mm 0 1mm 5mm; }
+.szacunek .kwota { font-size: 30pt; font-weight: 700; color: var(--atrament); letter-spacing: -.025em; line-height: 1.05; font-feature-settings: var(--cyfry); }
+.szacunek .kwota .jedn { font-size: 13pt; font-weight: 600; margin-left: 1mm; }
+.szacunek .kto { font-size: 8pt; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--szary); margin-top: 1.5mm; }
+.szacunek .zal { font-size: 9.5pt; color: var(--tekst); margin-top: 1.5mm; }
+.szacunek .zrodlo { font-size: 8.5pt; color: var(--szary); margin-top: .8mm; }
+
+/* ——— siatki ——— */
+.siatka-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.siatka-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.siatka-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.kreska-g { border-top: .2mm solid var(--wlos); padding-top: 4mm; }
+
+/* ——— metryka dokumentu ——— */
+.metryka { display: grid; grid-template-columns: 38mm 1fr; row-gap: 2.2mm; column-gap: 6mm; font-size: 9.5pt; }
+.metryka dt { color: var(--szary); font-size: 8.5pt; padding-top: .3mm; }
+.metryka dd { color: var(--atrament); font-weight: 500; }
+.metryka dt, .metryka dd { line-height: 1.35; }
+
+/* ——— tabele ——— */
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+th { font-size: 8pt; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--szary); text-align: left; padding: 0 0 2mm; border-bottom: .3mm solid var(--atrament); }
+td { padding: 2.1mm 0; border-bottom: .2mm solid var(--wlos); vertical-align: top; color: var(--tekst); }
+th.l, td.l { text-align: right; white-space: nowrap; padding-left: 4mm; }
+td.l { color: var(--atrament); font-weight: 550; }
+td .podpis { margin-top: .6mm; }
+tr.suma td { border-bottom: .3mm solid var(--atrament); font-weight: 650; color: var(--atrament); }
+
+/* ——— kierunek zmiany: strzałka + znak, błękit / cegła / szary ——— */
+.zm { white-space: nowrap; font-weight: 600; font-feature-settings: var(--cyfry); }
+.zm.gora { color: var(--blekit); } .zm.dol { color: var(--cegla); } .zm.bez { color: var(--szary); }
+
+/* ——— paski ——— */
+.pasek { position: relative; height: 3.2mm; background: var(--blekit-tor); border-radius: 1.6mm; }
+.pasek > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blekit); border-radius: 1.6mm; }
+.pasek > b.odn { position: absolute; top: -1.4mm; bottom: -1.4mm; width: .5mm; background: var(--czerwien); }
+.pasek.cienki { height: 2mm; } .pasek.cienki > i { border-radius: 1mm; }
+
+/* ——— bloki ——— */
+.blok { background: var(--pas); border-radius: 3mm; padding: 6mm 7mm; }
+.krok { border: .3mm solid var(--atrament); border-radius: 3mm; padding: 6mm 7mm; }
+.krok .nadtytul { margin-bottom: 2mm; }
+.krok p { max-width: none; }
+.krok .co { font-size: 13pt; font-weight: 650; color: var(--atrament); line-height: 1.35; max-width: 60ch; }
+
+.zastrzezenia { padding-bottom: 3mm; font-size: 8.5pt; line-height: 1.5; color: var(--szary); columns: 2; column-gap: 8mm; }
+.zastrzezenia p { margin-bottom: 1.5mm; break-inside: avoid; }
+.zastrzezenia b { color: var(--atrament); font-weight: 600; }
+
+/* ——— status modułu ——— */
+.stan { font-size: 8.5pt; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.stan.dziala { color: var(--blekit); } .stan.wstrzymany { color: var(--cegla); } .stan.brak { color: var(--szary); }
+
+/* ——— okładka ——— */
+.okladka { padding: 0; }
+.okladka .wnetrze { flex: 1; display: flex; flex-direction: column; padding: 20mm 20mm 0; position: relative; }
+.okladka .logo-duze { height: 7mm; }
+.okladka .kula { position: absolute; right: -26mm; top: 142mm; width: 104mm; height: 104mm; pointer-events: none; }
+.okladka .kula::before { content: ""; position: absolute; inset: -18%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 70, 224, .16), rgba(21, 70, 224, .06) 55%, rgba(21, 70, 224, 0) 100%); }
+.okladka .kula img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.okladka .stopka { margin: 0 20mm; }
+
+/* ——— tryb pól: ?pola w adresie zamienia dane na {{nazwy}} ——— */
+.pola [data-p] { background: #E3E9FB; color: var(--blekit) !important; border-radius: .8mm; padding: 0 .6mm; font-size: min(1em, 15pt) !important;
+  font-weight: 600 !important; letter-spacing: 0 !important; -webkit-text-fill-color: currentColor; }
+.pola svg[data-p], .pola svg [data-p] { background: none; padding: 0; }
+.pola .szac [data-p], .pola .kto [data-p], .pola .nadtytul [data-p] { text-transform: none; }
+.pola .pola-lista { font-size: 8pt; font-weight: 650; color: var(--blekit); background: #E3E9FB; border-radius: .8mm; padding: .6mm 1.6mm; display: inline-block; margin: 1mm 0; }
+.pola .pola-lista-ramka { outline: .3mm dashed var(--blekit); outline-offset: 1mm; }
+
+/* ——— moduły w szczegółach (kwartalny): nazwa · wyniki · linia trendu ——— */
+.moduly { display: grid; grid-template-columns: 1fr; border-bottom: .2mm solid var(--wlos); }
+.modul { display: grid; grid-template-columns: 50mm 1fr 32mm; gap: 6mm; align-items: center; padding: 3.2mm 0; border-top: .2mm solid var(--wlos); }
+.modul h3 { font-size: 10.5pt; }
+.modul p { font-size: 9.5pt; line-height: 1.45; color: var(--tekst); max-width: none; }
+.modul p b { color: var(--atrament); font-weight: 650; font-feature-settings: var(--cyfry); }
+.modul svg { width: 32mm; height: 8mm; overflow: visible; }
+
+/* ——— odznaki Tarczy Rozwoju (roczny): typografia, bez ikon ——— */
+.odznaki { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
+.odznaka { border: .3mm solid var(--wlos); border-radius: 3mm; padding: 5mm 4.5mm; min-height: 40mm; display: flex; flex-direction: column; }
+.odznaka .poz { font-family: "Source Serif 4", Georgia, serif; font-size: 30pt; font-weight: 600; line-height: 1; color: var(--szary); }
+.odznaka .prog { font-size: 8.5pt; color: var(--szary); margin-top: auto; font-feature-settings: var(--cyfry); }
+.odznaka .co { font-size: 8.5pt; font-weight: 650; color: var(--szary); margin-top: 2mm; }
+.odznaka.zdobyta { border: .5mm solid var(--blekit); }
+.odznaka.zdobyta .poz, .odznaka.zdobyta .co { color: var(--blekit); }
+.odznaka.nastepna { border: .3mm solid var(--atrament); }
+.odznaka.nastepna .poz, .odznaka.nastepna .co { color: var(--atrament); }
+
+/* ——— list ——— */
+.list p { font-size: 11pt; line-height: 1.65; color: var(--tekst); max-width: 68ch; margin-bottom: 4mm; }
+.list .podpis-listu { margin-top: 12mm; }
+.list .podpis-listu .kto { font-size: 11pt; font-weight: 650; color: var(--atrament); }
+.list .linia-podpisu { width: 62mm; border-top: .2mm solid var(--atrament); margin-bottom: 2mm; }
+
+/* ——— wkład kliniki (roczny) ——— */
+.wklad { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8mm; }
+.wklad > div { border-top: .2mm solid var(--wlos); padding: 4mm 0 6mm; }
+.wklad .liczba { font-size: 28pt; font-weight: 650; letter-spacing: -.02em; color: var(--atrament); line-height: 1.05; }
+.wklad .opis { font-size: 9.5pt; color: var(--tekst); margin-top: 1.5mm; }
+.pola tbody[data-lista] > tr:nth-child(n+3), .pola div[data-lista] > :nth-child(n+3) { display: none; }
+.pola td.l { white-space: normal; }
+.pola .modul svg text { font-size: 6px; }
+.pola td.l [data-p] { font-size: 7pt !important; }
+
+/* ——— audyt 3.12 ——— */
+/* Cztery liczby bohaterskie przeglądu kwartalnego: siatka 2 × 2 z kreską nad każdą (wcześniej klasa bez stylu — liczby stały
+   jedna pod drugą, etykiety dotykały podpisów). */
+.wiersze-bohater { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; row-gap: 9mm; }
+.wiersze-bohater .wb { border-top: .2mm solid var(--wlos); padding-top: 4mm; }
+.wiersze-bohater .bohater .liczba { font-size: 44pt; }
+.wiersze-bohater .bohater .jedn { font-size: 17pt; }
+.wiersze-bohater .bohater .przybl { font-size: 30pt; font-weight: 500; }
+/* Słowa odmieniane po liczbie (data-odm) — w trybie pól podkreślone, żeby generator wiedział, że ich nie podmienia. */
+.pola [data-odm] { text-decoration: underline dotted var(--blekit); text-underline-offset: 1mm; }
+.odznaka .co { text-wrap: balance; }
+.wiersze-bohater .wb { min-width: 0; }
+.pola .wiersze-bohater .bohater { flex-wrap: wrap; }
+.pola [data-p] { overflow-wrap: anywhere; }
+.pola th [data-p], .pola .zm [data-p] { font-size: 7pt !important; }
+.pola .zm { white-space: normal; }
+
+/* runda 2: mała kula pasa tytułowego tylko w wyglądzie, który ją pokazuje */
+.kula-mala { display: none; }
+.styl-b .kula-mala { display: block; }
+/* runda 2: tabela gęsta (stan modułów) */
+table.gesta td { padding-top: 1.7mm !important; padding-bottom: 1.7mm !important; font-size: 9.3pt; }
