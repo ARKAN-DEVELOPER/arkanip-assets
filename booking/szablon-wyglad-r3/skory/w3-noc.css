@@ -1,0 +1,90 @@
+/* Booking Page — skórka W3 „Noc” (ciemny wariant panelu medycznego / Workspace: grafitowy granat, karty z delikatną poświatą marki).
+   Tylko wygląd: klasy i kolejność elementów szablonu bez zmian. Kolor marki z --bk-kolor (kolor.css). Kroje Wix Madefor. */
+:root {
+  --font-sans: "Wix Madefor Text", "Inter", system-ui, sans-serif;
+  --k-nagl: "Wix Madefor Display", "Wix Madefor Text", system-ui, sans-serif;
+  /* skala „slate” odwrócona: jasny tekst na ciemnym tle */
+  --color-slate-950: #f4f7fc; --color-slate-900: #eef2f9; --color-slate-800: #dfe6f2; --color-slate-700: #c6d0e2;
+  --color-slate-600: #a9b5cc; --color-slate-500: #98a5bd; --color-slate-400: #8794ad; --color-slate-300: #3a4659;
+  --color-slate-200: #2a3445; --color-slate-100: #1d2532; --color-slate-50: #171e29;
+  --color-white: #131a25;
+  --color-blue-50: oklch(from var(--bk) .26 calc(c * .22) h);
+  --color-blue-100: oklch(from var(--bk) .3 calc(c * .3) h);
+  --color-blue-200: oklch(from var(--bk) .4 calc(c * .45) h);
+  --color-blue-700: oklch(from var(--bk) .8 calc(c * .7) h);
+  --color-blue-800: oklch(from var(--bk) .86 calc(c * .55) h);
+  --color-red-50: #2a1418; --color-red-300: #e5717f; --color-red-500: #f0848f; --color-red-600: #f39aa3; --color-red-700: #f7b3ba;
+  --radius-xl: 14px; --radius-2xl: 18px; --radius-3xl: 24px;
+  --k-karta: inset 0 1px 0 rgb(255 255 255 / .05), 0 0 0 1px rgb(255 255 255 / .06), 0 24px 48px -28px rgb(0 0 0 / .8);
+  --k-fokus: 0 0 0 1px oklch(from var(--bk) .7 c h), 0 0 0 4px oklch(from var(--bk) .6 c h / .25);
+  --k-krzywa: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: dark;
+}
+body { background: #0b111a }
+.fixed.inset-0.\-z-10 { background: radial-gradient(60% 50% at 15% 0%, oklch(from var(--bk) .35 calc(c * .5) h / .35), transparent 70%), radial-gradient(50% 50% at 100% 100%, oklch(from var(--bk) .3 calc(c * .4) h / .25), transparent 70%), #0b111a !important }
+.fixed.inset-0.\-z-10 > .rounded-full { display: none }
+.text-white { color: #fff }
+/* logo na ciemnym: biała podkładka, żeby kolory marki zostały czytelne */
+img.logo-kliniki { background: #fff; border-radius: 10px; padding: 4px 8px; box-sizing: content-box }
+
+.t-nagl, .t-tyt, h1, h2, h3, .num { font-family: var(--k-nagl) }
+.t-nagl, h2 { font-weight: 650 !important; letter-spacing: -.02em !important }
+.t-tyt, h3 { font-weight: 650 !important; letter-spacing: -.015em !important }
+.num { letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.t-btn { letter-spacing: 0; font-size: 14px; font-weight: 650; text-transform: none !important }
+.t-etyk { letter-spacing: .06em; font-weight: 650 }
+
+header.sticky { background: rgb(11 17 26 / .7) !important; border-color: rgb(255 255 255 / .06) !important }
+div.cursor-text { background: #131a25 !important; border-color: transparent !important; border-radius: 16px !important; box-shadow: var(--k-karta) !important }
+div.cursor-text:has(input:focus) { box-shadow: var(--k-fokus) !important }
+div.cursor-text input { color: #eef2f9 }
+
+.mt-6.mb-8.border-b { border-bottom-color: rgb(255 255 255 / .06) !important }
+button.border-b-2.\-mb-px { color: var(--color-slate-500) !important }
+button.border-b-2.border-blue-600 { color: #fff !important; border-color: oklch(from var(--bk) .7 c h) !important }
+
+.kafel { background: linear-gradient(180deg, #172030, #131a25) !important; backdrop-filter: none !important; border-color: transparent !important; border-radius: 24px !important; box-shadow: var(--k-karta) !important;
+  transition: transform .45s var(--k-krzywa), box-shadow .45s var(--k-krzywa) !important }
+.kafel:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 0 0 1px oklch(from var(--bk) .6 c h / .35), 0 30px 60px -30px oklch(from var(--bk) .4 c h / .6) !important }
+.kafel .h-52 { margin: 7px 7px 0; border-radius: 18px; overflow: hidden }
+.kafel .h-52 > div[class*="from-"] { background: linear-gradient(0deg, #131a25, transparent 60%) !important }
+.kafel-btn, button.bg-blue-500, button.bg-blue-600:not(:disabled) {
+  background: var(--bk-gradient) !important; border-radius: 12px !important; color: #fff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 10px 24px -12px oklch(from var(--bk) .55 c h / .9) !important }
+.kafel-btn:hover, button.bg-blue-600:not(:disabled):hover { filter: brightness(1.08) }
+button.bg-blue-600:disabled { background: #232c3b !important; color: #8794ad !important }
+
+.bm-tlo { background: rgb(3 6 12 / .65) !important; backdrop-filter: blur(6px) }
+.bm-okno { background: #0f1520 !important; box-shadow: 0 0 0 1px rgb(255 255 255 / .07), 0 40px 80px -30px rgb(0 0 0 / .9) !important }
+@media (min-width: 1024px) { .bm-okno { border-radius: 24px !important } .bm-okno > section { border-radius: 18px !important } }
+.bm-okno > section { background: #131a25 !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05) }
+.bm-stopka { border-top-color: rgb(255 255 255 / .06) !important }
+.bm-okno button.rounded-full.bg-slate-100 { background: #1d2532 !important; color: #c6d0e2 !important }
+.bm-okno span.bg-blue-600 { background: oklch(from var(--bk) .6 c h) !important }
+.bm-okno button.ring-blue-600 { border-color: transparent !important; --tw-ring-shadow: none !important; background: oklch(from var(--bk) .25 calc(c * .3) h) !important; box-shadow: inset 0 0 0 1.5px oklch(from var(--bk) .68 c h) !important }
+.bm-okno span.ring-blue-600 { --tw-ring-color: oklch(from var(--bk) .7 c h) !important }
+.bm-okno .text-blue-600 { color: oklch(from var(--bk) .78 calc(c * .8) h) !important }
+
+button.num-kal:not(.bg-blue-600):not(:disabled) { color: #eef2f9 }
+button.num-kal:not(.bg-blue-600):not(:disabled):hover { background: #1d2532 }
+button.num-kal.bg-blue-600 { background: oklch(from var(--bk) .58 c h) !important; box-shadow: 0 8px 20px -8px oklch(from var(--bk) .5 c h / .8) !important }
+button.num-godz { background: #182030 !important; border-color: transparent !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: #eef2f9 !important }
+button.num-godz:hover { box-shadow: inset 0 0 0 1px oklch(from var(--bk) .7 c h / .6) }
+button.num-godz.bg-blue-600 { background: oklch(from var(--bk) .58 c h) !important }
+
+.bm-okno input.t-pole { background: #0f1520 !important; border-color: #4a576d !important; color: #eef2f9 !important; border-radius: 12px !important }
+.bm-okno input.t-pole::placeholder { color: #7c89a3 }
+.bm-okno input.t-pole:focus { border-color: oklch(from var(--bk) .7 c h) !important; box-shadow: var(--k-fokus) !important }
+.bm-okno input.t-pole.border-red-300 { border-color: #e5717f !important; background: #1d1418 !important }
+.bm-okno label.h-12 { background: #0f1520 !important; border-color: #2a3445 !important }
+.bm-okno .text-red-500, .bm-okno .text-red-600 { color: #f39aa3 !important }
+
+div.z-\[999\] { background: #131a25 !important; border-color: transparent !important; border-radius: 20px !important; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -20px rgb(0 0 0 / .9) !important; color: #c6d0e2 }
+footer:not(.bm-stopka) { background: #0b111a !important; border-top-color: rgb(255 255 255 / .06) !important }
+
+button { transition-property: transform, box-shadow, background-color, color, border-color, filter; transition-duration: .18s }
+button:active:not(:disabled) { transform: scale(.97) }
+.bm-cialo > * { animation: bk-wjazd .46s var(--k-krzywa) both }
+@keyframes bk-wjazd { from { opacity: 0; transform: translateY(6px) } }
+:focus-visible { outline: 2px solid oklch(from var(--bk) .75 c h) !important; outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }

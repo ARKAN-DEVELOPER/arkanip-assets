@@ -1,0 +1,79 @@
+/* Booking Page — skórka W2 „Karta” (język nowego Workspace: spokój, biel, obwódka-cień zamiast ramek, mniej szkła).
+   Tylko wygląd: klasy i kolejność elementów szablonu bez zmian. Kolor marki z --bk-kolor (kolor.css). Krój Inter, nagłówki 600–650 z ujemnym odstępem. */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-slate-950: #0a0f1a; --color-slate-900: #111827; --color-slate-800: #1f2937; --color-slate-700: #374151;
+  --color-slate-600: #4b5563; --color-slate-500: #5b6474; --color-slate-400: #636e80; --color-red-500: #c8324a; --color-red-600: #b91c1c; --color-slate-300: #c9ced8;
+  --color-slate-200: #e4e7ec; --color-slate-100: #f1f3f6; --color-slate-50: #f7f8fa;
+  --radius-xl: 12px; --radius-2xl: 16px; --radius-3xl: 20px;
+  --k-ring: 0 0 0 1px rgb(17 24 39 / .07);
+  --k-karta: 0 0 0 1px rgb(17 24 39 / .06), 0 1px 2px rgb(17 24 39 / .04), 0 8px 24px -12px rgb(17 24 39 / .12);
+  --k-karta-hover: 0 0 0 1px rgb(17 24 39 / .08), 0 2px 4px rgb(17 24 39 / .05), 0 22px 40px -18px rgb(17 24 39 / .22);
+  --k-fokus: 0 0 0 1px var(--color-blue-600), 0 0 0 4px oklch(from var(--bk) .6 c h / .16);
+  --k-krzywa: cubic-bezier(.2, .8, .2, 1);
+}
+body { background: #f7f8fa }
+.fixed.inset-0.\-z-10 { background: #f7f8fa !important }
+.fixed.inset-0.\-z-10 > .rounded-full { display: none }
+
+.t-nagl, h2 { font-weight: 650 !important; letter-spacing: -.025em !important }
+.t-tyt, h3 { font-weight: 600 !important; letter-spacing: -.02em !important }
+.num { font-family: "Inter", system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.num-kal, .num-godz { font-weight: 600 }
+.t-btn { letter-spacing: -.005em; font-size: 14px; font-weight: 600; text-transform: none !important }
+.t-etyk { letter-spacing: 0; text-transform: none; font-size: 12.5px; font-weight: 600; color: var(--color-slate-500) }
+.t-tekst { letter-spacing: -.01em; font-weight: 500 }
+
+header.sticky { background: rgb(255 255 255 / .85) !important; border-color: rgb(17 24 39 / .06) !important }
+div.cursor-text { background: #fff !important; border-color: transparent !important; border-radius: 12px !important; box-shadow: var(--k-karta) !important }
+div.cursor-text:has(input:focus) { box-shadow: var(--k-fokus) !important }
+
+/* zakładki: segment w szarej szynie */
+.mt-6.mb-8.border-b { border-bottom-color: transparent !important }
+.mt-6.mb-8.border-b > div:first-child { background: #eceef2; padding: 4px; border-radius: 12px; display: inline-flex; gap: 2px }
+button.border-b-2.\-mb-px { border: 0 !important; margin: 0 !important; padding: 7px 14px !important; border-radius: 9px; font-size: 14px !important; color: var(--color-slate-600) !important; transition: background .2s, box-shadow .2s, color .2s }
+button.border-b-2.border-blue-600 { background: #fff !important; color: var(--color-slate-900) !important; box-shadow: 0 0 0 1px rgb(17 24 39 / .05), 0 1px 3px rgb(17 24 39 / .1) }
+
+/* karty usług: biel, obwódka-cień, zdjęcie z marginesem */
+.kafel { background: #fff !important; backdrop-filter: none !important; border-color: transparent !important; border-radius: 20px !important; box-shadow: var(--k-karta) !important;
+  transition: transform .4s var(--k-krzywa), box-shadow .4s var(--k-krzywa) !important }
+.kafel:hover { box-shadow: var(--k-karta-hover) !important; transform: translateY(-2px) }
+.kafel .h-52 { margin: 6px 6px 0; border-radius: 15px; overflow: hidden }
+.kafel-btn, button.bg-blue-500, button.bg-blue-600:not(:disabled) {
+  background: linear-gradient(180deg, oklch(from var(--bk) .6 c h), var(--color-blue-600)) !important; border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 0 0 1px oklch(from var(--bk) .45 c h), 0 2px 4px -1px oklch(from var(--bk) .4 c h / .45) !important }
+.kafel-btn:hover, button.bg-blue-600:not(:disabled):hover { filter: brightness(1.05) }
+.num-zl, .num-min { color: var(--color-slate-500) }
+
+/* okno rezerwacji: jasnoszara lewa kolumna, biała karta, brak koloru w tle */
+.bm-tlo { background: rgb(10 15 26 / .42) !important; backdrop-filter: blur(4px) }
+.bm-okno { background: #f3f4f7 !important; box-shadow: 0 0 0 1px rgb(17 24 39 / .08), 0 40px 80px -30px rgb(17 24 39 / .45) !important }
+@media (min-width: 1024px) { .bm-okno { border-radius: 22px !important } .bm-okno > section { border-radius: 17px !important; box-shadow: var(--k-karta) } }
+.bm-okno > section { background: #fff !important }
+.bm-stopka { border-top-color: rgb(17 24 39 / .06) !important; background: #fff }
+.bm-okno button.rounded-full.bg-slate-100 { background: #f1f3f6 !important }
+.bm-okno span.rounded-full.bg-blue-600 { box-shadow: none }
+.bm-okno button.ring-blue-600 { border-color: transparent !important; --tw-ring-shadow: none !important; background: #fff !important; box-shadow: 0 0 0 1.5px var(--color-blue-600), 0 1px 3px rgb(17 24 39 / .08) !important }
+
+button.num-kal { border-radius: 10px !important }
+button.num-kal:not(.bg-blue-600):not(:disabled):hover { background: #f1f3f6 }
+button.num-kal.bg-blue-600 { box-shadow: 0 0 0 1px oklch(from var(--bk) .45 c h), 0 4px 10px -4px oklch(from var(--bk) .4 c h / .5) !important }
+button.num-godz { border-color: transparent !important; border-radius: 10px !important; box-shadow: var(--k-ring), 0 1px 2px rgb(17 24 39 / .05); color: var(--color-slate-900) !important }
+button.num-godz:hover { box-shadow: 0 0 0 1px oklch(from var(--bk) .55 c h / .6), 0 1px 2px rgb(17 24 39 / .05) }
+button.num-godz.bg-blue-600, button.num-godz.text-white { color: #fff !important }
+
+.bm-okno input.t-pole { background: #fff !important; border-color: #8a93a3 !important; border-radius: 10px !important }
+.bm-okno input.t-pole:focus { border-color: var(--color-blue-600) !important; box-shadow: var(--k-fokus) !important }
+.bm-okno input.t-pole.border-red-300 { border-color: #c8324a !important; background: #fff !important; box-shadow: 0 0 0 3px rgb(200 50 74 / .1) }
+.bm-okno label.text-\[13px\] { font-weight: 600 !important; color: var(--color-slate-800) !important }
+.bm-okno label.h-12 { background: #fff !important; border-color: #d5d9e0 !important }
+
+div.z-\[999\] { background: #fff !important; border-color: transparent !important; border-radius: 16px !important; box-shadow: 0 0 0 1px rgb(17 24 39 / .07), 0 24px 48px -20px rgb(17 24 39 / .3) !important }
+footer:not(.bm-stopka) { background: #fff !important }
+
+button { transition-property: transform, box-shadow, background-color, color, border-color, filter; transition-duration: .16s }
+button:active:not(:disabled) { transform: scale(.98) }
+.bm-cialo > * { animation: bk-wjazd .32s var(--k-krzywa) both }
+@keyframes bk-wjazd { from { opacity: 0; transform: translateY(4px) } }
+:focus-visible { outline: 2px solid var(--color-blue-600) !important; outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }

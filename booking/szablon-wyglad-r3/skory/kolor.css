@@ -1,0 +1,23 @@
+/* Booking Page — kolor marki kliniki z jednej zmiennej.
+   --bk-kolor ustawia ładowacz z marka.kolor (GET konfiguracja). Cała paleta „blue-*” szablonu (przyciski, zaznaczenia, kalendarz,
+   obwódki, cienie) liczy się z niej w OKLCH przy stałej jasności — ten sam szablon dla każdej kliniki, kontrast tekstu na przycisku ≥ 4,5 : 1. */
+:root {
+  --bk: var(--bk-kolor, #2563eb);
+  --color-blue-50: oklch(from var(--bk) .975 calc(c * .16) h);
+  --color-blue-100: oklch(from var(--bk) .945 calc(c * .3) h);
+  --color-blue-200: oklch(from var(--bk) .895 calc(c * .48) h);
+  --color-blue-400: oklch(from var(--bk) .7 calc(c * .9) h);
+  --color-blue-500: oklch(from var(--bk) .57 c h);
+  --color-blue-600: oklch(from var(--bk) .525 c h);
+  --color-blue-700: oklch(from var(--bk) .465 c h);
+  --color-blue-800: oklch(from var(--bk) .4 calc(c * .9) h);
+  --color-blue-900: oklch(from var(--bk) .33 calc(c * .8) h);
+  --bk-jasny: oklch(from var(--bk) .68 c h);
+  --bk-tint: oklch(from var(--bk) .72 calc(c * .8) h);
+  --bk-cien: oklch(from var(--bk) .42 c h);
+  --bk-gradient: linear-gradient(135deg, var(--bk-jasny) 0%, var(--color-blue-600) 52%, var(--color-blue-700) 100%);
+}
+/* klasy szablonu z wartością koloru wpisaną na stałe (nie ze zmiennej) */
+.bg-\[\#EEF6FF\] { background-color: var(--color-blue-50) }
+.border-\[\#d3e8ff\] { border-color: var(--color-blue-200) }
+.selection\:bg-blue-100 ::selection { background: var(--color-blue-100) }
