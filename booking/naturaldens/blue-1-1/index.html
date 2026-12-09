@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rezerwacja Wizyt</title>
+    <!-- fonty z własnego serwera (assets/fonty.css), bez Google Fonts — Audytor 1.12 -->
+    <link href="/assets/fonty.css" rel="stylesheet">
+    <script>
+      /* Jeden wspólny front dla wszystkich klinik (<domena booking>/<kod>). Adres webhooków z {kod}; "atrapa" = podgląd bez backendu. */
+      window.CONFIG = { api: "https://<instancja n8n>/webhook/{kod}-booking-" };
+    </script>
+    <script>
+      /* Turnstile (jak w Blue): jeden niewidoczny widget, token dokładany do rezerwacji i prośby o kontakt. Klucz witryny kliniki z GET konfiguracja
+         (window.BK_TURNSTILE ustawia ładowacz). Bez klucza (podgląd) widżet się nie ładuje. */
+      window.BKT = (function () {
+        var stan = { id: null, token: '' };
+        function start() {
+          if (stan.id !== null) return;
+          if (window.BK_TURNSTILE === undefined) { setTimeout(start, 200); return; }
+          if (!window.BK_TURNSTILE) return;
+          if (!window.turnstile) {
+            if (!document.getElementById('ts-skrypt')) { var s = document.createElement('script'); s.id = 'ts-skrypt'; s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; document.head.appendChild(s); }
+            setTimeout(start, 200); return;
+          }
+          var box = document.createElement('div');
+          box.id = 'ts-bk';
+          box.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147483000';
+          document.body.appendChild(box);
+          stan.id = window.turnstile.render('#ts-bk', {
+            sitekey: window.BK_TURNSTILE,
+            appearance: 'interaction-only',
+            callback: function (t) { stan.token = t; },
+            'expired-callback': function () { stan.token = ''; window.turnstile.reset(stan.id); },
+            'error-callback': function () { stan.token = ''; }
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+        return {
+          token: function () { return stan.token; },
+          odnow: function () { if (stan.id !== null && window.turnstile) { stan.token = ''; window.turnstile.reset(stan.id); } }
+        };
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/booking.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="/ladowacz.js"></script>
+  </body>
+</html>
