@@ -1,0 +1,106 @@
+/* Booking Page — runda 4: warstwa poprawek na szablonie Blue 1:1 (ładowana po booking.css).
+   Zmienia wyłącznie wygląd trzech miejsc: wybór terminu i godziny (język W1 „Szkło”), checkboxy (W1), ekran potwierdzenia.
+   Kolory tylko ze zmiennych palety szablonu (--color-blue-*), więc ten sam plik działa dla Blue i Naturaldens. */
+:root {
+  --r4-akcent: var(--color-blue-600);
+  --r4-gradient: linear-gradient(135deg, var(--color-blue-700) 0%, var(--color-blue-800) 55%, var(--color-blue-900) 100%); /* zapas dla starszych przeglądarek */
+  /* kolor marki przyciemniany tylko tyle, ile trzeba: ciemna marka (ND) zostaje sobą, jasna (Blue) schodzi do kontrastu bieli ≥ 4,5:1 */
+  --r4-gradient: linear-gradient(135deg, oklch(from var(--color-blue-600) min(l, .63) c h) 0%, oklch(from var(--color-blue-600) min(l, .545) c h) 50%, oklch(from var(--color-blue-600) min(l, .46) c h) 100%);
+  --r4-cien-kafel: inset 0 1px 0 #fff, inset 0 0 0 1px color-mix(in srgb, var(--color-blue-600) 14%, transparent), 0 1px 2px rgb(16 40 110 / .06), 0 4px 10px -6px rgb(16 40 110 / .22);
+  --r4-cien-wybor: inset 0 1px 0 rgb(255 255 255 / .28), 0 10px 22px -10px color-mix(in srgb, var(--color-blue-800) 85%, transparent);
+  --r4-krzywa: cubic-bezier(.3, 1.22, .42, 1);
+}
+
+/* ——— wybór terminu: dni jako białe kafelki ——— */
+button.num-kal:not(:disabled):not(.bg-blue-600) {
+  background: linear-gradient(180deg, #fff, #fbfcff) !important; border-color: transparent !important;
+  box-shadow: var(--r4-cien-kafel); color: #0f172a;
+  transition: transform .18s var(--r4-krzywa), box-shadow .18s ease, background .18s ease;
+}
+button.num-kal:not(:disabled):not(.bg-blue-600):hover {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-blue-600) 55%, transparent), 0 6px 14px -8px rgb(16 40 110 / .3); transform: translateY(-1px);
+}
+button.num-kal.bg-blue-600 {
+  background: var(--r4-gradient) !important; box-shadow: var(--r4-cien-wybor) !important; border-radius: 14px !important;
+  animation: r4-wybor .32s var(--r4-krzywa);
+}
+/* dni bez terminów i nazwy dni tygodnia: czytelne (≥ 4,5:1), ale bez kafla — klikalne są tylko dni na kafelkach */
+button.num-kal:disabled, .bm-okno .text-slate-300[title] { opacity: 1; color: #6b7588 !important; font-weight: 500 !important; background: transparent !important; box-shadow: none !important }
+.bm-okno .text-\[10px\].tracking-wider.py-2 { color: #64748b !important }
+
+/* ——— godziny: kafelki, wybrana z gradientem marki ——— */
+button.num-godz { border-color: transparent !important; background: #fff !important; box-shadow: var(--r4-cien-kafel); color: #0f172a !important;
+  transition: transform .18s var(--r4-krzywa), box-shadow .18s ease }
+button.num-godz:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-blue-600) 55%, transparent), 0 8px 16px -10px rgb(16 40 110 / .35) !important; transform: translateY(-1px) }
+button.num-godz.bg-blue-600, button.num-godz.text-white {
+  background: var(--r4-gradient) !important; color: #fff !important; box-shadow: var(--r4-cien-wybor) !important; animation: r4-wybor .32s var(--r4-krzywa) }
+@keyframes r4-wybor { 0% { transform: scale(.94) } 60% { transform: scale(1.03) } 100% { transform: none } }
+
+/* wybrany specjalista nad kalendarzem: cienka obwódka zamiast grubej ramki */
+.bm-okno button.ring-blue-600 { border-color: transparent !important; --tw-ring-shadow: 0 0 #0000 !important;
+  box-shadow: inset 0 0 0 1.5px var(--color-blue-600), 0 8px 18px -12px color-mix(in srgb, var(--color-blue-700) 60%, transparent) !important }
+
+/* ——— checkboxy (W1): własny kwadrat, gradient marki po zaznaczeniu, sprężynka ——— */
+.bm-okno input[type=checkbox], div.z-\[999\] input[type=checkbox] {
+  appearance: none; -webkit-appearance: none; flex: none; width: 22px !important; height: 22px !important; margin: 0; border-radius: 7px !important;
+  background: #fff; box-shadow: inset 0 0 0 1.5px #8a99b4, 0 1px 2px rgb(16 40 110 / .08); cursor: pointer; display: inline-grid; place-content: center;
+  transition: box-shadow .18s ease, background .18s ease, transform .18s var(--r4-krzywa);
+}
+.bm-okno input[type=checkbox]::after {
+  content: ""; width: 12px; height: 12px; transform: scale(0); transition: transform .22s var(--r4-krzywa);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3l2.5 2.4 5.1-5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.bm-okno input[type=checkbox]:hover { box-shadow: inset 0 0 0 1.5px var(--color-blue-600), 0 1px 2px rgb(16 40 110 / .08) }
+.bm-okno input[type=checkbox]:checked { background: var(--r4-gradient); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 4px 10px -4px color-mix(in srgb, var(--color-blue-700) 70%, transparent) }
+.bm-okno input[type=checkbox]:checked::after { transform: scale(1) }
+.bm-okno input[type=checkbox]:active { transform: scale(.9) }
+.bm-okno input[type=checkbox]:focus-visible { outline: 2px solid var(--color-blue-600); outline-offset: 2px }
+.bm-okno input[type=checkbox].outline-red-300 { outline: 0 !important; box-shadow: inset 0 0 0 2px #dc2626, 0 0 0 4px rgb(220 38 38 / .12) }
+/* „Rezerwuję wizytę dla dziecka” — kafel; po zaznaczeniu w kolorze marki */
+.bm-okno label[for=bm-dziecko] { background: #fff !important; border-color: transparent !important; box-shadow: var(--r4-cien-kafel); border-radius: 14px !important; transition: box-shadow .18s ease, background .18s ease }
+.bm-okno label[for=bm-dziecko]:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-blue-600) 45%, transparent) }
+.bm-okno label[for=bm-dziecko]:has(:checked) { background: var(--color-blue-50) !important; box-shadow: inset 0 0 0 1.5px var(--color-blue-600) }
+
+/* ——— potwierdzenie: konkret zamiast ikonki i hasła ——— */
+.bm-cialo > div:has(> .bg-emerald-100) { display: flex; flex-direction: column; gap: 16px; text-align: left; max-width: 560px; padding-top: 4px }
+.bm-cialo > div:has(> .bg-emerald-100) > .bg-emerald-100 { display: none }
+.bm-cialo > div:has(> .bg-emerald-100) > div:has(> h3) { display: contents }
+/* status + numer rezerwacji: spokojna linia z kropką */
+.bm-cialo div:has(> .bg-emerald-100) span.bg-emerald-50 { order: 1; align-self: flex-start; margin: 0; padding: 0; background: none; border: 0; border-radius: 0;
+  text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 650; color: #047857; display: inline-flex; align-items: center; gap: 10px }
+.bm-cialo div:has(> .bg-emerald-100) span.bg-emerald-50::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #10b981; box-shadow: 0 0 0 4px rgb(16 185 129 / .15) }
+/* „Dziękujemy…” zostaje dla czytników ekranu, wizualnie prowadzi karta wizyty */
+.bm-cialo div:has(> .bg-emerald-100) h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+/* karta wizyty */
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 { order: 2; background: #fff; border: 0; border-radius: 20px; padding: 22px 22px 18px;
+  box-shadow: 0 0 0 1px rgb(15 23 42 / .07), 0 1px 2px rgb(15 23 42 / .04), 0 18px 36px -24px rgb(16 40 110 / .35) }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 { display: flex; flex-direction: column; gap: 14px }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > * { margin: 0 !important }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 { order: 1; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child { order: 2; border-bottom: 0; border-top: 1px solid rgb(15 23 42 / .07); padding: 14px 0 0; align-items: flex-start; gap: 12px }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child .text-right span { white-space: nowrap }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child span.text-slate-400 { color: #64748b }
+.bm-okno:has(.bg-emerald-100) .bm-stopka button.text-slate-400 { color: #475569 }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:last-child { order: 3 }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child h4 { font-size: 16px; line-height: 1.3 }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child p { color: #0f172a; font-size: 16px }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 { gap: 14px 18px; font-size: 13px }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div > span:first-child { color: #64748b; font-weight: 500; margin-bottom: 3px }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div > span:last-child { font-size: 15px; color: #0f172a; text-transform: none }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:nth-child(-n+2) > span:last-child { font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; font-family: Onest, system-ui, sans-serif }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 svg { display: none }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:last-child { border-color: rgb(15 23 42 / .07); font-size: 13px; color: #475569; line-height: 1.5 }
+/* co dalej: SMS */
+.bm-cialo div:has(> .bg-emerald-100) h3 + p { order: 3; margin: 0; max-width: none; font-size: 14px; color: #334155; padding: 12px 16px; border-radius: 14px;
+  background: #f4f6f9; box-shadow: inset 0 0 0 1px rgb(15 23 42 / .05) }
+/* dodaj do kalendarza */
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap { order: 4; justify-content: flex-start; padding-top: 0 }
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap > * { border-color: transparent !important; box-shadow: var(--r4-cien-kafel) !important; border-radius: 12px; font-size: 13px; padding: 9px 14px }
+
+/* nagłówek telefonu na potwierdzeniu: bez nieaktualnego „Wybierz dogodną godzinę” */
+.bm-okno:has(.bg-emerald-100) .bm-nag-tyt, .bm-okno:has(.bg-emerald-100) .bm-nag-pod { display: none }
+@media (max-width: 520px) {
+  .bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:first-child { grid-column: 1 / -1 }
+  .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 { padding: 18px 18px 16px }
+}
+@media (prefers-reduced-motion: reduce) { .bm-okno *, .bm-okno *::after { animation: none !important; transition: none !important } }
