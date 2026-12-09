@@ -1,0 +1,9 @@
+# Nagłówki bezpieczeństwa Booking Page (Netlify). <instancja n8n> podmienia narzędzie wdrożenia. Bez Google Tag Managera i analityki.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://<instancja n8n>; img-src 'self' data: blob: https://assets.cdn.filesafe.space https://rezerwacja.arkanip.pl; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin

@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="pl" data-wariant="blekit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>Rezerwacja wizyty</title>
+<script>
+/* Booking Page — Naturaldens (model nakładkowy). Kontrakt 4 webhooków modułu booking 1.2.0 (konfiguracja GET, dostepnosc, rezerwacja, kontakt).
+   api: szablon adresu webhooków z {kod}; "atrapa" = podgląd bez backendu (dane i terminy wymyślone, zero zapytań do sieci).
+   wariant: blekit | marka | katalog. Bez analityki, bez Google Tag Managera, bez ciasteczek. */
+window.CONFIG = {
+  api: "https://<instancja n8n>/webhook/{kod}-booking-",
+  apiKlinik: {},
+  kod: "",
+  wariant: "blekit",
+  turnstileSiteKey: "",
+  atrapa: null
+};
+</script>
+<!--FONTY-->
+<style>
+:root{
+  --tlo:#f5f7fb; --karta:#ffffff; --tekst:#0d1526; --tekst2:#4a5568; --tekst3:#6b7385; --linia:#e3e8f1; --linia2:#cfd6e3;
+  --akcent:#1d4ed8; --akcent2:#2563eb; --akcent-tlo:#eef3ff; --akcent-tekst:#1a46c4; --na-akcencie:#ffffff;
+  --blad:#b42318; --blad-tlo:#fff4f2; --blad-linia:#f8cfc8; --ok:#0b7a4b; --uwaga-tlo:#fff8eb; --uwaga-linia:#f3dfb3;
+  --r1:12px; --r2:18px; --r3:26px;
+  --cien1:0 1px 2px rgba(13,21,38,.05),0 1px 1px rgba(13,21,38,.03);
+  --cien2:0 1px 2px rgba(13,21,38,.04),0 8px 24px -8px rgba(13,21,38,.10),0 24px 48px -24px rgba(13,21,38,.12);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html[data-wariant="marka"]{
+  --tlo:#f7f7f8; --tekst:#1f2125; --tekst2:#4d5058; --tekst3:#6d7079; --linia:#e7e7ea; --linia2:#d3d4d9;
+  --akcent:#c41c24; --akcent2:#d91f26; --akcent-tlo:#fdf1f1; --akcent-tekst:#b01920;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 var(--font);color:var(--tekst);background:var(--tlo);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh}
+html[data-wariant="blekit"] body,html[data-wariant="katalog"] body{background-color:#f4f7fc;
+  background-image:radial-gradient(1000px 640px at 88% -12%,rgba(37,99,235,.15),rgba(37,99,235,0) 70%),radial-gradient(760px 520px at -12% 6%,rgba(147,197,253,.22),rgba(147,197,253,0) 70%);background-repeat:no-repeat}
+html[data-wariant="marka"] body{background-color:#f7f7f8;background-image:radial-gradient(900px 520px at 90% -12%,rgba(217,31,38,.06),rgba(217,31,38,0) 70%);background-repeat:no-repeat}
+input,textarea,h2,.zgoda{scroll-margin-top:110px}
+a{color:var(--akcent-tekst);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--akcent2);outline-offset:2px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pulapka{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.skok{position:absolute;left:12px;top:-60px;background:var(--karta);padding:10px 14px;border-radius:10px;box-shadow:var(--cien2);z-index:50}
+.skok:focus{top:12px}
+
+/* nagłówek */
+.gora{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(13,21,38,.06)}
+.gora-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:14px;min-width:0}
+.logo img{height:34px;width:auto;max-width:200px;object-fit:contain;display:block}
+.logo .kreska{width:1px;height:26px;background:var(--linia2)}
+.logo .napis{font-weight:650;font-size:14px;letter-spacing:.01em;color:var(--tekst2);white-space:nowrap}
+.gora-tel{font-size:14px;color:var(--tekst2);text-align:right;white-space:nowrap}
+.gora-tel a{font-weight:700;color:var(--tekst);text-decoration:none}
+.gora-tel a:hover{color:var(--akcent-tekst)}
+
+/* układ */
+.uklad{max-width:1180px;margin:0 auto;padding:28px 24px 40px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+main{outline:none;min-width:0}
+.tytul{margin:0 0 18px}
+.tytul h1{font-size:34px;line-height:1.12;letter-spacing:-.025em;font-weight:800;margin:0 0 6px;outline:none}
+.tytul p{margin:0;color:var(--tekst2);font-size:16px}
+
+/* kroki */
+.kroki{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.kroki li{min-width:0}
+.kroki button{all:unset;display:block;width:100%;cursor:default}
+.kroki button[data-mozna="1"]{cursor:pointer}
+.kroki .pasek{display:block;height:5px;border-radius:99px;background:var(--linia);overflow:hidden;position:relative}
+.kroki .pasek::after{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--akcent2),var(--akcent));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.kroki li.zrobiony .pasek::after,.kroki li.biezacy .pasek::after{transform:scaleX(1)}
+.kroki li.biezacy .pasek::after{opacity:.55}
+.kroki .etykieta{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--tekst3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kroki li.biezacy .etykieta{color:var(--tekst)}
+.kroki li.zrobiony .etykieta{color:var(--tekst2)}
+.kroki button[data-mozna="1"]:hover .etykieta{color:var(--akcent-tekst)}
+
+/* karta kroku */
+.karta{background:var(--karta);border:1px solid rgba(13,21,38,.07);border-radius:var(--r3);box-shadow:var(--cien2);padding:28px}
+.karta+.karta{margin-top:16px}
+.naglowek-kroku{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.naglowek-kroku h2{font-size:22px;letter-spacing:-.015em;font-weight:750;margin:0;outline:none}
+.naglowek-kroku .pod{color:var(--tekst2);font-size:14px;margin:4px 0 0}
+.wstecz{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--tekst2);padding:6px 2px;white-space:nowrap}
+.wstecz:hover{color:var(--akcent-tekst)}
+.wstecz:focus-visible{outline:3px solid var(--akcent2);outline-offset:2px}
+
+/* kategorie */
+.chipy{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--linia);background:var(--karta);color:var(--tekst2);cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--linia2);color:var(--tekst)}
+.chip[aria-pressed="true"]{background:var(--tekst);border-color:var(--tekst);color:#fff}
+
+/* lista usług */
+.lista{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.opcja{width:100%;display:flex;align-items:center;gap:16px;text-align:left;font:inherit;color:inherit;background:var(--karta);border:1px solid var(--linia);border-radius:var(--r2);padding:12px 18px 12px 12px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.opcja:hover{border-color:var(--linia2);box-shadow:var(--cien2);transform:translateY(-1px)}
+.opcja[aria-pressed="true"]{border-color:var(--akcent);box-shadow:0 0 0 1px var(--akcent) inset}
+.opcja .foto{width:64px;height:64px;border-radius:14px;flex:none;object-fit:cover;background:var(--akcent-tlo)}
+.opcja .foto.brak{display:grid;place-items:center;font-weight:750;color:var(--akcent-tekst);font-size:18px}
+.opcja .tresc{flex:1;min-width:0}
+.opcja .nazwa{display:block;font-weight:650;font-size:16px;line-height:1.3}
+.opcja .meta{display:block;color:var(--tekst3);font-size:14px;margin-top:3px}
+.cena-m{display:none}
+.opcja .cena{font-weight:750;font-size:16px;white-space:nowrap}
+.opcja .cena small{font-weight:600;color:var(--tekst3);font-size:13px}
+.opcja .dalej{color:var(--tekst3);font-size:22px;line-height:1;flex:none;margin-left:2px}
+.znacznik{display:inline-block;font-size:12px;font-weight:650;letter-spacing:.01em;padding:3px 9px;border-radius:99px;background:var(--akcent-tlo);color:var(--akcent-tekst);white-space:nowrap}
+
+/* lekarze */
+.inicjaly{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--tekst2);border:1.5px solid var(--linia2);background:linear-gradient(180deg,#fff,#f4f6fa)}
+.opcja img.inicjaly{object-fit:cover;padding:0}
+
+/* terminy */
+.dni-wrap{position:relative}
+.dni{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 22px;margin-bottom:-8px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);scroll-snap-type:x proximity;scrollbar-width:thin}
+.dzien{flex:none;scroll-snap-align:start;width:78px;padding:12px 6px 10px;text-align:center;font:inherit;color:inherit;background:var(--karta);border:1px solid var(--linia);border-radius:16px;cursor:pointer;transition:all .2s}
+.dzien:hover{border-color:var(--linia2)}
+.dzien .tydz{display:block;font-size:12px;font-weight:650;color:var(--tekst3);text-transform:uppercase;letter-spacing:.06em}
+.dzien .nr{display:block;font-size:24px;font-weight:750;letter-spacing:-.02em;line-height:1.2;margin:2px 0}
+.dzien .mies{display:block;font-size:12px;color:var(--tekst3)}
+.dzien .ile{display:block;font-size:11px;font-weight:650;color:var(--akcent-tekst);margin-top:4px}
+.dzien[aria-pressed="true"]{background:linear-gradient(180deg,var(--akcent2),var(--akcent));border-color:var(--akcent);color:#fff;box-shadow:0 10px 22px -10px var(--akcent)}
+.dzien[aria-pressed="true"] .tydz,.dzien[aria-pressed="true"] .mies,.dzien[aria-pressed="true"] .ile{color:rgba(255,255,255,.88)}
+.sekcja-h{font-size:14px;font-weight:700;color:var(--tekst2);margin:14px 0 10px}
+.godziny{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.godzina{min-height:48px;font:inherit;font-weight:650;font-size:16px;color:inherit;background:var(--karta);border:1px solid var(--linia);border-radius:14px;cursor:pointer;transition:all .18s}
+.godzina:hover{border-color:var(--akcent);color:var(--akcent-tekst)}
+.godzina[aria-pressed="true"]{background:var(--tekst);border-color:var(--tekst);color:#fff}
+.radio{display:flex;align-items:center;gap:10px;padding:8px 0}
+.radio input{width:20px;height:20px;accent-color:var(--akcent)}
+.pusto{text-align:center;padding:28px 12px}
+.pusto h3{margin:0 0 6px;font-size:18px}
+.pusto p{margin:0 auto 16px;color:var(--tekst2);max-width:420px}
+.wiersz-akcji{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:22px}
+
+/* przyciski */
+.przycisk{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font:inherit;font-weight:700;font-size:16px;letter-spacing:.005em;color:var(--na-akcencie);border:0;border-radius:16px;cursor:pointer;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--akcent2),var(--akcent));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -12px var(--akcent);transition:transform .15s,box-shadow .2s,opacity .2s}
+.przycisk::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);pointer-events:none}
+.przycisk:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 28px -12px var(--akcent)}
+.przycisk:active{transform:translateY(0)}
+.przycisk[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.przycisk.pelny{width:100%}
+.przycisk.jasny{color:var(--tekst);background:var(--karta);border:1px solid var(--linia2);box-shadow:var(--cien1)}
+.przycisk.jasny::before{display:none}
+.link{font:inherit;color:var(--akcent-tekst);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* komunikaty */
+.komunikat{border-radius:16px;padding:14px 16px;margin:0 0 16px;background:var(--akcent-tlo);color:var(--tekst);border:1px solid rgba(37,99,235,.15);font-size:15px}
+.komunikat.blad{background:var(--blad-tlo);border-color:var(--blad-linia);color:#7a1a12}
+.komunikat.uwaga{background:var(--uwaga-tlo);border-color:var(--uwaga-linia);color:#6a4a07}
+.komunikat .akcje{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.komunikat .akcje button{min-height:40px;padding:0 14px;font:inherit;font-size:14px;font-weight:650;border-radius:12px;border:1px solid currentColor;background:#fff;color:inherit;cursor:pointer}
+.siec{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:#111827;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:var(--cien2);max-width:calc(100% - 32px)}
+
+/* ładowanie */
+.ladowanie{display:flex;align-items:center;gap:12px;color:var(--tekst2);padding:14px 0}
+.kolko{width:20px;height:20px;border:2.5px solid var(--linia);border-top-color:var(--akcent);border-radius:50%;animation:obrot .9s linear infinite}
+@keyframes obrot{to{transform:rotate(360deg)}}
+.szkielet{height:88px;border-radius:var(--r2);background:linear-gradient(90deg,#eef1f6 0%,#f7f9fc 50%,#eef1f6 100%);background-size:200% 100%;animation:fala 1.4s ease-in-out infinite}
+@keyframes fala{to{background-position:-200% 0}}
+
+/* formularz */
+.siatka2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pole{margin-bottom:16px}
+.pole label{display:block;font-weight:650;font-size:14px;margin-bottom:7px}
+.pole .dopisek{font-weight:500;color:var(--tekst3)}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;min-height:52px;padding:14px 16px;font:inherit;color:inherit;background:#fbfcfe;border:1px solid var(--linia2);border-radius:14px;transition:border-color .15s,box-shadow .15s,background .15s}
+input:hover,textarea:hover{border-color:#b9c2d3}
+input:focus,textarea:focus{outline:none;border-color:var(--akcent);background:#fff;box-shadow:0 0 0 4px var(--akcent-tlo)}
+textarea{min-height:96px;resize:vertical}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--blad);box-shadow:0 0 0 3px var(--blad-tlo)}
+.blad-pola{color:var(--blad);font-size:13.5px;margin-top:6px;font-weight:550}
+.zgody{border-top:1px solid var(--linia);margin-top:6px;padding-top:16px}
+.zgoda{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:14.5px;line-height:1.5}
+.zgoda input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--akcent)}
+.zgoda .opcj{color:var(--tekst3)}
+.klauzula{font-size:13px;color:var(--tekst3);line-height:1.55;margin:6px 0 16px}
+.wybor-dziecko{display:flex;gap:12px;align-items:center;margin:0 0 16px;font-weight:600;font-size:15px}
+.wybor-dziecko input{width:20px;height:20px;accent-color:var(--akcent)}
+.ts{margin:4px 0 14px;min-height:0}
+.ts-info{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--tekst3);margin:0 0 14px}
+.ts-info .kropka{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none;margin-top:6px}
+
+/* potwierdzenie */
+.sukces{text-align:center;padding:12px 0 4px}
+.sukces svg{display:block;margin:4px auto 14px}
+.sukces h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.sukces .pod{color:var(--tekst2);margin:0 auto 20px;max-width:440px}
+.dane{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;text-align:left;background:#f8fafc;border:1px solid var(--linia);border-radius:18px;padding:18px 20px;margin:0 0 18px}
+.dane dt{color:var(--tekst3);font-size:14px}
+.dane dd{margin:0;font-weight:650}
+
+/* panel boczny */
+aside{position:sticky;top:86px;display:grid;gap:16px}
+.panel{background:var(--karta);border:1px solid rgba(13,21,38,.07);border-radius:var(--r3);box-shadow:var(--cien2);padding:22px}
+.panel h3{margin:0 0 14px;font-size:15px;font-weight:750;letter-spacing:-.005em}
+.wiz{display:grid;gap:0}
+.wiz div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--linia);font-size:14.5px}
+.wiz div:first-child{border-top:0;padding-top:0}
+.wiz dt{color:var(--tekst3)}
+.wiz dd{margin:0;font-weight:650;text-align:right}
+.wiz dd.puste{color:#a3aab8;font-weight:500}
+.bezp{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:11px}
+.bezp li{display:grid;grid-template-columns:8px 1fr;gap:12px;font-size:14px;line-height:1.45;color:var(--tekst2)}
+.bezp li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--akcent);margin-top:7px}
+.bezp b{color:var(--tekst);font-weight:650}
+.male{font-size:13.5px;color:var(--tekst3)}
+.male a{font-weight:600}
+.tel-duzy{display:block;font-size:20px;font-weight:750;letter-spacing:-.01em;color:var(--tekst);text-decoration:none;margin-top:2px}
+.tel-duzy:hover{color:var(--akcent-tekst)}
+
+/* stopka */
+footer{max-width:1180px;margin:0 auto;padding:8px 24px 40px;color:var(--tekst3);font-size:13px;line-height:1.6}
+.stopka-in{border-top:1px solid var(--linia);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.stopka-in nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.stopka-in a,.stopka-in button{color:var(--tekst2);font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;font-weight:600}
+.stopka-in a:hover,.stopka-in button:hover{color:var(--akcent-tekst);text-decoration:underline}
+
+/* okna */
+dialog{border:0;padding:0;border-radius:24px;max-width:760px;width:calc(100% - 32px);max-height:calc(100vh - 48px);box-shadow:0 30px 80px -20px rgba(13,21,38,.45);color:var(--tekst)}
+dialog::backdrop{background:rgba(13,21,38,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.okno-gora{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--linia)}
+.okno-gora h2{margin:0;font-size:18px}
+.okno-tresc{padding:20px 24px 28px;font-size:14.5px;line-height:1.65;color:#25304a}
+.okno-tresc h3{font-size:15px;margin:22px 0 6px;color:var(--tekst)}
+.okno-tresc ol{padding-left:22px;margin:6px 0}
+.okno-tresc li{margin:3px 0}
+.zamknij{font:inherit;font-weight:650;font-size:14px;border:1px solid var(--linia2);background:#fff;border-radius:12px;padding:8px 14px;cursor:pointer}
+.ciastka{position:fixed;left:24px;bottom:24px;z-index:40;max-width:420px;background:#fff;border:1px solid var(--linia);border-radius:20px;box-shadow:var(--cien2);padding:18px 20px;font-size:14px;color:var(--tekst2)}
+.ciastka p{margin:0 0 12px}
+.ciastka .przycisk{min-height:42px;padding:0 18px;font-size:14px;border-radius:12px}
+.podglad-wst{position:fixed;right:16px;bottom:16px;z-index:45;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7385;background:rgba(255,255,255,.9);border:1px dashed #c3cad8;border-radius:10px;padding:6px 10px}
+
+/* wariant KATALOG — katalog zdjęć jak szablon Blue */
+html[data-wariant="katalog"] .lista.siatka{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+html[data-wariant="katalog"] .lista.siatka li{display:flex}
+html[data-wariant="katalog"] .lista.siatka .opcja{flex-direction:column;align-items:stretch;padding:0;border-radius:22px;overflow:hidden;gap:0;height:100%}
+html[data-wariant="katalog"] .lista.siatka .opcja .dol{margin-top:auto}
+html[data-wariant="katalog"] .lista.siatka .opcja .foto{width:100%;height:auto;aspect-ratio:4/3;border-radius:0}
+html[data-wariant="katalog"] .lista.siatka .opcja .tresc{padding:14px 16px 4px}
+html[data-wariant="katalog"] .lista.siatka .opcja .dol{display:flex;margin-top:auto;align-items:center;justify-content:space-between;padding:6px 16px 16px;gap:8px}
+html[data-wariant="katalog"] .lista.siatka .opcja .dalej{display:none}
+html[data-wariant="katalog"] .lista.siatka .umow{font-size:13px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,var(--akcent2),var(--akcent));border-radius:12px;padding:9px 14px}
+.dol{display:contents}
+.umow{display:none}
+html[data-wariant="katalog"] .lista.siatka .umow{display:inline-block}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:1020px){
+  .uklad{grid-template-columns:1fr;padding:18px 16px 28px;gap:16px}
+  aside{position:static}
+  .panel-wiz{display:none}
+  html[data-wariant="katalog"] .lista.siatka{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .gora-in{padding:10px 16px}
+  .logo img{height:26px}
+  .logo .kreska,.logo .napis{display:none}
+  .gora-tel span{display:none}
+  .tytul h1{font-size:27px}
+  .tytul p{font-size:15px}
+  .karta{padding:20px 14px;border-radius:22px}
+  .uklad{padding:14px 12px 24px}
+  .opcja .cena{display:none}
+  .cena-m{display:inline}
+  html[data-wariant="katalog"] .opcja .cena{display:inline}
+  html[data-wariant="katalog"] .cena-m{display:none}
+  .podglad-wst{position:static;display:block;margin:0 16px 24px;text-align:center}
+  .kroki{gap:5px}
+  .kroki .etykieta{font-size:11.5px}
+  .siatka2{grid-template-columns:1fr}
+  .opcja{padding:10px 14px 10px 10px;gap:12px}
+  .opcja .foto{width:54px;height:54px;border-radius:12px}
+  .opcja .nazwa{font-size:15px}
+  .opcja .cena{font-size:15px}
+  .naglowek-kroku h2{font-size:20px}
+  .godziny{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+  .ciastka{left:12px;right:12px;bottom:12px;max-width:none}
+  html[data-wariant="katalog"] .lista.siatka{grid-template-columns:1fr}
+  .wiersz-akcji .przycisk{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skok" href="#main">Przejdź do rezerwacji</a>
+<header class="gora">
+  <div class="gora-in">
+    <div class="logo"><img id="logo" alt="" hidden><span class="kreska" aria-hidden="true"></span><span class="napis">Rezerwacja online</span></div>
+    <div class="gora-tel" id="gora-tel" hidden><span>Wolisz zadzwonić? </span><a id="gora-tel-a" href="#"></a></div>
+  </div>
+</header>
+
+<div class="uklad">
+<main id="main" tabindex="-1">
+  <div class="tytul">
+    <h1 id="h-glowny" tabindex="-1">Umów wizytę</h1>
+    <p id="podtytul">Wybierz usługę, specjalistę i wolny termin. Rezerwacja zajmie około minuty.</p>
+  </div>
+
+  <ol class="kroki" id="kroki" aria-label="Etapy rezerwacji"></ol>
+
+  <div id="komunikat" class="komunikat" role="alert" hidden></div>
+
+  <section id="krok-ladowanie" class="karta" aria-busy="true">
+    <div class="ladowanie"><span class="kolko" aria-hidden="true"></span>Wczytuję usługi kliniki…</div>
+    <div class="lista"><div class="szkielet"></div><div class="szkielet"></div><div class="szkielet"></div></div>
+  </section>
+
+  <section id="krok-uslugi" class="karta" hidden aria-labelledby="h-uslugi">
+    <div class="naglowek-kroku"><div><h2 id="h-uslugi" tabindex="-1">Wybierz usługę</h2><p class="pod">Ceny są orientacyjne, płatność w klinice.</p></div></div>
+    <div class="chipy" id="kategorie" role="group" aria-label="Kategorie usług"></div>
+    <ul class="lista" id="lista-uslug"></ul>
+  </section>
+
+  <section id="krok-specjalista" class="karta" hidden aria-labelledby="h-spec">
+    <div class="naglowek-kroku"><div><h2 id="h-spec" tabindex="-1">Wybierz specjalistę</h2><p class="pod" id="spec-pod"></p></div><button class="wstecz" type="button" data-akcja="do-uslug">‹ Usługi</button></div>
+    <ul class="lista" id="lista-lekarzy"></ul>
+  </section>
+
+  <section id="krok-termin" class="karta" hidden aria-labelledby="h-termin">
+    <div class="naglowek-kroku"><div><h2 id="h-termin" tabindex="-1">Wybierz termin</h2><p class="pod" id="termin-dla"></p></div><button class="wstecz" type="button" data-akcja="wstecz-z-terminu">‹ Wstecz</button></div>
+    <div class="ladowanie" id="terminy-ladowanie" hidden><span class="kolko" aria-hidden="true"></span>Sprawdzam wolne terminy…</div>
+    <div class="komunikat uwaga" id="terminy-niepelne" hidden>Nie udało się wczytać wszystkich kalendarzy. Jeśli nie widzisz dogodnej godziny, zadzwoń do recepcji.</div>
+    <div class="pusto" id="terminy-pusto" hidden>
+      <h3>Brak wolnych terminów online</h3>
+      <p id="pusto-tekst">W najbliższym czasie nie ma wolnych terminów do rezerwacji przez internet. Recepcja znajdzie dla Ciebie termin.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="przycisk" type="button" data-akcja="kontakt-pusto">Poproś o telefon</button></div>
+    </div>
+    <div id="dni-blok" hidden>
+      <div class="sekcja-h" id="h-dni">Dzień</div>
+      <div class="dni-wrap"><div class="dni" id="dni" role="group" aria-labelledby="h-dni"></div></div>
+      <div id="godziny-blok" hidden>
+        <div class="sekcja-h" id="h-godziny">Godzina</div>
+        <div class="godziny" id="godziny" role="group" aria-labelledby="h-godziny"></div>
+      </div>
+      <fieldset id="wybor-lekarza" hidden style="border:0;padding:0;margin:14px 0 0"><legend class="sekcja-h" style="margin:0 0 4px">Specjalista o tej godzinie</legend><div id="lekarze-slotu"></div></fieldset>
+      <div class="wiersz-akcji">
+        <button class="link" type="button" id="wiecej-terminow" data-akcja="wiecej" hidden>Pokaż późniejsze terminy</button>
+        <span></span>
+        <button class="przycisk" type="button" id="do-formularza" data-akcja="do-formularza" disabled>Dalej — dane</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="krok-formularz" class="karta" hidden aria-labelledby="h-dane">
+    <div class="naglowek-kroku"><div><h2 id="h-dane" tabindex="-1">Twoje dane</h2><p class="pod" id="dane-pod"></p></div><button class="wstecz" type="button" data-akcja="do-terminu">‹ Termin</button></div>
+    <form id="form-rez" novalidate>
+      <div class="pulapka" aria-hidden="true"><label for="f-firma">Firma</label><input type="text" id="f-firma" tabindex="-1" autocomplete="off"></div>
+      <div class="siatka2">
+        <div class="pole"><label for="f-imie">Imię</label><input type="text" id="f-imie" autocomplete="given-name" maxlength="50" aria-describedby="e-imie" required><div class="blad-pola" id="e-imie" hidden></div></div>
+        <div class="pole"><label for="f-nazwisko">Nazwisko</label><input type="text" id="f-nazwisko" autocomplete="family-name" maxlength="50" aria-describedby="e-nazwisko" required><div class="blad-pola" id="e-nazwisko" hidden></div></div>
+        <div class="pole"><label for="f-telefon">Telefon komórkowy</label><input type="tel" id="f-telefon" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="np. 491 234 567" aria-describedby="e-telefon" required><div class="blad-pola" id="e-telefon" hidden></div></div>
+        <div class="pole"><label for="f-email">E-mail <span class="dopisek">(nieobowiązkowo)</span></label><input type="email" id="f-email" autocomplete="email" maxlength="120" aria-describedby="e-email"><div class="blad-pola" id="e-email" hidden></div></div>
+      </div>
+      <label class="wybor-dziecko"><input type="checkbox" id="f-dziecko"> Wizyta dla dziecka</label>
+      <div class="pole" id="pole-dziecko" hidden><label for="f-imie-dziecka">Imię i nazwisko dziecka</label><input type="text" id="f-imie-dziecka" maxlength="100" autocomplete="off"></div>
+      <div class="pole"><label for="f-uwagi">Uwagi dla kliniki <span class="dopisek">(nieobowiązkowo)</span></label><textarea id="f-uwagi" maxlength="500" placeholder="np. potrzebuję dogodnego dojazdu wózkiem"></textarea></div>
+      <div class="zgody">
+        <div class="zgoda"><input type="checkbox" id="f-regulamin" aria-describedby="e-regulamin" required><label for="f-regulamin">Oświadczam, że akceptuję <button type="button" class="link" data-okno="okno-regulamin">Regulamin rezerwacji online</button>. *</label></div>
+        <div class="blad-pola" id="e-regulamin" hidden style="margin:-6px 0 12px 34px"></div>
+        <div class="zgoda"><input type="checkbox" id="f-marketing"><label for="f-marketing" id="tekst-marketing"></label></div>
+        <p class="klauzula" id="rodo-rez"></p>
+      </div>
+      <div id="ts-rez" class="ts"></div>
+      <div class="ts-info" id="ts-info-rez"><span class="kropka" aria-hidden="true"></span><span>Połączenie szyfrowane. Formularz chroniony przed botami przez Cloudflare Turnstile.</span></div>
+      <button class="przycisk pelny" type="submit" id="wyslij-rez">Rezerwuję wizytę</button>
+    </form>
+  </section>
+
+  <section id="krok-potwierdzenie" class="karta" hidden aria-labelledby="h-ok">
+    <div class="sukces">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="var(--ok)" stroke-width="2.5" opacity=".9"/><path d="M20 33l8 8 16-17" fill="none" stroke="var(--ok)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="h-ok" tabindex="-1">Wizyta zarezerwowana</h2>
+      <p class="pod" id="ok-pod">Potwierdzenie wyślemy SMS-em na podany numer.</p>
+      <p class="komunikat" id="potwierdzenie-uwaga" hidden></p>
+      <dl class="dane" id="potwierdzenie-dane"></dl>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="przycisk jasny" type="button" id="ics" data-akcja="ics">Dodaj do kalendarza</button><button class="przycisk" type="button" data-akcja="od-nowa">Umów kolejną wizytę</button></div>
+      <p class="male" id="potwierdzenie-zmiana" style="margin:18px 0 0"></p>
+    </div>
+  </section>
+
+  <section id="krok-kontakt" class="karta" hidden aria-labelledby="h-kontakt">
+    <div class="naglowek-kroku"><div><h2 id="h-kontakt" tabindex="-1">Poproś o telefon</h2><p class="pod" id="kontakt-wstep">Zostaw numer — recepcja oddzwoni i umówi wizytę.</p></div><button class="wstecz" type="button" data-akcja="wstecz-z-kontaktu">‹ Wstecz</button></div>
+    <form id="form-kontakt" novalidate>
+      <div class="pulapka" aria-hidden="true"><label for="k-firma">Firma</label><input type="text" id="k-firma" tabindex="-1" autocomplete="off"></div>
+      <div class="siatka2">
+        <div class="pole"><label for="k-imie">Imię i nazwisko</label><input type="text" id="k-imie" autocomplete="name" maxlength="100" aria-describedby="ek-imie"><div class="blad-pola" id="ek-imie" hidden></div></div>
+        <div class="pole"><label for="k-telefon">Telefon</label><input type="tel" id="k-telefon" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="np. 491 234 567" aria-describedby="ek-telefon"><div class="blad-pola" id="ek-telefon" hidden></div></div>
+        <div class="pole"><label for="k-usluga">Usługa <span class="dopisek">(nieobowiązkowo)</span></label><input type="text" id="k-usluga" maxlength="120"></div>
+        <div class="pole"><label for="k-termin">Preferowany termin <span class="dopisek">(nieobowiązkowo)</span></label><input type="text" id="k-termin" maxlength="120" placeholder="np. wtorki po 15:00"></div>
+      </div>
+      <div class="pole"><label for="k-wiadomosc">Wiadomość <span class="dopisek">(nieobowiązkowo)</span></label><textarea id="k-wiadomosc" maxlength="500"></textarea></div>
+      <div class="zgody">
+        <div class="zgoda"><input type="checkbox" id="k-zgoda" aria-describedby="ek-zgoda"><label for="k-zgoda">Proszę o kontakt telefoniczny w tej sprawie. *</label></div>
+        <div class="blad-pola" id="ek-zgoda" hidden style="margin:-6px 0 12px 34px"></div>
+        <p class="klauzula" id="rodo-kon"></p>
+      </div>
+      <div id="ts-kon" class="ts"></div>
+      <button class="przycisk pelny" type="submit" id="wyslij-kon">Wyślij prośbę</button>
+    </form>
+  </section>
+
+  <section id="krok-kontakt-ok" class="karta" hidden aria-labelledby="h-kok">
+    <div class="sukces">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="var(--ok)" stroke-width="2.5"/><path d="M20 33l8 8 16-17" fill="none" stroke="var(--ok)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="h-kok" tabindex="-1">Prośba wysłana</h2>
+      <p class="pod">Recepcja oddzwoni w godzinach pracy kliniki i umówi wizytę.</p>
+      <button class="przycisk jasny" type="button" data-akcja="od-nowa">Wróć do usług</button>
+    </div>
+  </section>
+
+  <section id="krok-oddzwonimy" class="karta" hidden aria-labelledby="h-odd">
+    <div class="sukces">
+      <h2 id="h-odd" tabindex="-1">Oddzwonimy</h2>
+      <p class="pod" id="oddzwonimy-tekst"></p>
+      <button class="przycisk jasny" type="button" data-akcja="od-nowa">Wróć do usług</button>
+    </div>
+  </section>
+
+  <section id="krok-blad" class="karta" hidden aria-labelledby="h-blad">
+    <div class="pusto">
+      <h2 id="h-blad" tabindex="-1" style="margin:0 0 8px;font-size:22px">Rezerwacja online jest chwilowo niedostępna</h2>
+      <p id="blad-tekst">Prosimy spróbować za chwilę albo zadzwonić do recepcji.</p>
+      <button class="przycisk jasny" type="button" data-akcja="przeladuj">Spróbuj ponownie</button>
+    </div>
+  </section>
+</main>
+
+<aside aria-label="Podsumowanie i informacje">
+  <section class="panel panel-wiz" aria-labelledby="h-wiz">
+    <h3 id="h-wiz">Twoja wizyta</h3>
+    <dl class="wiz" id="wiz"></dl>
+  </section>
+  <section class="panel" aria-labelledby="h-bezp">
+    <h3 id="h-bezp">Bezpieczeństwo i prywatność</h3>
+    <ul class="bezp" id="bezp"></ul>
+    <p class="male"><button type="button" class="link" data-okno="okno-polityka">Polityka prywatności</button> · <button type="button" class="link" data-okno="okno-regulamin">Regulamin rezerwacji</button></p>
+  </section>
+  <section class="panel" aria-labelledby="h-tel" id="panel-tel" hidden>
+    <h3 id="h-tel" style="margin-bottom:4px">Wolisz zadzwonić?</h3>
+    <p class="male" style="margin:0">Recepcja umówi wizytę telefonicznie.</p>
+    <a class="tel-duzy" id="panel-tel-a" href="#"></a>
+  </section>
+</aside>
+</div>
+
+<footer>
+  <div class="stopka-in">
+    <div id="stopka-admin"></div>
+    <nav aria-label="Dokumenty">
+      <button type="button" data-okno="okno-polityka">Polityka prywatności</button>
+      <button type="button" data-okno="okno-regulamin">Regulamin rezerwacji</button>
+      <button type="button" data-okno="okno-cookies">Pliki cookies</button>
+    </nav>
+  </div>
+  <p style="margin:10px 0 0">Obsługa techniczna rezerwacji: ARKANIP — na zlecenie kliniki.</p>
+</footer>
+
+<dialog id="okno-regulamin" aria-labelledby="h-reg"><div class="okno-gora"><h2 id="h-reg">Regulamin rezerwacji online</h2><button class="zamknij" type="button" data-zamknij>Zamknij</button></div><div class="okno-tresc" id="tresc-regulamin"></div></dialog>
+<dialog id="okno-polityka" aria-labelledby="h-pol"><div class="okno-gora"><h2 id="h-pol">Polityka prywatności</h2><button class="zamknij" type="button" data-zamknij>Zamknij</button></div><div class="okno-tresc" id="tresc-polityka"></div></dialog>
+<dialog id="okno-cookies" aria-labelledby="h-cook"><div class="okno-gora"><h2 id="h-cook">Pliki cookies</h2><button class="zamknij" type="button" data-zamknij>Zamknij</button></div><div class="okno-tresc"><p>Znacznik w pamięci przeglądarki zapamiętuje, że zamknięto informację o plikach cookies, a zabezpieczenie Cloudflare Turnstile sprawdza sygnały przeglądarki, aby chronić formularz przed botami. Dane z formularza nie są zapisywane w przeglądarce. Te technologie nie służą do reklam.</p><p>Strona nie używa cookies analitycznych ani marketingowych, dlatego nie ma tu nic do wyłączenia. Zapisane informacje można usunąć w ustawieniach przeglądarki; bez zabezpieczenia formularza wysłanie rezerwacji nie jest możliwe.</p></div></dialog>
+
+<div class="ciastka" id="ciastka" role="region" aria-label="Informacja o plikach cookies" hidden>
+  <p>Strona nie używa plików cookies analitycznych ani reklamowych. W przeglądarce zapisywana jest wyłącznie informacja o zamknięciu tego komunikatu, a formularz chroni przed botami zabezpieczenie Cloudflare Turnstile. Szczegóły w <button type="button" class="link" data-okno="okno-polityka">Polityce prywatności</button>.</p>
+  <button class="przycisk" type="button" id="ciastka-ok">Rozumiem</button>
+</div>
+<div class="siec" id="siec" role="status" hidden>Brak połączenia z internetem. Sprawdź połączenie — rezerwacja zadziała po jego powrocie.</div>
+<div class="podglad-wst" id="podglad-wst" hidden>Podgląd · dane przykładowe</div>
+
+<script>
+(function () {
+  "use strict";
+  /* ── pomocnicze (zgodne z modułem booking 1.2.0: front/index.html i backendem bk_pomoc.js) ── */
+  var BK = {};
+  BK.telefon = function (raw) {
+    var s = String(raw == null ? "" : raw).trim().slice(0, 30), c = s.replace(/\D/g, "");
+    var miedzy = s.charAt(0) === "+" || s.slice(0, 2) === "00";
+    if (s.slice(0, 2) === "00") c = c.slice(2);
+    var pl = false;
+    if (!miedzy && c.length === 9) pl = true;
+    if (c.length === 11 && c.slice(0, 2) === "48") { pl = true; c = c.slice(2); }
+    var ok = pl ? c.length === 9 : c.length >= 8 && c.length <= 15;
+    return { ok: ok, e164: ok ? (pl ? "+48" + c : "+" + c) : "" };
+  };
+  BK.IMIE = /^[A-Za-zÀ-ž' .-]{2,50}$/;
+  BK.IMIE_NAZWISKO = /^[A-Za-zÀ-ž' .-]{2,100}$/;
+  BK.emailOk = function (e) { e = String(e || "").trim(); return !e || (e.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)); };
+  BK.KOMUNIKATY = {
+    weryfikacja: "Nie możemy teraz przyjąć zgłoszenia. Spróbuj ponownie za kilka minut{tel}.",
+    weryfikacja_odswiez: "Potwierdź jeszcze raz, że nie jesteś robotem, i wyślij formularz ponownie.",
+    brak_zgody_regulamin: "Aby zarezerwować wizytę, zaakceptuj regulamin rezerwacji online.",
+    brak_wymaganych_danych: "Uzupełnij wszystkie wymagane pola.",
+    niepoprawne_dane: "Imię i nazwisko mogą zawierać tylko litery, spacje, myślnik, kropkę i apostrof (od 2 znaków).",
+    niepoprawny_telefon: "Podaj poprawny numer telefonu: 9 cyfr albo numer z kierunkowym kraju, np. +44…",
+    niepoprawny_email: "Sprawdź adres e-mail albo zostaw to pole puste.",
+    niepoprawny_termin: "Tego terminu nie można już zarezerwować online. Wybierz inny termin.",
+    termin_zajety: "Ten termin został właśnie zajęty. Wybierz inny albo poproś o telefon.",
+    juz_utworzona: "Ta rezerwacja została już przyjęta.",
+    w_trakcie: "Rezerwacja jest właśnie zapisywana. Odczekaj chwilę i wyślij formularz ponownie — nie powstanie druga wizyta.",
+    nieznana_usluga: "Tej usługi nie można już zarezerwować online. Poproś o telefon — recepcja pomoże.",
+    usluga_przez_recepcje: "Tę usługę umawia recepcja. Zostaw numer, oddzwonimy.",
+    lekarz_niedostepny: "Wybrany specjalista nie przyjmuje online na tę usługę. Wybierz innego specjalistę.",
+    brak_lekarza: "Nie znaleźliśmy wybranego specjalisty. Wybierz innego.",
+    poza_zakresem: "Dalszych terminów nie można jeszcze rezerwować online.",
+    brak_danych: "Brakuje danych zapytania. Odśwież stronę i spróbuj ponownie.",
+    brak_zgody: "Zaznacz prośbę o kontakt telefoniczny.",
+    blad_techniczny: "Coś poszło nie tak po naszej stronie. Spróbuj ponownie za chwilę{tel}.",
+    siec: "Brak połączenia z internetem. Sprawdź połączenie i spróbuj ponownie{tel}."
+  };
+  BK.KOMUNIKATY.blad_techniczny_oddzwonimy = "Nie udało się zapisać wizyty online. Klinika oddzwoni do Ciebie, żeby ją umówić.";
+  BK.komunikat = function (powod, o) {
+    o = o || {};
+    var klucz = powod === "weryfikacja" && o.odswiez ? "weryfikacja_odswiez" : powod === "blad_techniczny" && o.oddzwonimy === true ? "blad_techniczny_oddzwonimy" : powod === "blad_techniczny" && o.siec ? "siec" : powod;
+    var t = BK.KOMUNIKATY[klucz] || BK.KOMUNIKATY.blad_techniczny;
+    return t.replace("{tel}", o.telefon ? " albo zadzwoń do recepcji: " + o.telefon : "");
+  };
+  BK.uuid = function () {
+    var c = typeof crypto !== "undefined" ? crypto : null;
+    if (c && c.randomUUID) return c.randomUUID();
+    var b = new Uint8Array(16);
+    if (c && c.getRandomValues) c.getRandomValues(b); else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  };
+  BK.rgb = function (h) { var m = /^#?([0-9a-f]{6})$/i.exec(String(h || "").trim()); if (!m) return null; var n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  BK.luminancja = function (c) { var a = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+  BK.kontrast = function (a, b) { var x = BK.luminancja(a), y = BK.luminancja(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  BK.hex = function (c) { return "#" + c.map(function (v) { return (Math.round(v) + 256).toString(16).slice(1); }).join(""); };
+  var DNI = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"], DNI_K = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
+  var MIES = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+  var MIES_K = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"];
+  BK.data = function (iso) { var t = new Date(iso + "T12:00:00Z"); return DNI[t.getUTCDay()] + ", " + t.getUTCDate() + " " + MIES[t.getUTCMonth()]; };
+  BK.dzien = function (iso) { var t = new Date(iso + "T12:00:00Z"); return { tydz: DNI_K[t.getUTCDay()], nr: String(t.getUTCDate()), mies: MIES_K[t.getUTCMonth()] }; };
+  BK.polaczDni = function (stare, nowe) {
+    var m = {}; (stare || []).concat(nowe || []).forEach(function (d) { if (d && d.data && Array.isArray(d.sloty) && d.sloty.length) m[d.data] = d; });
+    return Object.keys(m).sort().map(function (k) { return m[k]; });
+  };
+  BK.akcja = function (powod, o) {
+    if (powod === "blad_techniczny" && o && o.oddzwonimy === true) return "oddzwonimy";
+    return ({ termin_zajety: "kalendarz", niepoprawny_termin: "kalendarz", lekarz_niedostepny: "specjalista", brak_lekarza: "specjalista", nieznana_usluga: "kontakt",
+      usluga_przez_recepcje: "kontakt", juz_utworzona: "potwierdzenie", blad_techniczny: "ponow", w_trakcie: "ponow" })[powod] || "formularz";
+  };
+  BK.kodZAdresu = function (sciezka) {
+    var s = String(sciezka || "").split("/").filter(Boolean)[0] || "";
+    try { s = decodeURIComponent(s); } catch (e) { return ""; }
+    s = s.toLowerCase();
+    return /^[a-z0-9][a-z0-9_-]{0,39}$/.test(s) ? s : "";
+  };
+  BK.adresApi = function (szablon, kod, wyjatki) {
+    var a = wyjatki && kod && wyjatki[kod] ? String(wyjatki[kod]) : String(szablon || "");
+    if (a.indexOf("{kod}") >= 0) { if (!kod) return ""; a = a.split("{kod}").join(kod); }
+    return /^https:\/\/[^\s<>]+$/.test(a) && a.indexOf("<") < 0 ? a : "";
+  };
+  BK.https = function (u) { u = String(u || "").trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : ""; };
+  BK.cena = function (x) { if (!x || x.cena == null || x.cena === "") return ""; var n = Number(x.cena); var t = isFinite(n) ? n.toLocaleString("pl-PL") : String(x.cena); return (x.cenaOd ? "od " : "") + t + " zł"; };
+  BK.inicjaly = function (n) { var w = String(n || "").replace(/^(lek\.|dr|hig\.|dent\.|med\.|n\.|\s)+/gi, "").trim().split(/\s+/); return ((w[0] || "").charAt(0) + (w[1] || "").charAt(0)).toUpperCase() || "•"; };
+  window.BK = BK;
+
+  /* ── stan ── */
+  var C = window.CONFIG || {};
+  var S = { konf: null, strona: {}, nazwa: "", telefon: "", admin: "", kat: "all", nazwaUslugi: "", u: null, lekarzId: "dowolny", dni: [], nastepna: null, maDalsze: false, niepelne: false,
+    dzien: null, slot: null, lekarz: null, uuid: null, api: "", kod: "", siteKey: "", startRez: 0, startKon: 0, powodKontaktu: "inne", tsRez: null, tsKon: null, tokRez: "", tokKon: "", powrotZKontaktu: "krok-uslugi", etap: 0 };
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, atr, dzieci) {
+    var e = document.createElement(tag);
+    Object.keys(atr || {}).forEach(function (k) { if (k === "tekst") e.textContent = atr[k]; else e.setAttribute(k, atr[k]); });
+    (dzieci || []).forEach(function (d) { if (d) e.appendChild(typeof d === "string" ? document.createTextNode(d) : d); });
+    return e;
+  };
+  var wariant = /^(blekit|marka|katalog)$/.test(String(C.wariant)) ? C.wariant : "blekit";
+  document.documentElement.setAttribute("data-wariant", wariant);
+
+  /* ── sieć (z atrapą do podglądu) ── */
+  var LIMITY = { konfiguracja: 15000, dostepnosc: 35000, rezerwacja: 45000, kontakt: 20000 };
+  function api(nazwa, body) {
+    if (S.api === "atrapa") return window.BK_ATRAPA(nazwa, body);
+    var ctrl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctrl) ctrl.abort(); }, LIMITY[nazwa] || 20000);
+    var opcje = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(C.atrapa ? Object.assign({ atrapa: C.atrapa }, body) : body) } : { method: "GET" };
+    if (ctrl) opcje.signal = ctrl.signal;
+    opcje.credentials = "omit"; opcje.referrerPolicy = "no-referrer";
+    return fetch(S.api + nazwa, opcje).then(function (r) {
+      clearTimeout(t);
+      return r.json().catch(function () { return null; }).then(function (j) { return j && typeof j.ok === "boolean" ? j : { ok: false, powod: "blad_techniczny" }; });
+    }).catch(function () { clearTimeout(t); return { ok: false, powod: "blad_techniczny", siec: !navigator.onLine }; });
+  }
+
+  /* ── kroki ── */
+  var ETAPY = ["Usługa", "Specjalista", "Termin", "Dane", "Gotowe"];
+  var EKRAN_ETAP = { "krok-ladowanie": 0, "krok-uslugi": 0, "krok-specjalista": 1, "krok-termin": 2, "krok-formularz": 3, "krok-potwierdzenie": 4, "krok-kontakt": -1, "krok-kontakt-ok": -1, "krok-oddzwonimy": -1, "krok-blad": -1 };
+  var EKRANY = Object.keys(EKRAN_ETAP);
+  function rysujKroki(et) {
+    var ol = $("kroki"); ol.textContent = ""; ol.hidden = et < 0;
+    ETAPY.forEach(function (n, i) {
+      var mozna = i < et && et < 4 && !(i === 1 && S.u && (S.u.bezWyboruSpecjalisty || S.u.lekarze.length <= 1));
+      var b = el("button", { type: "button", "data-mozna": mozna ? "1" : "0", "data-etap": String(i) }, [el("span", { class: "pasek", "aria-hidden": "true" }), el("span", { class: "etykieta", tekst: n })]);
+      if (!mozna) b.setAttribute("tabindex", "-1");
+      b.setAttribute("aria-label", "Krok " + (i + 1) + " z 5: " + n + (i < et ? " — zrobione" : i === et ? " — bieżący" : ""));
+      if (i === et) b.setAttribute("aria-current", "step");
+      ol.appendChild(el("li", { class: i < et ? "zrobiony" : i === et ? "biezacy" : "" }, [b]));
+    });
+  }
+  function pokaz(id, zachowajKomunikat) {
+    EKRANY.forEach(function (e) { $(e).hidden = e !== id; });
+    if (!zachowajKomunikat) komunikat("");
+    S.etap = EKRAN_ETAP[id];
+    rysujKroki(S.etap);
+    rysujWizyte();
+    var h = $(id).querySelector("h2");
+    if (h && id !== "krok-ladowanie") h.focus({ preventScroll: true });
+    if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function komunikat(tekst, akcje, rodzaj) {
+    var k = $("komunikat"); k.textContent = ""; k.hidden = !tekst; k.className = "komunikat" + (rodzaj === "info" ? "" : rodzaj === "uwaga" ? " uwaga" : " blad");
+    if (!tekst) return;
+    k.appendChild(el("p", { tekst: tekst, style: "margin:0" }));
+    if (akcje && akcje.length) {
+      var a = el("div", { class: "akcje" });
+      akcje.forEach(function (x) { var b = el("button", { type: "button", tekst: x.tekst }); b.addEventListener("click", x.akcja); a.appendChild(b); });
+      k.appendChild(a);
+    }
+  }
+  function tekstKodu(powod, o) { return BK.komunikat(powod, Object.assign({ telefon: S.telefon }, o || {})); }
+
+  /* ── marka i treści prawne ── */
+  function marka(k) {
+    var m = k.marka || {}, st = S.strona || {}, kl = st.klinika || {};
+    if (wariant === "marka") {
+      var kol = BK.rgb(m.kolor);
+      if (kol) { var akc = kol.slice(); for (var i = 0; i < 20 && BK.kontrast(akc, [255, 255, 255]) < 4.8; i++) akc = akc.map(function (v) { return v * .9; });
+        var r = document.documentElement.style; r.setProperty("--akcent2", BK.hex(kol)); r.setProperty("--akcent", BK.hex(akc)); r.setProperty("--akcent-tekst", BK.hex(akc)); }
+    }
+    var logo = BK.https(m.logo_url) || (C.logoPodglad || "");
+    if (logo) { $("logo").src = logo; $("logo").alt = S.nazwa; $("logo").hidden = false; }
+    else { $("logo").replaceWith(el("span", { style: "font-weight:800;font-size:18px", tekst: S.nazwa })); }
+    document.title = "Rezerwacja wizyty — " + (S.nazwa || "klinika");
+    S.admin = String(m.administrator || kl.podmiot || S.nazwa || "").trim();
+    var tel = S.telefon, telHref = "tel:" + (BK.telefon(tel).e164 || tel.replace(/\s/g, ""));
+    if (tel) { $("gora-tel").hidden = false; $("gora-tel-a").textContent = tel; $("gora-tel-a").href = telHref; $("panel-tel").hidden = false; $("panel-tel-a").textContent = tel; $("panel-tel-a").href = telHref; }
+    $("tekst-marketing").textContent = "";
+    $("tekst-marketing").append("Chcę otrzymywać od " + S.nazwa + " wiadomości SMS z prośbą o opinię po wizycie oraz z zaproszeniami na kolejne wizyty (np. kontrolne). Zgodę mogę wycofać w każdej chwili, odpisując STOP na SMS. ", el("span", { class: "opcj", tekst: "(nieobowiązkowo)" }));
+    var rodo = function (cel) {
+      cel.textContent = "";
+      cel.append("Administratorem danych jest " + S.admin + (/[.]$/.test(S.admin) ? " " : ". ") + "Dane z formularza służą wyłącznie do umówienia wizyty i kontaktu w tej sprawie; w imieniu kliniki przetwarza je ARKANIP — dostawca systemu rezerwacji. Informacje o przetwarzaniu danych: ");
+      cel.append(el("button", { type: "button", class: "link", "data-okno": "okno-polityka", tekst: "Polityka prywatności" }), ".");
+    };
+    rodo($("rodo-rez")); rodo($("rodo-kon"));
+    var b = $("bezp"); b.textContent = "";
+    [["Połączenie szyfrowane", " — dane wysyłasz bezpiecznym połączeniem (HTTPS)."],
+     ["Administrator danych: ", S.admin + "."],
+     ["Ochrona przed botami", " — Cloudflare Turnstile, bez zadań do rozwiązania."],
+     ["Bez reklam i analityki", " — strona nie używa śledzących plików cookies."],
+     ["Dane tylko dla kliniki", " — nie sprzedajemy ich ani nie udostępniamy reklamodawcom."]].forEach(function (x) { b.appendChild(el("li", {}, [el("span", {}, [el("b", { tekst: x[0] }), x[1]])])); });
+    var adr = [kl.ulica, [kl.kod, kl.miasto].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+    $("stopka-admin").textContent = "© " + new Date().getFullYear() + " " + S.nazwa + (adr ? " · " + adr : "") + (kl.nip ? " · NIP " + kl.nip : "") + ". Administratorem danych jest " + S.admin + ".";
+    $("tresc-regulamin").innerHTML = "";
+    $("tresc-regulamin").appendChild(regulamin(k));
+    var pol = $("tresc-polityka"); pol.textContent = "";
+    var pu = BK.https(m.polityka_url);
+    if (pu) pol.append(el("p", { tekst: "Pełna polityka prywatności " + S.nazwa + " jest opublikowana pod adresem:" }), el("p", {}, [el("a", { href: pu, target: "_blank", rel: "noopener", tekst: pu })]));
+    else pol.append(el("p", { tekst: "Administratorem danych osobowych jest " + S.admin + ". Dane z formularza rezerwacji służą do umówienia wizyty i kontaktu w tej sprawie (art. 6 ust. 1 lit. b RODO), a w zakresie danych o zdrowiu — do organizacji świadczeń zdrowotnych (art. 9 ust. 2 lit. h RODO). Zgoda na SMS-y jest dobrowolna i można ją wycofać w każdej chwili." }),
+      el("p", { class: "male", tekst: C.politykaPodglad || "" }));
+  }
+  // Regulamin rezerwacji online 2.2 (formalny) — z danymi kliniki; bez obietnic, których system nie spełnia (zasady 9.12)
+  function regulamin(k) {
+    var st = S.strona || {}, kl = st.klinika || {}, nazwa = S.nazwa, tel = S.telefon || "[telefon kliniki]", mail = kl.email || "[e-mail kliniki]", www = kl.www || "[strona kliniki]";
+    var adres = [kl.ulica, [kl.kod, kl.miasto].filter(Boolean).join(" ")].filter(Boolean).join(", ") || "[adres]";
+    var P = [
+      ["§ 1. Postanowienia ogólne", ["Regulamin określa zasady korzystania ze strony rezerwacji online " + nazwa + ", w tym zasady rezerwowania wizyt.",
+        "Usługodawcą jest " + (kl.podmiot || "[pełna nazwa podmiotu]") + ", " + adres + ", NIP " + (kl.nip || "[NIP]") + (kl.regon ? ", REGON " + kl.regon : "") + ".",
+        "Kontakt z Kliniką jest możliwy telefonicznie pod numerem " + tel + ", pod adresem e-mail " + mail + " albo osobiście w placówce. Strona internetowa Kliniki: " + www + ".",
+        "Dostawcą technologicznym strony rezerwacji, kalendarza i wysyłki wiadomości SMS jest ARKANIP, który działa na zlecenie Kliniki i nie udziela świadczeń zdrowotnych.",
+        "Korzystanie ze strony rezerwacji jest bezpłatne i nie wymaga zakładania konta.",
+        "Regulamin jest udostępniany nieodpłatnie przed rozpoczęciem korzystania z usług, pod odnośnikiem „Regulamin rezerwacji” w stopce oraz przy formularzu. Użytkownik może go zapisać lub wydrukować za pomocą przeglądarki, a na wniosek Użytkownika Klinika przesyła go pocztą elektroniczną."]],
+      ["§ 2. Definicje", ["Klinika – usługodawca wskazany w § 1 ust. 2; Strona rezerwacji – strona internetowa umożliwiająca rezerwację wizyt w Klinice; Użytkownik – osoba korzystająca ze Strony rezerwacji; Pacjent – osoba, dla której dokonywana jest rezerwacja wizyty; Rezerwacja – zarezerwowanie terminu wizyty w kalendarzu Kliniki za pośrednictwem Strony rezerwacji."]],
+      ["§ 3. Usługi świadczone drogą elektroniczną", ["Za pośrednictwem Strony rezerwacji Klinika świadczy drogą elektroniczną usługi: udostępnianie informacji o zabiegach, lekarzach, wolnych terminach i orientacyjnych cenach; formularz rezerwacji wizyty; formularz „Poproś o telefon”; wysyłkę wiadomości SMS związanych z zarezerwowaną wizytą (§ 11).",
+        "Wiadomości SMS opisane w § 12 Klinika wysyła wyłącznie po wyrażeniu przez Użytkownika odrębnej zgody.",
+        "Strona rezerwacji nie służy do dokonywania płatności, udzielania konsultacji medycznych ani zgłaszania stanów nagłych. W razie zagrożenia życia lub zdrowia należy dzwonić pod numer alarmowy 112."]],
+      ["§ 4. Rezerwacja terminu a umowa o świadczenie", ["Rezerwacja nie stanowi zawarcia umowy o świadczenie zdrowotne ani o wykonanie zabiegu i nie rodzi obowiązku zapłaty.",
+        "Umowa o świadczenie lub zabieg zostaje zawarta w Klinice. Zakres, sposób wykonania i ostateczną cenę ustala z Pacjentem osoba udzielająca świadczenia po przeprowadzeniu wywiadu; osoba ta może również stwierdzić przeciwwskazania do zabiegu.",
+        "Wykonanie zabiegu wymaga zgody Pacjenta wyrażonej w Klinice po uzyskaniu informacji o zabiegu. Pacjent jest obowiązany przekazać prawdziwe informacje o stanie zdrowia, przyjmowanych lekach i alergiach.",
+        "Ceny prezentowane na Stronie rezerwacji mają charakter orientacyjny i nie stanowią oferty w rozumieniu Kodeksu cywilnego. Ceny oznaczone jako „od” zależą od zakresu zabiegu. Płatność następuje w Klinice."]],
+      ["§ 5. Zawarcie i rozwiązanie umowy o świadczenie usług drogą elektroniczną", ["Umowa o udostępnianie informacji zostaje zawarta z chwilą otwarcia Strony rezerwacji, a umowa o korzystanie z formularza – z chwilą rozpoczęcia jego wypełniania. Umowy te ulegają rozwiązaniu z chwilą zamknięcia strony albo wysłania formularza.",
+        "Umowa o wysyłkę wiadomości SMS związanych z wizytą trwa od przyjęcia Rezerwacji do odbycia albo odwołania wizyty. Użytkownik może ją rozwiązać wcześniej, odpowiadając na wiadomość słowem STOP (§ 11 ust. 4).",
+        "Wiadomości, o których mowa w § 12, są wysyłane od przyjęcia Rezerwacji z zaznaczoną zgodą do chwili wycofania zgody.",
+        "Użytkownik może zrezygnować z każdej usługi w dowolnym momencie, bez podania przyczyny i bez ponoszenia kosztów. Rezygnacja nie powoduje odwołania zarezerwowanej wizyty (§ 13)."]],
+      ["§ 6. Wymagania techniczne i zasady korzystania", ["Do korzystania ze Strony rezerwacji niezbędne są: urządzenie z dostępem do internetu; aktualna przeglądarka internetowa z włączoną obsługą JavaScript oraz niezablokowanym zabezpieczeniem formularza przed botami (§ 15 ust. 2); numer telefonu komórkowego umożliwiający odbiór wiadomości SMS.",
+        "Zabronione jest: dostarczanie treści o charakterze bezprawnym; dokonywanie fikcyjnych rezerwacji, w tym w sposób zautomatyzowany (boty, skrypty); podejmowanie prób obejścia zabezpieczeń Strony rezerwacji lub zakłócania jej działania.",
+        "Klinika może anulować Rezerwację oczywiście fikcyjną, dokonaną w sposób zautomatyzowany albo w celu zakłócenia działania Strony rezerwacji, o ile to możliwe – po uprzednim kontakcie z osobą rezerwującą, którą informuje o anulowaniu. Błąd w danych, w szczególności w numerze telefonu, nie stanowi podstawy anulowania Rezerwacji.",
+        "W okresie czasowej niedostępności Strony rezerwacji (prace techniczne, awaria, względy bezpieczeństwa) wizytę można umówić telefonicznie pod numerem " + tel + "."]],
+      ["§ 7. Dokonanie Rezerwacji", ["W celu dokonania Rezerwacji Użytkownik wybiera zabieg, lekarza (albo opcję „Dowolny”), dzień i godzinę wizyty, podaje dane i potwierdza Rezerwację.",
+        "Wymagane jest podanie imienia i nazwiska oraz numeru telefonu komórkowego. Podanie adresu e-mail i wypełnienie pola „Uwagi dla kliniki” jest dobrowolne.",
+        "Użytkownik jest obowiązany podać prawdziwe dane, w szczególności prawidłowy numer telefonu, na który przesyłane są wszystkie wiadomości dotyczące wizyty.",
+        "Warunkiem dokonania Rezerwacji jest akceptacja Regulaminu. Informacje o przetwarzaniu danych osobowych zawiera Polityka prywatności, której akceptacja nie jest wymagana.",
+        "Rezerwacja zostaje przyjęta z chwilą wyświetlenia ekranu potwierdzenia. Potwierdzenie Rezerwacji jest przesyłane również wiadomością SMS. W przypadku braku ekranu potwierdzenia lub wiadomości SMS należy skontaktować się z Kliniką telefonicznie.",
+        "Jeżeli dokonanie Rezerwacji online nie jest możliwe (w szczególności gdy zabieg umawia recepcja, brak jest wolnych terminów, termin został zajęty albo wystąpił błąd), Użytkownik może skorzystać z formularza „Poproś o telefon” (§ 10)."]],
+      ["§ 8. Rezerwacja dla osoby małoletniej lub innej osoby", ["Rezerwacji dla osoby małoletniej dokonuje rodzic albo opiekun prawny (opcja „wizyta dla dziecka”), podając własne dane kontaktowe oraz imię i nazwisko dziecka; wiadomości dotyczące wizyty są przesyłane na numer rodzica albo opiekuna prawnego. Inna osoba sprawująca pieczę nad dzieckiem może dokonać Rezerwacji wyłącznie za wiedzą rodzica albo opiekuna prawnego.",
+        "Osoba małoletnia, która ukończyła 16 lat, może dokonać Rezerwacji we własnym imieniu. Udzielenie jej świadczenia wymaga zgody zarówno tej osoby, jak i jej rodzica albo opiekuna prawnego; Klinika informuje o sposobie wyrażenia tej zgody. Osoby, które nie ukończyły 16 lat, nie dokonują Rezerwacji samodzielnie.",
+        "Osoba małoletnia stawia się na wizytę co do zasady z rodzicem albo opiekunem prawnym, chyba że Klinika ustali inny sposób wyrażenia zgody.",
+        "Rezerwacji dla innej osoby pełnoletniej można dokonać wyłącznie za jej wiedzą. Osoba rezerwująca przekazuje Pacjentowi informacje zawarte w Polityce prywatności.",
+        "Zgodę, o której mowa w § 12, może wyrazić wyłącznie osoba pełnoletnia, we własnym imieniu i dla własnego numeru telefonu."]],
+      ["§ 9. Pole „Uwagi dla kliniki” i informacje o stanie zdrowia", ["W dobrowolnym polu „Uwagi dla kliniki” Użytkownik może przekazać informacje ułatwiające przygotowanie wizyty, w szczególności o uczuleniu na lek lub potrzebie ułatwień w poruszaniu się. Podanie informacji o stanie zdrowia nie jest wymagane – wywiad przeprowadzany jest w Klinice.",
+        "Pole „Uwagi dla kliniki” nie służy do konsultacji medycznych ani do zgłaszania pilnych dolegliwości. Nie należy w nim podawać danych osób trzecich. Postanowienia niniejszego paragrafu stosuje się odpowiednio do wiadomości przesyłanych formularzem „Poproś o telefon”."]],
+      ["§ 10. Formularz „Poproś o telefon”", ["W formularzu „Poproś o telefon” Użytkownik podaje imię i nazwisko, numer telefonu, zabieg, preferowany termin oraz – fakultatywnie – treść wiadomości, a także zaznacza prośbę o kontakt telefoniczny w tej sprawie. Zaznaczenie prośby nie stanowi zgody marketingowej.",
+        "Zgłoszenie nie stanowi Rezerwacji i nie powoduje zablokowania terminu. Recepcja Kliniki kontaktuje się z Użytkownikiem w celu ustalenia terminu wizyty."]],
+      ["§ 11. Wiadomości SMS związane z wizytą", ["Wiadomości dotyczące zarezerwowanej wizyty stanowią element usługi i nie wymagają odrębnej zgody. Obejmują one: potwierdzenie Rezerwacji oraz prośbę o potwierdzenie obecności przed wizytą.",
+        "Na prośbę o potwierdzenie obecności Użytkownik może odpowiedzieć słowem TAK, NIE albo ZMIANA. Odpowiedź jest przekazywana Klinice, która w razie potrzeby kontaktuje się z Użytkownikiem.",
+        "Wiadomości, o których mowa w ust. 1, nie zawierają treści reklamowych. Klinika nie prosi w wiadomościach SMS o dokonanie płatności ani o podanie haseł, kodów PIN lub danych karty płatniczej.",
+        "Odpowiedź o treści STOP na dowolną wiadomość SMS od Kliniki powoduje zablokowanie wszystkich wiadomości SMS z numeru Kliniki, w tym wiadomości dotyczących wizyty, oraz wycofanie zgody, o której mowa w § 12. Nie powoduje ona odwołania wizyty."]],
+      ["§ 12. Wiadomości SMS wysyłane za zgodą (opcjonalnie)", ["Wyłącznie po zaznaczeniu przez Użytkownika odrębnego, dobrowolnego pola zgody w formularzu Rezerwacji Klinika przesyła wiadomości SMS zawierające: prośbę o opinię po odbytej wizycie; zaproszenia na kolejne wizyty, w szczególności kontrolne.",
+        "Niewyrażenie zgody nie ma wpływu na Rezerwację ani na obsługę wizyty.",
+        "Zgoda może zostać wycofana w każdym czasie: przez odpowiedź o treści STOP na wiadomość SMS od Kliniki – przy czym blokowane są wówczas również wiadomości dotyczące wizyty (§ 11 ust. 4) – albo telefonicznie pod numerem " + tel + ", pocztą elektroniczną na adres " + mail + " lub osobiście w Klinice.",
+        "Wycofanie zgody nie wpływa na zgodność z prawem wiadomości przesłanych przed jej wycofaniem."]],
+      ["§ 13. Zmiana i odwołanie wizyty przez Użytkownika", ["Zmiana lub odwołanie wizyty są możliwe telefonicznie pod numerem " + tel + ", pocztą elektroniczną na adres " + mail + " albo przez odpowiedź na wiadomość SMS z prośbą o potwierdzenie obecności (§ 11 ust. 2).",
+        "Wizyta może zostać odwołana w każdym czasie przed jej terminem, bez podania przyczyny. Regulamin nie przewiduje opłat za zmianę terminu, odwołanie wizyty ani nieobecność.",
+        "Klinika prosi o odwoływanie wizyt nie później niż 24 godziny przed ich terminem, aby termin mógł zostać udostępniony innemu pacjentowi. Prośba ta nie stanowi warunku – odwołanie w późniejszym terminie jest również możliwe.",
+        "W przypadku powtarzających się nieobecności bez uprzedniego odwołania wizyty Klinika może poprosić o umawianie kolejnych wizyt telefonicznie lub w recepcji. Nie ogranicza to prawa do świadczeń zdrowotnych."]],
+      ["§ 14. Zmiana lub odwołanie wizyty przez Klinikę oraz spóźnienia", ["Klinika może odwołać lub przesunąć wizytę z ważnych przyczyn niezależnych od Użytkownika, w szczególności z powodu nieobecności osoby udzielającej świadczenia, awarii sprzętu, zdarzeń losowych albo ze względu na bezpieczeństwo pacjentów. Klinika niezwłocznie informuje o tym Użytkownika i proponuje nowy termin. Użytkownik nie jest obowiązany przyjąć proponowanego terminu i nie ponosi z tego tytułu żadnych kosztów.",
+        "W przypadku spóźnienia przekraczającego 15 minut, jeżeli pozostały czas nie pozwala na bezpieczne wykonanie zabiegu, Klinika może zaproponować inny termin."]],
+      ["§ 15. Bezpieczeństwo i dane zapisywane na urządzeniu Użytkownika", ["Połączenie ze Stroną rezerwacji jest szyfrowane. Korzystanie z internetu wiąże się jednak z zagrożeniami, w szczególności: fałszywymi stronami i wiadomościami podszywającymi się pod Klinikę – należy weryfikować adres strony, a w razie wątpliwości skontaktować się z Kliniką telefonicznie; złośliwym oprogramowaniem – należy korzystać z aktualnego systemu operacyjnego i przeglądarki; korzystaniem z publicznych sieci Wi-Fi i cudzych urządzeń – po dokonaniu Rezerwacji należy zamknąć stronę; podaniem błędnego numeru telefonu – wiadomości dotyczące wizyty zostaną przesłane innej osobie.",
+        "Strona rezerwacji zapisuje w przeglądarce Użytkownika wyłącznie elementy niezbędne do jej działania: skrypt Cloudflare Turnstile – weryfikuje na podstawie sygnałów przeglądarki, czy formularz wypełnia człowiek, i może korzystać z własnych technicznych mechanizmów zapisu; bez niego wysłanie formularza nie jest możliwe; znacznik w pamięci przeglądarki (localStorage) – zapamiętuje zamknięcie informacji o plikach cookies.",
+        "Szczegółowe informacje zawiera Polityka prywatności."]],
+      ["§ 16. Reklamacje dotyczące Strony rezerwacji", ["Reklamację dotyczącą działania Strony rezerwacji lub usług, o których mowa w § 3 i § 12, można złożyć pocztą elektroniczną na adres " + mail + ", telefonicznie pod numerem " + tel + " albo pisemnie lub osobiście pod adresem " + adres + ".",
+        "Reklamacja powinna zawierać, w miarę możliwości, dane kontaktowe składającego, opis problemu oraz datę i godzinę jego wystąpienia.",
+        "Klinika rozpatruje reklamację nieodpłatnie w terminie 14 dni od dnia jej otrzymania i informuje o jej rozpatrzeniu w sposób, w jaki została złożona, albo w inny sposób wskazany przez składającego."]],
+      ["§ 17. Skargi dotyczące świadczeń i praw pacjenta", ["Skargi dotyczące leczenia lub wykonanego zabiegu składa się Klinice osobiście, telefonicznie lub pocztą elektroniczną.",
+        "Niezależnie od powyższego Pacjent może w szczególności: zwrócić się do Rzecznika Praw Pacjenta (www.gov.pl/web/rpp); zwrócić się do właściwej okręgowej izby lekarskiej; skorzystać z pomocy miejskiego lub powiatowego rzecznika konsumentów; w sprawach dotyczących danych osobowych – wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych; dochodzić roszczeń na drodze sądowej."]],
+      ["§ 18. Dane osobowe", ["Administratorem danych osobowych przekazanych za pośrednictwem Strony rezerwacji jest Klinika. ARKANIP przetwarza te dane wyłącznie na zlecenie Kliniki.",
+        "Akceptacja Regulaminu nie stanowi zgody na przetwarzanie danych osobowych. Zasady przetwarzania danych osobowych oraz stosowania plików cookies określa Polityka prywatności."]],
+      ["§ 19. Postanowienia końcowe", ["Klinika może zmienić Regulamin wyłącznie z ważnych przyczyn, takich jak zmiana przepisów prawa, zmiana sposobu działania Strony rezerwacji lub zakresu usług, zmiana dostawcy technologicznego albo konieczność poprawy bezpieczeństwa. Nowa wersja Regulaminu jest publikowana na Stronie rezerwacji wraz z datą jej obowiązywania i nie ma zastosowania do Rezerwacji dokonanych przed tą datą.",
+        "Regulamin nie wyłącza ani nie ogranicza uprawnień przysługujących Użytkownikowi jako pacjentowi lub konsumentowi na podstawie bezwzględnie obowiązujących przepisów prawa."]]
+    ];
+    var f = document.createDocumentFragment();
+    f.appendChild(el("p", { class: "male", tekst: "Regulamin rezerwacji online – " + nazwa + " · wersja 2.2" + (C.regulaminDopisek || "") }));
+    P.forEach(function (p) { f.appendChild(el("h3", { tekst: p[0] })); var ol = el("ol"); p[1].forEach(function (t) { ol.appendChild(el("li", { tekst: t })); }); f.appendChild(ol); });
+    return f;
+  }
+
+  /* ── start ── */
+  function start() {
+    S.kod = String(C.kod || "").trim().toLowerCase() || BK.kodZAdresu(window.location.pathname);
+    S.api = C.api === "atrapa" ? "atrapa" : BK.adresApi(C.api, S.kod, C.apiKlinik);
+    if (S.api === "atrapa") $("podglad-wst").hidden = false;
+    rysujKroki(0);
+    if (!S.api) { $("blad-tekst").textContent = "Strona nie jest jeszcze skonfigurowana."; return pokaz("krok-blad"); }
+    api("konfiguracja").then(function (k) {
+      if (!k.ok || !k.uslugi) { $("blad-tekst").textContent = k.siec ? BK.KOMUNIKATY.siec.replace("{tel}", "") : "Prosimy spróbować za chwilę albo zadzwonić do recepcji."; return pokaz("krok-blad"); }
+      S.konf = k; S.strona = k.strona || {}; S.nazwa = k.klinika || "Klinika"; S.telefon = k.telefonRecepcji || "";
+      marka(k);
+      if (S.telefon) $("blad-tekst").textContent = "Prosimy spróbować za chwilę albo zadzwonić do recepcji: " + S.telefon + ".";
+      $("h-glowny").textContent = "Umów wizytę w " + S.nazwa;
+      listaUslug();
+      pokaz("krok-uslugi");
+      var h = $("h-glowny"); h.focus({ preventScroll: true });
+      turnstileStart(k.turnstileSiteKey || C.turnstileSiteKey || "");
+      ciastka();
+    });
+  }
+  function turnstileStart(klucz) {
+    S.siteKey = /^[0-9A-Za-z_-]{6,100}$/.test(klucz) ? klucz : "";
+    if (!S.siteKey) { if (S.api === "atrapa") { $("ts-info-rez").lastChild.textContent = "Połączenie szyfrowane. Formularz chroniony przed botami przez Cloudflare Turnstile (w podglądzie wyłączony)."; } return; }
+    window.bkTurnstileGotowy = function () { if (!$("krok-formularz").hidden) widzet("rez"); if (!$("krok-kontakt").hidden) widzet("kon"); };
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bkTurnstileGotowy"; s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+  function ciastka() {
+    var ok = false; try { ok = localStorage.getItem("bk_ciastka") === "1"; } catch (e) {}
+    if (ok) return;
+    $("ciastka").hidden = false;
+    $("ciastka-ok").addEventListener("click", function () { try { localStorage.setItem("bk_ciastka", "1"); } catch (e) {} $("ciastka").hidden = true; });
+  }
+
+  /* ── panel „Twoja wizyta” ── */
+  function rysujWizyte() {
+    var dl = $("wiz"); if (!dl) return; dl.textContent = "";
+    var su = (S.strona.uslugi || {})[S.nazwaUslugi] || {};
+    var spec = S.lekarz ? S.lekarz.nazwa : S.u && S.lekarzId !== "dowolny" ? ((S.u.lekarze.filter(function (l) { return l.id === S.lekarzId; })[0] || {}).nazwa || "") : S.u ? "Dowolny specjalista" : "";
+    [["Usługa", S.nazwaUslugi], ["Specjalista", spec], ["Termin", S.dzien && S.slot ? BK.data(S.dzien) + ", " + S.slot.godzina : S.dzien ? BK.data(S.dzien) : ""], ["Czas", su.czas ? su.czas + " min" : ""], ["Cena", BK.cena(su)]].forEach(function (p) {
+      dl.appendChild(el("div", {}, [el("dt", { tekst: p[0] }), el("dd", { class: p[1] ? "" : "puste", tekst: p[1] || "—" })]));
+    });
+  }
+
+  /* ── krok 1: usługa ── */
+  function listaUslug() {
+    var nazwy = Object.keys(S.konf.uslugi || {}), su = S.strona.uslugi || {};
+    nazwy.sort(function (a, b) { return ((su[a] || {}).kolejnosc || 999) - ((su[b] || {}).kolejnosc || 999); });
+    var kat = (S.strona.kategorie || []).filter(function (c) { return nazwy.some(function (n) { return (su[n] || {}).kategoria === c.id; }); });
+    var ch = $("kategorie"); ch.textContent = ""; ch.hidden = kat.length < 2;
+    [{ id: "all", nazwa: "Wszystkie" }].concat(kat).forEach(function (c) {
+      var b = el("button", { type: "button", class: "chip", "aria-pressed": String(S.kat === c.id), tekst: c.nazwa });
+      b.addEventListener("click", function () { S.kat = c.id; listaUslug(); });
+      ch.appendChild(b);
+    });
+    var ul = $("lista-uslug"); ul.textContent = "";
+    ul.className = "lista" + (wariant === "katalog" ? " siatka" : "");
+    var widoczne = nazwy.filter(function (n) { return S.kat === "all" || (su[n] || {}).kategoria === S.kat; });
+    if (!widoczne.length) ul.appendChild(el("li", { class: "pusto" }, [el("p", { tekst: "Klinika nie udostępniła jeszcze usług do rezerwacji online. Zadzwoń do recepcji" + (S.telefon ? ": " + S.telefon : "") + "." })]));
+    widoczne.forEach(function (n) {
+      var u = S.konf.uslugi[n], x = su[n] || {}, foto = BK.https(x.zdjecie) || (/^data:image\//.test(x.zdjecie || "") || /^img\//.test(x.zdjecie || "") ? x.zdjecie : "");
+      var cena = BK.cena(x);
+      var meta = x.czas ? x.czas + " min" : "";
+      var obraz = foto ? el("img", { class: "foto", src: foto, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" }) : el("span", { class: "foto brak", "aria-hidden": "true", tekst: n.charAt(0) });
+      var prawa = u.tryb === "rezerwacja" ? (cena ? el("span", { class: "cena", tekst: cena }) : null) : el("span", { class: "znacznik", tekst: "przez recepcję" });
+      var b = el("button", { type: "button", class: "opcja", "aria-pressed": String(S.nazwaUslugi === n) }, [obraz,
+        el("span", { class: "tresc" }, [el("span", { class: "nazwa", tekst: n }), meta || cena ? el("span", { class: "meta" }, [meta, cena && u.tryb === "rezerwacja" ? el("span", { class: "cena-m", tekst: (meta ? " · " : "") + cena }) : null]) : null]),
+        el("span", { class: "dol" }, [prawa, el("span", { class: "umow", "aria-hidden": "true", tekst: u.tryb === "rezerwacja" ? "Umów" : "Zapytaj" })]),
+        el("span", { class: "dalej", "aria-hidden": "true", tekst: "›" })]);
+      b.setAttribute("aria-label", n + (cena ? ", " + cena : "") + (x.czas ? ", " + x.czas + " minut" : "") + (u.tryb === "rezerwacja" ? "" : ", umawia recepcja"));
+      b.addEventListener("click", function () { wybierzUsluge(n); });
+      ul.appendChild(el("li", {}, [b]));
+    });
+  }
+  function wybierzUsluge(n, zachowajKomunikat) {
+    S.nazwaUslugi = n; S.u = S.konf.uslugi[n]; S.lekarzId = "dowolny"; S.slot = null; S.lekarz = null; S.dzien = null;
+    if (S.u.tryb !== "rezerwacja") return otworzKontakt("usluga_przez_recepcje", "krok-uslugi", tekstKodu("usluga_przez_recepcje"));
+    if (S.u.bezWyboruSpecjalisty || S.u.lekarze.length <= 1) { S.lekarzId = S.u.lekarze.length === 1 ? S.u.lekarze[0].id : "dowolny"; return otworzTerminy(zachowajKomunikat); }
+    $("spec-pod").textContent = n;
+    var ul = $("lista-lekarzy"), sl = S.strona.lekarze || {}; ul.textContent = "";
+    [{ id: "dowolny", nazwa: "Dowolny specjalista", opis: "Najwięcej wolnych terminów" }].concat(S.u.lekarze).forEach(function (l) {
+      var zd = (sl[l.id] || {}).zdjecie, av = l.id === "dowolny" ? el("span", { class: "inicjaly", "aria-hidden": "true", tekst: "∗" }) : zd ? el("img", { class: "inicjaly", src: zd, alt: "" }) : el("span", { class: "inicjaly", "aria-hidden": "true", tekst: BK.inicjaly(l.nazwa) });
+      var b = el("button", { type: "button", class: "opcja" }, [av, el("span", { class: "tresc" }, [el("span", { class: "nazwa", tekst: l.nazwa }), l.opis ? el("span", { class: "meta", tekst: l.opis }) : null]), el("span", { class: "dalej", "aria-hidden": "true", tekst: "›" })]);
+      b.addEventListener("click", function () { S.lekarzId = l.id; otworzTerminy(); });
+      ul.appendChild(el("li", {}, [b]));
+    });
+    pokaz("krok-specjalista", zachowajKomunikat);
+  }
+
+  /* ── krok 3: termin ── */
+  function otworzTerminy(zachowajKomunikat) {
+    S.dni = []; S.dzien = null; S.slot = null; S.lekarz = null; S.nastepna = null; S.maDalsze = false; S.niepelne = false; S.uuid = null;
+    var l = S.u.lekarze.filter(function (x) { return x.id === S.lekarzId; })[0];
+    $("termin-dla").textContent = S.nazwaUslugi + (l && !S.u.bezWyboruSpecjalisty ? " · " + l.nazwa : "");
+    rysujTerminy();
+    pokaz("krok-termin", zachowajKomunikat);
+    ladujTerminy(null, 0);
+  }
+  function ladujTerminy(dataOd, proba) {
+    $("terminy-ladowanie").hidden = false; $("wiecej-terminow").hidden = true; $("terminy-pusto").hidden = true;
+    var body = { usluga: S.nazwaUslugi, lekarzId: S.lekarzId, turnstileToken: S.tokRez || "" }; if (dataOd) body.dataOd = dataOd;
+    api("dostepnosc", body).then(function (o) {
+      $("terminy-ladowanie").hidden = true;
+      if (!o.ok) { rysujTerminy(); return bladTerminow(o.powod, o); }
+      var bylo = S.dni.length;
+      S.dni = BK.polaczDni(S.dni, o.dni); S.maDalsze = !!o.maDalsze; S.nastepna = o.nastepnaDataOd || null; S.niepelne = S.niepelne || !!o.niepelne;
+      if (!S.dni.length && S.maDalsze && S.nastepna && proba < 5) return ladujTerminy(S.nastepna, proba + 1);
+      if (!S.dzien && S.dni.length) S.dzien = S.dni[0].data;
+      rysujTerminy();
+      if (bylo && S.dni.length > bylo) { var d = $("dni").children[bylo]; if (d) d.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" }); }
+    });
+  }
+  function bladTerminow(powod, o) {
+    var co = BK.akcja(powod);
+    if (co === "kontakt") return otworzKontakt("usluga_przez_recepcje", "krok-uslugi", tekstKodu(powod));
+    if (co === "specjalista") { komunikat(tekstKodu(powod)); return wybierzUsluge(S.nazwaUslugi, true); }
+    if (powod === "poza_zakresem") { S.maDalsze = false; rysujTerminy(); return komunikat(tekstKodu(powod), null, "info"); }
+    komunikat(tekstKodu(powod, o), [{ tekst: "Spróbuj ponownie", akcja: function () { komunikat(""); ladujTerminy(S.nastepna && S.dni.length ? S.nastepna : null, 0); } },
+      { tekst: "Poproś o telefon", akcja: function () { otworzKontakt(powod === "blad_techniczny" ? "blad_techniczny" : "inne", "krok-termin"); } }]);
+  }
+  function rysujTerminy() {
+    var dni = $("dni"); dni.textContent = "";
+    S.dni.forEach(function (d) {
+      var x = BK.dzien(d.data);
+      var b = el("button", { type: "button", class: "dzien", "aria-pressed": String(d.data === S.dzien), "aria-label": BK.data(d.data) + ", wolne godziny: " + d.sloty.length },
+        [el("span", { class: "tydz", tekst: x.tydz }), el("span", { class: "nr", tekst: x.nr }), el("span", { class: "mies", tekst: x.mies }), el("span", { class: "ile", "aria-hidden": "true", tekst: d.sloty.length + (d.sloty.length === 1 ? " termin" : d.sloty.length < 5 ? " terminy" : " terminów") })]);
+      b.addEventListener("click", function () { S.dzien = d.data; S.slot = null; S.lekarz = null; rysujTerminy(); rysujWizyte(); });
+      dni.appendChild(b);
+    });
+    var dzien = S.dni.filter(function (d) { return d.data === S.dzien; })[0];
+    $("dni-blok").hidden = !S.dni.length;
+    $("godziny-blok").hidden = !dzien;
+    var g = $("godziny"); g.textContent = "";
+    if (dzien) {
+      $("h-godziny").textContent = "Godzina — " + BK.data(dzien.data);
+      dzien.sloty.forEach(function (s) {
+        var b = el("button", { type: "button", class: "godzina", "aria-pressed": String(!!S.slot && S.slot.godzina === s.godzina), tekst: s.godzina });
+        b.addEventListener("click", function () { S.slot = s; S.lekarz = s.lekarze[0]; S.uuid = null; rysujTerminy(); rysujWizyte(); });
+        g.appendChild(b);
+      });
+    }
+    var wl = $("wybor-lekarza"), ls = $("lekarze-slotu"); ls.textContent = "";
+    wl.hidden = !(S.slot && S.slot.lekarze.length > 1 && !S.u.bezWyboruSpecjalisty);
+    if (!wl.hidden) S.slot.lekarze.forEach(function (l, i) {
+      var id = "ls-" + i, r = el("input", { type: "radio", name: "lekarz-slotu", id: id, value: l.id });
+      r.checked = S.lekarz && S.lekarz.id === l.id;
+      r.addEventListener("change", function () { S.lekarz = l; S.uuid = null; rysujWizyte(); });
+      ls.appendChild(el("div", { class: "radio" }, [r, el("label", { for: id, tekst: l.nazwa })]));
+    });
+    $("terminy-niepelne").hidden = !S.niepelne;
+    var laduje = !$("terminy-ladowanie").hidden;
+    $("terminy-pusto").hidden = laduje || S.dni.length > 0 || !$("komunikat").hidden;
+    $("wiecej-terminow").hidden = laduje || !S.maDalsze || !S.nastepna;
+    $("do-formularza").disabled = !S.slot;
+  }
+
+  /* ── krok 4: formularz ── */
+  function otworzFormularz() {
+    if (!S.slot) return;
+    $("dane-pod").textContent = S.nazwaUslugi + " · " + BK.data(S.dzien) + ", godz. " + S.slot.godzina + (S.lekarz ? " · " + S.lekarz.nazwa : "");
+    if (!S.uuid) S.uuid = BK.uuid();
+    S.startRez = Date.now();
+    pokaz("krok-formularz");
+    widzet("rez");
+  }
+  function bladPola(pole, idBledu, tekst) {
+    var p = $(pole), e = $(idBledu);
+    if (p) p.setAttribute("aria-invalid", tekst ? "true" : "false");
+    if (e) { e.textContent = tekst || ""; e.hidden = !tekst; }
+    return !tekst;
+  }
+  function sprawdzRez() {
+    var imie = $("f-imie").value.trim().replace(/\s+/g, " "), nazwisko = $("f-nazwisko").value.trim().replace(/\s+/g, " ");
+    var tel = BK.telefon($("f-telefon").value), email = $("f-email").value.trim();
+    var ok = [bladPola("f-imie", "e-imie", !imie ? "Podaj imię." : !BK.IMIE.test(imie) ? BK.komunikat("niepoprawne_dane") : ""),
+      bladPola("f-nazwisko", "e-nazwisko", !nazwisko ? "Podaj nazwisko." : !BK.IMIE.test(nazwisko) ? BK.komunikat("niepoprawne_dane") : ""),
+      bladPola("f-telefon", "e-telefon", !$("f-telefon").value.trim() ? "Podaj numer telefonu — na niego wyślemy potwierdzenie." : !tel.ok ? BK.komunikat("niepoprawny_telefon") : ""),
+      bladPola("f-email", "e-email", BK.emailOk(email) ? "" : BK.komunikat("niepoprawny_email")),
+      bladPola("f-regulamin", "e-regulamin", $("f-regulamin").checked ? "" : BK.komunikat("brak_zgody_regulamin"))];
+    var pierwszy = ["f-imie", "f-nazwisko", "f-telefon", "f-email", "f-regulamin"][ok.indexOf(false)];
+    if (pierwszy) $(pierwszy).focus();
+    return pierwszy ? null : { imie: imie, nazwisko: nazwisko, telefon: tel.e164, email: email };
+  }
+  function wyslijRez(ev) {
+    if (ev) ev.preventDefault();
+    var d = sprawdzRez(); if (!d) return;
+    var przycisk = $("wyslij-rez"); przycisk.disabled = true; przycisk.textContent = "Rezerwuję…";
+    czekajNaToken("rez").then(function () {
+      return api("rezerwacja", { usluga: S.nazwaUslugi, lekarzId: S.lekarz.id, imie: d.imie, nazwisko: d.nazwisko, telefon: d.telefon, email: d.email,
+        data: S.dzien, godzina: S.slot.godzina, rezerwacja: S.uuid, zgodaRegulamin: $("f-regulamin").checked, zgodaMarketingowa: $("f-marketing").checked,
+        zgodaWersja: $("f-marketing").checked ? "Z1" : "", dziecko: $("f-dziecko").checked, imieDziecka: $("f-dziecko").checked ? $("f-imie-dziecka").value.trim() : "", uwagi: $("f-uwagi").value.trim(),
+        firma: $("f-firma").value, czasWypelnieniaMs: Date.now() - S.startRez, turnstileToken: S.tokRez });
+    }).then(function (o) {
+      przycisk.disabled = false; przycisk.textContent = "Rezerwuję wizytę";
+      if (o.ok) return potwierdzenie(o, false);
+      resetWidzetu("rez");
+      var co = BK.akcja(o.powod, o);
+      if (co === "oddzwonimy") { S.uuid = null; $("oddzwonimy-tekst").textContent = BK.komunikat("blad_techniczny", { oddzwonimy: true }); return pokaz("krok-oddzwonimy"); }
+      if (co === "potwierdzenie") return potwierdzenie({ usluga: S.nazwaUslugi, lekarz: S.lekarz.nazwa, data: S.dzien, godzina: S.slot.godzina }, true);
+      if (co === "kalendarz") { var t = tekstKodu(o.powod); otworzTerminy(true); return komunikat(t, [{ tekst: "Poproś o telefon", akcja: function () { otworzKontakt("termin_zajety", "krok-termin"); } }]); }
+      if (co === "specjalista") { komunikat(tekstKodu(o.powod)); return wybierzUsluge(S.nazwaUslugi, true); }
+      if (co === "kontakt") return otworzKontakt("usluga_przez_recepcje", "krok-uslugi", tekstKodu(o.powod));
+      if (co === "ponow") { komunikat(tekstKodu(o.powod, o), [{ tekst: "Spróbuj ponownie", akcja: function () { komunikat(""); wyslijRez(); } },
+        { tekst: "Poproś o telefon", akcja: function () { otworzKontakt("blad_techniczny", "krok-formularz"); } }]); return window.scrollTo({ top: 0, behavior: "smooth" }); }
+      komunikat(tekstKodu(o.powod, { odswiez: o.odswiez === true }));
+      if (o.powod === "niepoprawny_telefon") bladPola("f-telefon", "e-telefon", tekstKodu(o.powod));
+      if (o.powod === "niepoprawny_email") bladPola("f-email", "e-email", tekstKodu(o.powod));
+      if (o.powod === "niepoprawne_dane") bladPola("f-imie", "e-imie", tekstKodu(o.powod));
+      if (o.powod === "brak_zgody_regulamin") bladPola("f-regulamin", "e-regulamin", tekstKodu(o.powod));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  function potwierdzenie(o, juz) {
+    S.ostatnia = { usluga: o.usluga || S.nazwaUslugi, lekarz: o.lekarz || (S.lekarz && S.lekarz.nazwa) || "", data: o.data || S.dzien, godzina: o.godzina || (S.slot && S.slot.godzina) };
+    S.uuid = null; resetWidzetu("rez");
+    $("potwierdzenie-uwaga").hidden = !juz; $("potwierdzenie-uwaga").textContent = juz ? BK.komunikat("juz_utworzona") : "";
+    var dl = $("potwierdzenie-dane"); dl.textContent = "";
+    var x = S.ostatnia;
+    [["Usługa", x.usluga], ["Termin", x.data ? BK.data(x.data) + ", godz. " + x.godzina : ""], ["Specjalista", x.lekarz], ["Miejsce", [((S.strona.klinika || {}).ulica || ""), ((S.strona.klinika || {}).miasto || "")].filter(Boolean).join(", ")]].forEach(function (p) {
+      if (p[1]) { dl.appendChild(el("dt", { tekst: p[0] })); dl.appendChild(el("dd", { tekst: p[1] })); }
+    });
+    $("potwierdzenie-zmiana").textContent = "Zmiana albo odwołanie wizyty" + (S.telefon ? ": telefonicznie, " + S.telefon + "." : " — telefonicznie w recepcji.");
+    $("form-rez").reset(); $("pole-dziecko").hidden = true;
+    pokaz("krok-potwierdzenie");
+  }
+  function ics() {
+    var x = S.ostatnia; if (!x || !x.data) return;
+    var czas = ((S.strona.uslugi || {})[x.usluga] || {}).czas || 60;
+    var p = x.data.replace(/-/g, "") + "T" + x.godzina.replace(":", "") + "00";
+    var t = new Date(x.data + "T" + x.godzina + ":00"); t.setMinutes(t.getMinutes() + Number(czas));
+    var z = function (n) { return (n < 10 ? "0" : "") + n; };
+    var k = t.getFullYear() + z(t.getMonth() + 1) + z(t.getDate()) + "T" + z(t.getHours()) + z(t.getMinutes()) + "00";
+    var kl = S.strona.klinika || {}, esc = function (s) { return String(s || "").replace(/[\\;,]/g, function (c) { return "\\" + c; }); };
+    var txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ARKANIP//Booking//PL", "BEGIN:VEVENT", "UID:" + BK.uuid() + "@rezerwacja", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      "DTSTART;TZID=Europe/Warsaw:" + p, "DTEND;TZID=Europe/Warsaw:" + k, "SUMMARY:" + esc(x.usluga + " — " + S.nazwa), "LOCATION:" + esc([kl.ulica, kl.kod, kl.miasto].filter(Boolean).join(" ")),
+      "DESCRIPTION:" + esc((x.lekarz ? "Specjalista: " + x.lekarz + ". " : "") + (S.telefon ? "Zmiana lub odwołanie: " + S.telefon : "")), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    var a = el("a", { href: URL.createObjectURL(new Blob([txt], { type: "text/calendar" })), download: "wizyta.ics" }); document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ── prośba o telefon ── */
+  function otworzKontakt(powod, powrot, tekst) {
+    S.powodKontaktu = powod || "inne"; S.powrotZKontaktu = powrot || "krok-uslugi";
+    $("kontakt-wstep").textContent = tekst || "Zostaw numer — recepcja oddzwoni i umówi wizytę.";
+    if (!$("k-usluga").value && S.nazwaUslugi) $("k-usluga").value = S.nazwaUslugi;
+    var imie = ($("f-imie").value.trim() + " " + $("f-nazwisko").value.trim()).trim();
+    if (!$("k-imie").value && imie) $("k-imie").value = imie;
+    if (!$("k-telefon").value && $("f-telefon").value) $("k-telefon").value = $("f-telefon").value;
+    if (!$("k-termin").value && S.slot && S.dzien) $("k-termin").value = BK.data(S.dzien) + ", " + S.slot.godzina;
+    S.startKon = Date.now();
+    pokaz("krok-kontakt", true);
+    widzet("kon");
+  }
+  function wyslijKontakt(ev) {
+    ev.preventDefault();
+    var imie = $("k-imie").value.trim().replace(/\s+/g, " "), tel = BK.telefon($("k-telefon").value);
+    var ok = [bladPola("k-imie", "ek-imie", BK.IMIE_NAZWISKO.test(imie) ? "" : "Podaj imię i nazwisko."),
+      bladPola("k-telefon", "ek-telefon", tel.ok ? "" : BK.komunikat("niepoprawny_telefon")),
+      bladPola("k-zgoda", "ek-zgoda", $("k-zgoda").checked ? "" : BK.komunikat("brak_zgody"))];
+    var pierwszy = ["k-imie", "k-telefon", "k-zgoda"][ok.indexOf(false)];
+    if (pierwszy) return $(pierwszy).focus();
+    var przycisk = $("wyslij-kon"); przycisk.disabled = true; przycisk.textContent = "Wysyłam…";
+    czekajNaToken("kon").then(function () {
+      return api("kontakt", { imieNazwisko: imie, telefon: tel.e164, usluga: $("k-usluga").value.trim(), powod: S.powodKontaktu, wiadomosc: $("k-wiadomosc").value.trim(),
+        preferowanyTermin: $("k-termin").value.trim(), zgodaKontakt: $("k-zgoda").checked, firma: $("k-firma").value, czasWypelnieniaMs: Date.now() - S.startKon, turnstileToken: S.tokKon });
+    }).then(function (o) {
+      przycisk.disabled = false; przycisk.textContent = "Wyślij prośbę";
+      if (o.ok) { $("form-kontakt").reset(); resetWidzetu("kon"); return pokaz("krok-kontakt-ok"); }
+      resetWidzetu("kon");
+      if (o.powod === "niepoprawny_telefon") bladPola("k-telefon", "ek-telefon", tekstKodu(o.powod));
+      if (o.powod === "brak_danych") bladPola("k-imie", "ek-imie", "Podaj imię i nazwisko.");
+      if (o.powod === "brak_zgody") bladPola("k-zgoda", "ek-zgoda", tekstKodu(o.powod));
+      komunikat(tekstKodu(o.powod, { odswiez: o.odswiez === true, siec: o.siec }), o.powod === "blad_techniczny" ? [{ tekst: "Spróbuj ponownie", akcja: function () { komunikat(""); $("form-kontakt").requestSubmit(); } }] : null);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ── Turnstile ── */
+  function widzet(rodzaj) {
+    if (!S.siteKey || !window.turnstile) return;
+    var k = rodzaj === "rez" ? "tsRez" : "tsKon", t = rodzaj === "rez" ? "tokRez" : "tokKon";
+    if (S[k] !== null) return;
+    S[k] = window.turnstile.render("#ts-" + rodzaj, { sitekey: S.siteKey, language: "pl", appearance: "interaction-only",
+      callback: function (tok) { S[t] = tok; }, "expired-callback": function () { S[t] = ""; }, "error-callback": function () { S[t] = ""; } });
+  }
+  function resetWidzetu(rodzaj) {
+    var k = rodzaj === "rez" ? "tsRez" : "tsKon";
+    S[rodzaj === "rez" ? "tokRez" : "tokKon"] = "";
+    if (window.turnstile && S[k] !== null) window.turnstile.reset(S[k]);
+  }
+  function czekajNaToken(rodzaj) {
+    var t = rodzaj === "rez" ? "tokRez" : "tokKon";
+    if (!S.siteKey || S[t]) return Promise.resolve();
+    return new Promise(function (ok) { var n = 0, i = setInterval(function () { if (S[t] || ++n > 25) { clearInterval(i); ok(); } }, 200); });
+  }
+
+  /* ── zdarzenia ── */
+  document.addEventListener("click", function (e) {
+    var o = e.target.closest("[data-okno]"); if (o) { var d = $(o.getAttribute("data-okno")); if (d && d.showModal) { d.showModal(); d.querySelector("[data-zamknij]").focus(); } return; }
+    var z = e.target.closest("[data-zamknij]"); if (z) { z.closest("dialog").close(); return; }
+    var kr = e.target.closest(".kroki button[data-mozna='1']");
+    if (kr) { var i = +kr.getAttribute("data-etap"); if (i === 0) pokaz("krok-uslugi"); else if (i === 1) wybierzUsluge(S.nazwaUslugi); else if (i === 2) { pokaz("krok-termin"); } return; }
+    var b = e.target.closest("[data-akcja]"); if (!b) return;
+    var a = b.getAttribute("data-akcja");
+    if (a === "do-uslug") pokaz("krok-uslugi");
+    else if (a === "wstecz-z-terminu") { if (S.u.bezWyboruSpecjalisty || S.u.lekarze.length <= 1) pokaz("krok-uslugi"); else wybierzUsluge(S.nazwaUslugi); }
+    else if (a === "wiecej") ladujTerminy(S.nastepna, 5);
+    else if (a === "do-formularza") otworzFormularz();
+    else if (a === "do-terminu") pokaz("krok-termin");
+    else if (a === "kontakt-pusto") otworzKontakt("brak_terminow", "krok-termin", "Nie ma wolnych terminów online. Zostaw numer — recepcja oddzwoni i zaproponuje termin.");
+    else if (a === "wstecz-z-kontaktu") pokaz(S.powrotZKontaktu);
+    else if (a === "od-nowa") { S.nazwaUslugi = ""; S.u = null; S.slot = null; S.dzien = null; S.lekarz = null; listaUslug(); pokaz("krok-uslugi"); }
+    else if (a === "przeladuj") window.location.reload();
+    else if (a === "ics") ics();
+  });
+  document.addEventListener("click", function (e) { if (e.target.tagName === "DIALOG") e.target.close(); });
+  $("f-dziecko").addEventListener("change", function () { $("pole-dziecko").hidden = !this.checked; });
+  $("form-rez").addEventListener("submit", wyslijRez);
+  $("form-kontakt").addEventListener("submit", wyslijKontakt);
+  ["f-imie", "f-nazwisko", "f-telefon", "f-email"].forEach(function (id) { $(id).addEventListener("input", function () { if (this.getAttribute("aria-invalid") === "true") bladPola(id, "e-" + id.slice(2), ""); }); });
+  $("f-regulamin").addEventListener("change", function () { if (this.checked) bladPola("f-regulamin", "e-regulamin", ""); });
+  $("dni").addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var l = Array.prototype.slice.call(this.children), i = l.indexOf(document.activeElement); if (i < 0) return;
+    var n = l[i + (e.key === "ArrowRight" ? 1 : -1)]; if (n) { e.preventDefault(); n.focus(); }
+  });
+  function stanSieci() { $("siec").hidden = navigator.onLine; }
+  window.addEventListener("online", stanSieci); window.addEventListener("offline", stanSieci);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+</body>
+</html>
