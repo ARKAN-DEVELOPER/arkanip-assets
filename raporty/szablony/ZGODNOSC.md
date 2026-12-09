@@ -1,3 +1,5 @@
+> **Stan historyczny (3.12.2026, biały wzór 4/6/10 stron).** Obowiązujący opis: `szablony/POLA.md` (runda 18, 9.12.2026).
+
 # Samokontrola zgodności — szablony raportów (rada designerów, 3.12.2026)
 
 Źródło reguł: `01_research_psychologia.md` (R1–R23, F, G, H, E1–E6, lista audytu).

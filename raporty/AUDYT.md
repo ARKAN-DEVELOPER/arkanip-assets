@@ -1,3 +1,5 @@
+> **Stan historyczny (3.12.2026, biały wzór 4/6/10 stron).** Obowiązujący opis: `szablony/POLA.md` (runda 18, 9.12.2026).
+
 # Audyt szablonów raportów — rada audytu
 
 **Data:** 3.12.2026

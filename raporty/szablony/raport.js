@@ -78,6 +78,56 @@
     });
   }
 
+
+  /* Runda 18: zwrot kwartał po kwartale (biała linia na błękitnej karcie). data-wartosci z kropką dziesiętną. */
+  function trendBialy(svg) {
+    var w = liczby(svg.dataset.wartosci), et = teksty(svg.dataset.etykiety), W = 240, H = 84;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (w.length < 2) return;
+    var min = Math.min.apply(null, w), max = Math.max.apply(null, w), r = max - min || 1, l = 16, p = 16;
+    var pk = w.map(function (v, i) { return [l + i * (W - l - p) / (w.length - 1), 60 - 36 * (v - min) / r]; });
+    var d = el("defs", {}, svg), g = el("linearGradient", { id: "tb" + (++licznikGrad), x1: 0, x2: 0, y1: 0, y2: 1 }, d);
+    el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": .28 }, g); el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, g);
+    el("polygon", { points: l + ",64 " + pk.map(function (q) { return q.join(","); }).join(" ") + " " + (W - p) + ",64", fill: "url(#tb" + licznikGrad + ")" }, svg);
+    el("polyline", { points: pk.map(function (q) { return q.join(","); }).join(" "), fill: "none", stroke: "#fff", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    pk.forEach(function (q, i) {
+      var o = i === pk.length - 1;
+      el("circle", { cx: q[0], cy: q[1], r: o ? 4 : 2.6, fill: "#fff", "fill-opacity": o ? 1 : .7 }, svg);
+      var t = el("text", { x: q[0], y: q[1] - 8, "text-anchor": "middle", "font-size": o ? 13 : 10.5, "font-weight": o ? 800 : 600, fill: "#fff", "fill-opacity": o ? 1 : .75 }, svg);
+      t.textContent = w[i].toFixed(1).replace(".", ",");
+      if (et[i]) { var e = el("text", { x: q[0], y: 81, "text-anchor": "middle", "font-size": 10, fill: "#fff", "fill-opacity": .8 }, svg); e.textContent = et[i]; }
+    });
+  }
+  /* Runda 18: wróciło do kliniki narastająco (słupki na granacie, ostatni w błękicie). Tylko kwartalny i roczny. */
+  function narastajaco(svg) {
+    var w = liczby(svg.dataset.wartosci), et = teksty(svg.dataset.etykiety), W = 600, H = svg.viewBox.baseVal.height || 150, n = w.length;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var d = el("defs", {}, svg), g = el("linearGradient", { id: "nr" + (++licznikGrad), x1: 0, x2: 0, y1: 0, y2: 1 }, d);
+    el("stop", { offset: 0, "stop-color": "#8FB0FF" }, g); el("stop", { offset: 1, "stop-color": "#3F6EF7" }, g);
+    var max = Math.max.apply(null, w), krok = (W - 28) / n, sz = krok * .58, dol = H - 16, gora = 18;
+    var tys = function (v) { return fmt(v / 1000) + " tys."; };
+    w.forEach(function (v, i) {
+      var h = Math.max((dol - gora) * v / max, 2), x = 14 + i * krok + (krok - sz) / 2, o = i === n - 1;
+      el("rect", { x: x, y: dol - h, width: sz, height: h, rx: 3, fill: o ? "url(#nr" + licznikGrad + ")" : "rgba(255,255,255,.2)" }, svg);
+      if (et[i]) { var e = el("text", { x: x + sz / 2, y: H - 3, "text-anchor": "middle", "font-size": 10.5, fill: o ? "rgba(255,255,255,.95)" : "rgba(255,255,255,.6)" }, svg); e.textContent = et[i]; }
+      if (o || i === 0) { var t = el("text", { x: x + sz / 2, y: dol - h - 5, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: o ? "#fff" : "rgba(255,255,255,.7)" }, svg); t.textContent = tys(v); }
+    });
+  }
+
+  /* Runda 18: małe słupki w kartach kwartalnego (miesiące) i rocznego (kwartały) — od zera, wartość nad słupkiem. */
+  function okresy(svg) {
+    var w = liczby(svg.dataset.wartosci), et = teksty(svg.dataset.etykiety), W = 200, H = 62, n = w.length;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var max = Math.max.apply(null, w), krok = W / n, sz = Math.min(krok * .5, 34), dol = H - 13, gora = 13;
+    w.forEach(function (v, i) {
+      var h = Math.max((dol - gora) * v / max, 1.5), x = i * krok + (krok - sz) / 2, o = i === n - 1;
+      el("rect", { x: x, y: dol - h, width: sz, height: h, rx: 2.4, fill: o ? "#5B86FF" : "rgba(255,255,255,.18)" }, svg);
+      var t = el("text", { x: x + sz / 2, y: dol - h - 3.5, "text-anchor": "middle", "font-size": 9.5, "font-weight": 650, fill: o ? "#fff" : "rgba(255,255,255,.7)" }, svg);
+      t.textContent = fmt(v);
+      if (et[i]) { var e = el("text", { x: x + sz / 2, y: H - 2, "text-anchor": "middle", "font-size": 9, fill: "rgba(255,255,255,.58)" }, svg); e.textContent = et[i]; }
+    });
+  }
+
   /* Odmiana po liczbie (audyt 3.12): <span data-odm="wizyta|wizyty|wizyt" data-z="pole">wizyt</span>.
      Formy: 1 | 2–4 (bez 12–14) | reszta. Liczbę bierze z pierwszego elementu [data-p="pole"]. Działa przy otwarciu i wydruku,
      więc generator wstawia tylko liczby — słowa po liczbach dobierają się same. */
@@ -89,13 +139,44 @@
     medium: "asystent_glosowy sms_potwierdzenia sms_obecnosc sms_przypomnienia asystent_tekstowy chatbot reputacja",
     rozwoj: "asystent_glosowy sms_potwierdzenia sms_obecnosc sms_przypomnienia asystent_tekstowy chatbot reputacja opinie reaktywacja booking"
   };
-  var qp = (location.search.match(/[?&]pakiet=([a-z]+)/) || [])[1], qm = (location.search.match(/[?&]moduly=([a-z_,]+)/) || [])[1];
+  /* Runda 18 (9.12.2026): moduły, których liczb raport na razie NIE pokazuje (decyzja Arka 8.12: rozmowy głosowe oraz opinie /
+     średnia ocena Google pomijamy). data-mod traktuje je jak nieobecne. Pula minut (data-pakiet) zostaje — liczy się z umowy.
+     Włączenie później = usunięcie klucza z tej listy (i z listy w generatorze). */
+  var POMIJANE = ["asystent_glosowy", "reputacja", "opinie"];
+  var qs = location.search;
+  var qp = (qs.match(/[?&]pakiet=([a-z]+)/) || [])[1], qm = (qs.match(/[?&]moduly=([a-z_,]+)/) || [])[1];
+  var qw = (qs.match(/[?&]wariant=([a-z]+)/) || [])[1] || "zwykly";
   var lista = qm ? qm.replace(/,/g, " ") : (qp && PAKIETY[qp]) || document.documentElement.dataset.moduly || PAKIETY.rozwoj;
-  var mam = lista.split(/\s+/).filter(Boolean);
-  var ktorys = function (e, a) { return e.getAttribute(a).split(/\s+/).some(function (k) { return mam.indexOf(k) >= 0; }); };
-  document.documentElement.dataset.moduly = mam.join(" ");
-  document.querySelectorAll("[data-mod]").forEach(function (e) { if (!ktorys(e, "data-mod")) e.remove(); });
-  document.querySelectorAll("[data-bez-mod]").forEach(function (e) { if (ktorys(e, "data-bez-mod")) e.remove(); });
+  var pakiet = lista.split(/\s+/).filter(Boolean);
+  var mam = pakiet.filter(function (k) { return POMIJANE.indexOf(k) < 0; });
+  var ktorys = function (e, a, z) { return e.getAttribute(a).split(/\s+/).some(function (k) { return z.indexOf(k) >= 0; }); };
+  document.documentElement.dataset.moduly = pakiet.join(" ");
+
+  /* Podgląd z danymi wymyślonymi (demo.js, tylko ?pakiet=…): to samo, co zrobi generator — wpisuje wartości w pola data-p.
+     Klucz: <html data-raport> : wariant : pakiet. W produkcji demo.js nie jest dołączany. */
+  var D = window.RAPORT_DEMO && qp && window.RAPORT_DEMO[document.documentElement.dataset.raport + ":" + qw + ":" + qp];
+  if (D) {
+    document.querySelectorAll("[data-p]").forEach(function (e) {
+      var v = D[e.dataset.p]; if (v === undefined) return;
+      if (e.tagName.toLowerCase() === "svg") { e.dataset.wartosci = v; var et = D[e.dataset.p + "_etykiety"]; if (et) e.dataset.etykiety = et; }
+      else e.textContent = v;
+    });
+    (D._usun || []).forEach(function (w) { document.querySelectorAll('[data-wiersz="' + w + '"]').forEach(function (e) { e.remove(); }); });
+    document.title = document.title.replace(/·[^·]+·/, "· " + (D.okres_maly || "") + " ·");
+  }
+  document.querySelectorAll("[data-mod]").forEach(function (e) { if (!ktorys(e, "data-mod", mam)) e.remove(); });
+  document.querySelectorAll("[data-bez-mod]").forEach(function (e) { if (ktorys(e, "data-bez-mod", mam)) e.remove(); });
+  document.querySelectorAll("[data-pakiet]").forEach(function (e) { if (!ktorys(e, "data-pakiet", pakiet)) e.remove(); });
+  document.querySelectorAll("[data-wariant]").forEach(function (e) { if (e.dataset.wariant !== qw) e.remove(); });
+
+  /* Szerokości pasków z pól: data-szer="pole_proc" (odsetek) albo data-udzial="pole/pole_suma" (część całości). */
+  function wartosc(p) { var z = document.querySelector('[data-p="' + p + '"]'); return z ? parseFloat(z.textContent.replace(/[\s\u00A0\u202F]/g, "").replace(",", ".")) : NaN; }
+  document.querySelectorAll("[data-szer]").forEach(function (e) { var v = wartosc(e.dataset.szer); if (!isNaN(v)) e.style.width = Math.min(v, 100) + "%"; });
+  document.querySelectorAll("[data-udzial]").forEach(function (e) {
+    var p = e.dataset.udzial.split("/"), a = wartosc(p[0]), b = wartosc(p[1]); if (!isNaN(a) && b) e.style.width = (100 * a / b).toFixed(1) + "%";
+  });
+  /* Pas z jedną kartą (np. Standard bez rozmowy miesiąca): „Co się poprawiło” układa się poziomo na całą szerokość. */
+  document.querySelectorAll(".d9").forEach(function (d) { if (d.children.length === 1) d.classList.add("d9-sam"); });
 
   function forma(n, f) { n = Math.abs(n); if (n === 1) return f[0]; var d = n % 10, s = n % 100;
     return (d >= 2 && d <= 4 && (s < 12 || s > 14)) ? f[1] : f[2]; }
@@ -116,14 +197,24 @@
       t = t.replace(/\b(I|II|III|IV|V)–(I|II|III|IV|V)\b/g, "$1\u2060–\u2060$2");
       t = t.replace(/(^|[\s(\u00A0])([aiouwzAIOUWZ§]) /g, "$1$2\u00A0");
       t = t.replace(/(kwarta\w*): (\d)/g, "$1:\u00A0$2");
-      t = t.replace(/(\d) (zł|%|h|s|min|wizyt\w*|z|dni|dzień|miesi\w*|minut\w*|godzin\w*|pkt)(?=[\s.,;:)]|$)/g, "$1\u00A0$2");
+      t = t.replace(/(\d) (zł|%|h|s|min|SMS\S*|rozm\w*|wizyt\w*|z|dni|dzień|miesi\w*|minut\w*|godzin\w*|pkt)(?=[\s.,;:)]|$)/g, "$1\u00A0$2");
       t = t.replace(/ (—|–) /g, "\u00A0$1 ");
+      t = t.replace(/SMS-/g, "SMS\u2011");
       n.nodeValue = t;
     }
   }
   document.querySelectorAll(".strona").forEach(sierotki);
+  /* r18: krótkie podpisy i zdania kończą się co najmniej dwoma słowami (bez samotnego słowa w ostatnim wierszu) */
+  document.querySelectorAll(".s10-k > span, .k10-pod, .r9-efekt > span:last-child, .r9-tresc, .zm9-et, .op-r, .od10-o, .o9-lead, .zastrzezenia p").forEach(function (e) {
+    var tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, null), n, ost = null;
+    while ((n = tw.nextNode())) if (/\S/.test(n.nodeValue)) ost = n;
+    if (ost) ost.nodeValue = ost.nodeValue.replace(/ (\S+\s*)$/, "\u00A0$1");
+  });
   document.querySelectorAll("svg.slupki").forEach(slupki);
   document.querySelectorAll("svg.linia").forEach(linia);
+  document.querySelectorAll("svg.trend-bialy").forEach(trendBialy);
+  document.querySelectorAll("svg.narastajaco").forEach(narastajaco);
+  document.querySelectorAll("svg.k18-okresy").forEach(okresy);
 
   var strony = document.querySelectorAll(".strona");
   strony.forEach(function (s, i) {

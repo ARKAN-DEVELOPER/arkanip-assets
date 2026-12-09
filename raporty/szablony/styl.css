@@ -945,3 +945,111 @@ tr.suma td { border-bottom: 0; border-top: .35mm solid var(--atrament); font-wei
 .w9-p .w9-rach > div.abon { margin-top: 0; }
 /* R17: podpis pod paskiem karty łamie się tylko między pozycjami („73 po / godzinach” uchylone). */
 .k10-pod .k10-c { white-space: nowrap; }
+
+/* ═══ Runda 18 (9.12.2026) — K2: szablony do końca. Decyzje Arka: miesięczny tylko ten miesiąc (bez trendu zwrotu z 6 miesięcy),
+   bez rozmów głosowych i opinii Google (na razie), zużycie puli: SMS / minuty / wiadomości AI w % i „X z Y”, raport pod pakiet.
+   UCHYLONE (nie przywracać): karta „Telefony odebrane”, rząd czterech małych liczb pod kartami (zastąpiony pulą),
+   „nowych opinii Google”, „godz. pracy asystentów zamiast recepcji”, telefony po godzinach, trend zwrotu w miesięcznym. ═══ */
+.r18 .w9-l { display: flex; flex-direction: column; }
+.r18 .w9-l .w14-jak { margin-top: auto; padding-top: 2.6mm; }
+.r18 .w9-l .w9-trend { margin-top: 2.6mm; }
+.r18 .w9-l:has(.w9-trend) .w14-jak { margin-top: 1.5mm; padding-top: 0; }
+.r18 .k10-k { justify-content: flex-start; }
+.r18 .k10-k .k10-pod { margin-top: auto; padding-top: .6mm; }
+.r18 .k10-k:not(:has(.k10-pas)) .k10-l { margin-bottom: 1.6mm; }
+/* pula: trzy (Standard: dwie) kolumny w karcie „Co ARKANIP zrobił”, oddzielone włosem */
+.p18 { margin-top: 3mm; padding-top: 2.8mm; border-top: .3mm solid rgba(255,255,255,.12); }
+.p18-et { font-size: 8.4pt; font-weight: 650; color: #9DB6FF; }
+.p18-r { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin-top: 2mm; }
+.p18-k { display: flex; flex-direction: column; gap: 1.3mm; padding: 0 4mm; }
+.p18-k:first-child { padding-left: 0; }
+.p18-k:last-child { padding-right: 0; }
+.p18-k + .p18-k { border-left: .3mm solid rgba(255,255,255,.12); }
+.p18-g { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+.p18-g > span { font-size: 9pt; font-weight: 600; color: #fff; }
+.p18-g b { font-size: 15pt; font-weight: 760; letter-spacing: -.02em; color: #fff; line-height: 1; white-space: nowrap; }
+.p18-g b span { color: inherit; font-size: inherit; }
+.p18-g b i { font-style: normal; font-size: 9pt; color: #9DB6FF; margin-left: .3mm; }
+.p18-pas { height: 1.8mm; border-radius: 2mm; background: rgba(255,255,255,.10); overflow: hidden; }
+.p18-pas > i { display: block; height: 100%; border-radius: 2mm; background: linear-gradient(90deg, #3F6EF7, #8FB0FF); }
+.p18-k small { font-size: 8pt; color: rgba(255,255,255,.62); }
+.p18-k small span { color: rgba(255,255,255,.9); font-weight: 650; }
+/* „Co się poprawiło” sam w pasie (pakiet bez czatu — bez rozmowy miesiąca): wiersze obok siebie na całą szerokość */
+.d9.d9-sam { display: block; }
+.d9-sam .zm9 .zm9-r { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin-top: 2.4mm; }
+.d9-sam .zm9-w { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: baseline; column-gap: 2mm;
+  padding: .4mm 4.5mm !important; border-top: 0 !important; }
+.d9-sam .zm9-w:first-child { padding-left: 0 !important; }
+.d9-sam .zm9-w + .zm9-w { border-left: .3mm solid rgba(255,255,255,.12); }
+.d9-sam .zm9-w > div { grid-column: 1 / 3; }
+.d9-sam .zm9-w b { grid-column: 1; margin-top: 1.6mm; }
+.d9-sam .zm9-w em { grid-column: 2; }
+.d9-sam .zm9 h2 { font-size: 10pt; color: rgba(255,255,255,.58); font-weight: 600; margin-top: .6mm; }
+/* r18: wiersze rachunku mają własną wysokość (przy krótkiej lewej karcie zapadały się do zera i nachodziły na siebie) */
+.w9-p .w9-rach > div.zr10 { flex: 1 0 auto; }
+/* r18: wolne miejsce strony rozkłada się równo między bloki; zastrzeżenia stoją na dole */
+.r18 .tresc { justify-content: space-between !important; }
+.r18 .tresc > .zastrzezenia { margin-top: 0 !important; }
+/* r18: krótkie podpisy bez samotnego słowa w drugim wierszu */
+.k10-pod, .s10-k > span, .zm9-et, .p18-g > span, .r9-meta, .k10-et { text-wrap: balance; }
+/* r18: strona 2 mieści się z pulą — zwarty rachunek, pula i nagłówki */
+.r18 .w9-rach > div { padding: .8mm 0 !important; }
+.r18 .w9-rach > div.zr10 { padding: .25mm 0 .25mm 4mm !important; }
+.r18 .w9-rach > div.suma { padding-top: 1.6mm !important; }
+.r18 .w9-p h2 { font-size: 13.5pt; }
+.r18 .k10-karty { margin-top: 2mm; }
+.r18 .p18 { margin-top: 2.6mm; padding-top: 2.2mm; }
+.r18 .p18-r { margin-top: 1.4mm; }
+.r18 .zm9.pion h2 { margin-top: 0; }
+.r18 .o8op .op-r { max-width: 96mm; }
+.r18 .od10 h2 { font-size: 21pt !important; }
+.r18 .od10-w { margin-top: 3.5mm; }
+.r18 .d9 .r9-tresc { font-size: 9.7pt; line-height: 1.42; margin-top: 2mm; }
+.r18 .zm9-w { padding: 1mm 0; }
+.r18 .zm9-w:first-child { padding-top: .4mm; }
+.r18 .opiekun { padding: 2.6mm 5mm; }
+/* r18: pas poziomy — etykieta z lewej, liczba i zmiana z prawej (jak w układzie pionowym) */
+.d9-sam .zm9-w { grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: start; }
+.d9-sam .zm9-w > div { grid-column: 1; grid-row: 1 / 3; }
+.d9-sam .zm9-w b { grid-column: 2; grid-row: 1; margin-top: 0; justify-self: end; }
+.d9-sam .zm9-w em { grid-column: 2; grid-row: 2; justify-self: end; }
+/* r18: gdy wierszy „Co się poprawiło” jest mniej niż trzy, rozkładają się na wysokość karty obok rozmowy */
+.r18 .zm9.pion { display: flex; flex-direction: column; }
+.r18 .zm9.pion .zm9-r { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-around; }
+/* r18: wolne miejsce strony biorą karty „Co ARKANIP zrobił” i pas rozmowy / zmian (nie puste odstępy między blokami);
+   wiersze rachunku nie rozjeżdżają się w pionie */
+.w9-p .w9-rach > div.zr10 { flex: 0 0 auto; }
+.w9-p .w9-rach > div.abon { margin-top: auto !important; }
+.r18 .tresc > .k10, .r18 .tresc > .d9 { flex: 1 1 auto; }
+.r18 .tresc > .k10 { display: flex; flex-direction: column; }
+.r18 .k10 .k10-karty { flex: 1 1 auto; }
+.r18 .d9 { display: grid; grid-template-columns: 1fr 1fr; }
+.r18 .d9.d9-sam { display: flex; }
+.r18 .d9.d9-sam > .zm9 { flex: 1; display: flex; flex-direction: column; }
+.r18 .d9-sam .zm9 .zm9-r { flex: 1 1 auto; align-items: center; }
+.r18 .k10-k .k10-l { font-size: 20pt; }
+/* r18 (po podglądzie): karty nie rosną pustym środkiem — w kwartalnym i rocznym wypełniają je słupki okresów */
+.r18 .tresc > .k10 { flex: 0 0 auto; }
+.r18 .k10 .k10-karty { flex: 0 0 auto; }
+.k18-okresy { display: block; width: 100%; height: auto; margin-top: 2.2mm; font-family: Inter, sans-serif; }
+/* „Co się poprawiło” sam na całą szerokość = tabela: nazwa | poprzednio | teraz | zmiana */
+.d9-sam .zm9 .zm9-r { display: flex !important; flex-direction: column; justify-content: space-around; margin-top: 2mm; }
+.d9-sam .zm9-w { display: grid !important; grid-template-columns: 1fr 42mm 22mm 30mm; grid-template-rows: auto; align-items: baseline;
+  padding: 2.2mm 0 !important; border-left: 0 !important; border-top: .3mm solid rgba(255,255,255,.12) !important; }
+.d9-sam .zm9-w:first-child { border-top: 0 !important; }
+.d9-sam .zm9-w > div { grid-column: 1 / 3; grid-row: 1; display: grid; grid-template-columns: 1fr 42mm; align-items: baseline; }
+.d9-sam .zm9-w > div small { grid-column: 2; margin: 0; }
+.d9-sam .zm9-w b { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
+.d9-sam .zm9-w em { grid-column: 4; grid-row: 1; justify-self: end; }
+/* r18: tabela „Co się poprawiło” (pas poziomy) — komórki w jednej siatce; karta nie rośnie pustym środkiem */
+.r18 .tresc > .d9.d9-sam { flex: 0 0 auto; }
+.d9-sam .zm9-w { grid-template-columns: 1fr 44mm 24mm 30mm !important; padding: 2.4mm 0 !important; }
+.d9-sam .zm9-w > div { display: contents !important; }
+.d9-sam .zm9-w .zm9-et { grid-column: 1; grid-row: 1; font-size: 9.6pt; font-weight: 650; color: #fff; }
+.d9-sam .zm9-w > div small { grid-column: 2; grid-row: 1; font-size: 8.6pt; }
+.d9-sam .zm9-w b { font-size: 15pt !important; }
+.d9-sam .zm9-w em { font-size: 8.8pt; }
+.d9-sam .zm9-w .zm9-et, .d9-sam .zm9-w small { justify-self: start; text-align: left; }
+/* r18: tabela na pełną szerokość karty; karta bierze wolne miejsce strony, wiersze rozłożone równo */
+.r18 .d9-sam .zm9 .zm9-r { align-items: stretch !important; justify-content: space-evenly !important; }
+.r18 .tresc > .d9.d9-sam { flex: 1 1 auto; }
