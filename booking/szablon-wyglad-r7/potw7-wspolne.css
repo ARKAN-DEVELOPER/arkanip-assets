@@ -1,0 +1,53 @@
+/* Booking Page — runda 7: ekran „Wizyta zarezerwowana” — część wspólna kierunków 1–3 (po warstwie wspólnej z rundy 6).
+   Oryginalne elementy ekranu są ukryte stylem (zostają w DOM, „Dziękujemy…” dla czytników ekranu); nowy ekran rysuje potwierdzenie7.js (.bk7).
+   Przyjęte w r6 i bez zmian: przyciski kalendarza z nowymi ikonami, panel Dojazd / Kontakt / Co zabrać, nagłówek telefonu z samym logo. */
+.bm-cialo > div:has(> .bg-emerald-100) { --p-tekst: #0f172a; --p-cichy: #475569; --p-etyk: #64748b; --p-linia: #e2e8f0;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "dok" "btn" "info"; text-align: left; max-width: none; margin: 0; padding: 2px 0 8px; color: var(--p-tekst) }
+.bm-cialo > div:has(> .bg-emerald-100) > * { margin: 0 !important }
+.bm-cialo > div:has(> .bg-emerald-100) > .bg-emerald-100, .bm-cialo > div:has(> .bg-emerald-100) span.bg-emerald-50, .bm-cialo > div:has(> .bg-emerald-100) h3 + p, .bm-cialo > div:has(> .bg-emerald-100) > .bg-slate-50 { display: none !important }
+.bm-cialo > div:has(> .bg-emerald-100) > div:has(> h3) { display: contents }
+.bm-cialo > div:has(> .bg-emerald-100) h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.bk7 { grid-area: dok; min-width: 0 }
+.bk7-tytul { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; color: var(--p-tekst) }
+.bk7-et { display: block; font-size: 12px; font-weight: 500; color: var(--p-etyk) }
+.bk7-wa { display: block; font-size: 15px; font-weight: 600; color: var(--p-tekst) }
+.bk7-dop { display: block; font-size: 12px; color: var(--p-etyk) }
+.bk7-nr { font-variant-numeric: tabular-nums; letter-spacing: .04em }
+.bk7-uwaga { margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--p-cichy) }
+.bk7-nw { white-space: nowrap; color: var(--p-tekst) }
+.bk7-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+.bk7-qr { display: none; text-align: center }
+.bk7-qr-kod { width: max-content; margin: 0 auto; padding: 10px; background: #fff; border-radius: 12px }
+.bk7-qr-kod svg { display: block }
+.bk7-qr p { margin: 8px auto 0; max-width: 176px; font-size: 12px; line-height: 1.4; color: var(--p-cichy) }
+@media (min-width: 1024px) { .bk7-qr { display: block } .bk-info-tel { display: none } }
+/* przyciski kalendarza: nowe ikony, wygląd przycisku drugorzędnego */
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap { grid-area: btn; justify-content: flex-start; gap: 8px; padding: 0; margin-top: 20px !important }
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap > * { height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #cbd5e1 !important; background: #fff !important; box-shadow: none;
+  font-size: 13.5px; font-weight: 600; color: var(--p-tekst) !important; gap: 8px }
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap > *:hover { border-color: var(--bk-akcent) !important; background: #fff !important }
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap > * svg { display: none }
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap > *::before { content: ""; width: 18px; height: 18px; flex: none; background: var(--bk-akcent);
+  -webkit-mask: var(--ikona) center / contain no-repeat; mask: var(--ikona) center / contain no-repeat }
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap > a { --ikona: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5'/%3E%3C/svg%3E") }
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap > button { --ikona: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E") }
+
+/* panel informacji: dojazd, kontakt, co zabrać */
+.bk-info { display: flex; flex-direction: column; gap: 22px; font-size: 13.5px; line-height: 1.5; color: #334155 }
+.bk-info h5 { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b }
+.bk-info p { margin: 0 }
+.bk-info b { color: #0f172a; font-weight: 600 }
+.bk-info ul { margin: 0; padding-left: 18px; list-style: disc }
+.bk-info li::marker { color: #94a3b8 }
+.bk-info ul + p { margin-top: 6px }
+.bk-info .bk-link { display: inline-block; margin-top: 6px; color: var(--bk-akcent); font-weight: 600; text-decoration: none }
+.bk-info .bk-link:hover, .bk-kroki a:hover { text-decoration: underline }
+.bk-info .bk-tel { display: inline-block; font-size: 16px; font-weight: 700; color: #0f172a; text-decoration: none; margin-bottom: 2px }
+.bk-info-tel { grid-area: info; margin-top: 26px !important; padding-top: 22px; border-top: 1px solid #e2e8f0 }
+.bk-info-bok { margin-top: 32px }
+html.bk-potw .bm-okno > aside > :not(.logo-kliniki):not(.bk-info) { display: none }
+
+/* telefon: nagłówek tylko z logo */
+.bm-okno:has(.bg-emerald-100) :is(.bm-nag-tyt, .bm-nag-pod, .bm-nag-kroki) { display: none }
+.bm-okno:has(.bg-emerald-100) .bm-nag { padding-bottom: 28px }
+.bm-okno:has(.bg-emerald-100) .bm-stopka button.text-slate-400 { color: #475569 }

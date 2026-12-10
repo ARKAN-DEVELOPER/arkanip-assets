@@ -1,0 +1,21 @@
+/* Kierunek 2 „Widok dnia”: wizyta jako wpis w siatce godzin, jak w kalendarzu; obok QR „dodaj ten wpis”, pod spodem krótka lista danych. */
+.bk7-lead { margin: 8px 0 0; font-size: 18px; line-height: 1.35; font-weight: 600; color: var(--p-tekst) }
+.bk7-dzien { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center }
+.bk7-dzien-kal { border: 1px solid var(--p-linia); border-radius: 18px; overflow: hidden; background: #fff }
+.bk7-dzien-nag { padding: 12px 16px; border-bottom: 1px solid var(--p-linia); font-size: 14px; font-weight: 700; color: var(--p-tekst) }
+.bk7-dzien-nag::first-letter { text-transform: uppercase }
+.bk7-dzien-nag span { margin-left: 8px; font-weight: 500; color: var(--p-cichy) }
+.bk7-dzien-siatka { position: relative; margin: 14px 16px 0 0 }
+.bk7-h { position: absolute; left: 64px; right: 0; height: 0; border-top: 1px solid #eceff4 }
+.bk7-h span { position: absolute; left: -54px; top: -9px; font-size: 12px; color: var(--p-etyk); font-variant-numeric: tabular-nums }
+.bk7-wpis { position: absolute; left: 72px; right: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; overflow: hidden;
+  background: color-mix(in srgb, var(--bk-akcent) 10%, white); box-shadow: inset 3px 0 0 var(--bk-akcent) }
+.bk7-wpis b { display: block; font-size: 14px; color: var(--p-tekst) }
+.bk7-wpis span { display: block; font-size: 13px; color: var(--p-cichy) }
+.bk7-lista { margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px }
+.bk7-lista dt { font-size: 12px; font-weight: 500; color: var(--p-etyk) }
+.bk7-lista dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: var(--p-tekst) }
+.bk7-lista small { font-size: 12px; font-weight: 400; color: var(--p-etyk) }
+.bk7-dzien-bok { display: none }
+@media (min-width: 1024px) { .bk7-dzien { grid-template-columns: minmax(0, 1fr) 196px } .bk7-dzien-bok { display: block } }
+@media (max-width: 520px) { .bk7-lista div:last-child { grid-column: 1 / -1 } }

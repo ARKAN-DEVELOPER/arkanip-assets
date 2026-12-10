@@ -1,0 +1,28 @@
+/* Kierunek 1 „Karta pokładowa”: jeden obiekt w kolorze akcentu jak karta w portfelu telefonu — wielka godzina od–do, data, pola biletu; QR na odcinku karty (komputer). */
+.bk7-karta { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--bk-akcent); color: #fff; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 28px 50px -32px color-mix(in srgb, var(--bk-akcent-ciemny) 80%, transparent) }
+.bk7-karta-glowna { padding: 22px 24px 24px; min-width: 0 }
+.bk7-karta .bk7-et, .bk7-karta .bk7-dop { color: #fff; font-weight: 400 }
+.bk7-karta .bk7-wa { color: #fff }
+.bk7-karta-gora { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px }
+.bk7-karta-klinika { font-size: 14px; font-weight: 600; letter-spacing: .01em }
+.bk7-pole-prawo { text-align: right }
+.bk7-karta-czas { display: flex; align-items: center; gap: 16px; margin-top: 18px }
+.bk7-od, .bk7-do { font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums }
+.bk7-strzalka { position: relative; flex: 0 1 96px; height: 2px; background: rgb(255 255 255 / .55) }
+.bk7-strzalka::after { content: ""; position: absolute; right: -1px; top: -5px; width: 10px; height: 10px; border-top: 2px solid rgb(255 255 255 / .55); border-right: 2px solid rgb(255 255 255 / .55); transform: rotate(45deg) }
+.bk7-karta-data { margin-top: 10px; font-size: 16px; font-weight: 500 }
+.bk7-karta-pola { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .25) }
+.bk7-pole-szer { grid-column: span 2 }
+.bk7-karta-odcinek { display: none }
+@media (min-width: 1024px) {
+  .bk7-karta { grid-template-columns: minmax(0, 1fr) 196px }
+  .bk7-karta-odcinek { display: flex; align-items: center; justify-content: center; padding: 20px 16px; background: color-mix(in srgb, var(--bk-akcent) 86%, black) }
+  .bk7-karta-odcinek .bk7-qr p { color: #fff; opacity: .9 }
+}
+@media (max-width: 520px) {
+  .bk7-od, .bk7-do { font-size: 42px }
+  .bk7-karta-glowna { padding: 18px 18px 20px }
+  .bk7-karta-pola { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .bk7-pole-szer { grid-column: 1 / -1 }
+}
