@@ -1,0 +1,13 @@
+/* Wariant 3 „Panel”: po lewej treść (data i godzina w jednej linii, dane wizyty, SMS), po prawej panel w jasnym odcieniu marki z QR i przyciskami kalendarza. */
+.bk-hero-kafel { width: 52px; height: 54px; border-radius: 14px }
+.bk-hero-dd { font-size: 22px }
+.bk-hero { margin-bottom: 8px !important }
+@media (min-width: 1024px) {
+  .bm-cialo > div:has(> .bg-emerald-100) { grid-template-columns: minmax(0, 1fr) 264px; column-gap: 32px;
+    grid-template-areas: "tyt qr" "hero qr" "tab qr" "sms btn" }
+  .bm-cialo > div:has(> .bg-emerald-100)::before { content: ""; grid-column: 2; grid-row: 1 / span 4; align-self: stretch; margin: 46px -14px 0; border-radius: 20px;
+    background: color-mix(in srgb, var(--bk-akcent) 7%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bk-akcent) 12%, white) }
+  .bk-qr { padding-top: 66px }
+  .bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap { flex-direction: column; align-items: stretch; padding: 0 4px 18px; margin-top: 14px !important }
+  .bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap > * { justify-content: center }
+}

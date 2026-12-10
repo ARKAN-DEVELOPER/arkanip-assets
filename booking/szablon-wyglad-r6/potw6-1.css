@@ -1,0 +1,8 @@
+/* Wariant 1 „Bilet”: data i godzina jako nagłówek biletu (kafel z dniem), pod nim dane wizyty — jedna karta; QR obok, w osobnej kolumnie. */
+.bk-hero { padding: 18px 20px; background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 0 0 1px var(--p-linia) }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 { padding: 4px 20px 8px !important; background: #fff; border-radius: 0 0 20px 20px; box-shadow: 0 0 0 1px var(--p-linia), 0 22px 40px -30px rgb(15 23 42 / .45) }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:nth-child(3) > span { border-top-color: transparent }
+@media (min-width: 1024px) {
+  .bm-cialo > div:has(> .bg-emerald-100) { grid-template-columns: minmax(0, 1fr) 212px; column-gap: 26px;
+    grid-template-areas: "tyt tyt" "hero qr" "tab qr" "sms sms" "btn btn" }
+}
