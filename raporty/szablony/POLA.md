@@ -1,4 +1,4 @@
-# Raporty ARKANIP — pola szablonów (runda 18, 9.12.2026)
+# Raporty ARKANIP — pola szablonów (runda 18, 9.12.2026; mail: 10.12.2026)
 
 Opis obowiązujący. Historia rund 1–17 jest w historii gita tego pliku.
 
@@ -9,7 +9,7 @@ Opis obowiązujący. Historia rund 1–17 jest w historii gita tego pliku.
 | `miesieczny.html` | raport miesięczny: okładka + 1 strona, tylko ten miesiąc |
 | `kwartalny.html` | przegląd kwartalny: okładka + strona okresu + strona „Od początku współpracy” |
 | `roczny.html` | raport roczny: jak kwartalny, okres = rok |
-| `mail-raport.html`, `mail-raport.txt` | mail z raportem miesięcznym (szablon Noc), PDF w załączniku |
+| `mail-raport.html`, `mail-raport.txt` | mail z raportem (szablon Noc) — miesięczny, kwartalny i roczny, PDF w załączniku |
 | `styl.css`, `raport.css` | wygląd: tryb nocny z obiektami (rundy 12–18); blok „Runda 18” na końcu `styl.css` |
 | `raport.js` | pakiet kliniki, odmiana, typografia, wykresy, szerokości pasków, podgląd z danymi wymyślonymi |
 | `buduj.py` | składa trzy szablony i mail ze wspólnych bloków — **poprawki rób tutaj**, potem `python3 buduj.py` |
@@ -122,9 +122,20 @@ Odsetek puli: liczba całkowita; od 99,5 % do 100 % bez osiągnięcia limitu —
 | `rezerwacje_online_od_startu` | booking |
 | `g3_wizyty_od_startu` | reaktywacja |
 
-### Mail
+### Mail (jeden dla raportu miesięcznego, kwartalnego i rocznego)
 
-Pola jak wyżej plus `nazwa_pdf` („Raport ARKANIP – listopad 2026.pdf”). Zdanie pod kartą: pakiet z czatem — wizyty umówione i po godzinach; bez czatu — `obecnosc_nie` (terminy wróciły do grafiku). Obrazy nagłówka i horyzontu z `mail/noc/` (adres publiczny, jak w przyjętych mailach Noc).
+| Pole | Źródło | Zasada |
+|---|---|---|
+| `rodzaj` | generator, z rodzaju raportu | „RAPORT MIESIĘCZNY” / „PRZEGLĄD KWARTALNY” / „RAPORT ROCZNY” (nagłówek nad nazwą kliniki) |
+| `nazwa_pdf` | generator | „Raport ARKANIP – listopad 2026.pdf”, „Przegląd ARKANIP – III kwartał 2026.pdf”, „Raport roczny ARKANIP – 2026.pdf” |
+| `mail_wstep` | opiekun, kontrakt Raportów (zakładka Raporty CSM) | akapit zaraz po nagłówku z nazwą kliniki, przed kwotą; tekst zwykły, nowa linia = nowy wiersz; ≤ 400 znaków |
+| `mail_zakonczenie` | opiekun, kontrakt Raportów | akapit po „Pełny raport jest w załączniku”, przed „Zadzwonię…” i podpisem; tekst zwykły; ≤ 400 znaków |
+
+- **Puste pole = brak akapitu i brak odstępu.** Oba akapity to osobne wiersze tabeli z `data-opc="<pole>"`; gdy pole jest puste (także same spacje), generator usuwa cały `<tr data-opc>`. Sprawdzone: oba pola puste → mail piksel w piksel jak w `a7f082d` (600 i 390 px, 3 pakiety).
+- Tekst opiekuna wstawiany przez `textContent` (nigdy jako HTML); dwa ostatnie słowa sklejane twardą spacją (bez samotnego słowa w ostatnim wierszu) — generator robi to samo.
+- Liczby w akapitach opiekuna nie są danymi raportu (warunek Audytora: Claude i opiekun nie dopisują faktów liczbowych do pól tekstowych) — kontrola po stronie zakładki Raporty.
+- Reszta jak wyżej. Zdanie pod kartą: pakiet z czatem — wizyty umówione i po godzinach; bez czatu — `obecnosc_nie` (terminy wróciły do grafiku). Obrazy nagłówka i horyzontu z `mail/noc/` (adres publiczny, jak w przyjętych mailach Noc).
+- Podgląd: `mail-raport.html?pakiet=medium&raport=kwartalny&p_mail_wstep=…&p_mail_zakonczenie=…` (parametry `raport` i `p_*` działają tylko w podglądzie z `demo.js`).
 
 ## Słabszy miesiąc
 
@@ -139,4 +150,4 @@ Ten sam szablon. Reguły dla generatora:
 
 ## Kontrola przed wysyłką (`renderuj.py`)
 
-Wejście na stopkę, wyjście poza kartkę, ucięcia, nachodzenie wierszy tekstu, wdowy, pole bez danych dla pakietu, puste rzędy, zakazane słowa. Wynik w `wydruk/kontrola.txt`. Po zmianach w `buduj.py` albo `styl.css`: `python3 demo_dane.py && python3 buduj.py && python3 renderuj.py`.
+Wejście na stopkę, wyjście poza kartkę, ucięcia, nachodzenie wierszy tekstu, wdowy, pole bez danych dla pakietu, puste rzędy, zakazane słowa. Mail: 3 pakiety × (pola puste / wypełnione) + kwartalny i roczny, każdy w 600 i 390 px — szerokość, wyjście poza ekran, nachodzenie, pusty wiersz `data-opc`. Wynik w `wydruk/kontrola.txt`. Po zmianach w `buduj.py` albo `styl.css`: `python3 demo_dane.py && python3 buduj.py && python3 renderuj.py`.

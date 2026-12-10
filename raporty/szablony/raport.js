@@ -154,7 +154,14 @@
 
   /* Podgląd z danymi wymyślonymi (demo.js, tylko ?pakiet=…): to samo, co zrobi generator — wpisuje wartości w pola data-p.
      Klucz: <html data-raport> : wariant : pakiet. W produkcji demo.js nie jest dołączany. */
-  var D = window.RAPORT_DEMO && qp && window.RAPORT_DEMO[document.documentElement.dataset.raport + ":" + qw + ":" + qp];
+  /* ?raport= tylko w podglądzie maila (ten sam mail dla M, K, R) */
+  var rap = (qs.match(/[?&]raport=([a-z]+)/) || [])[1] || document.documentElement.dataset.raport;
+  var D = window.RAPORT_DEMO && qp && window.RAPORT_DEMO[rap + ":" + qw + ":" + qp];
+  if (D) {
+    D = JSON.parse(JSON.stringify(D));
+    /* podgląd pól tekstowych opiekuna: ?p_mail_wstep=… */
+    qs.replace(/[?&]p_([a-z_]+)=([^&]*)/g, function (_, k, v) { D[k] = decodeURIComponent(v.replace(/\+/g, " ")); });
+  }
   if (D) {
     document.querySelectorAll("[data-p]").forEach(function (e) {
       var v = D[e.dataset.p]; if (v === undefined) return;
@@ -164,6 +171,10 @@
     (D._usun || []).forEach(function (w) { document.querySelectorAll('[data-wiersz="' + w + '"]').forEach(function (e) { e.remove(); }); });
     document.title = document.title.replace(/·[^·]+·/, "· " + (D.okres_maly || "") + " ·");
   }
+  /* data-opc: wiersz z polem tekstowym znika, gdy pole puste (mail_wstep, mail_zakonczenie) — generator robi to samo */
+  document.querySelectorAll("[data-opc]").forEach(function (e) {
+    var p = e.querySelector('[data-p="' + e.dataset.opc + '"]'); if (!p || !p.textContent.trim()) e.remove();
+  });
   document.querySelectorAll("[data-mod]").forEach(function (e) { if (!ktorys(e, "data-mod", mam)) e.remove(); });
   document.querySelectorAll("[data-bez-mod]").forEach(function (e) { if (ktorys(e, "data-bez-mod", mam)) e.remove(); });
   document.querySelectorAll("[data-pakiet]").forEach(function (e) { if (!ktorys(e, "data-pakiet", pakiet)) e.remove(); });
@@ -205,7 +216,7 @@
   }
   document.querySelectorAll(".strona").forEach(sierotki);
   /* r18: krótkie podpisy i zdania kończą się co najmniej dwoma słowami (bez samotnego słowa w ostatnim wierszu) */
-  document.querySelectorAll(".s10-k > span, .k10-pod, .r9-efekt > span:last-child, .r9-tresc, .zm9-et, .op-r, .od10-o, .o9-lead, .zastrzezenia p").forEach(function (e) {
+  document.querySelectorAll(".s10-k > span, .k10-pod, .r9-efekt > span:last-child, .r9-tresc, .zm9-et, .op-r, .od10-o, .o9-lead, .zastrzezenia p, [data-p=mail_wstep], [data-p=mail_zakonczenie], [data-p=termin_rozmowy] + .m-dok").forEach(function (e) {
     var tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, null), n, ost = null;
     while ((n = tw.nextNode())) if (/\S/.test(n.nodeValue)) ost = n;
     if (ost) ost.nodeValue = ost.nodeValue.replace(/ (\S+\s*)$/, "\u00A0$1");

@@ -1,4 +1,6 @@
-Raport miesięczny · {{klinika_nazwa}} · {{okres_nazwa}}
+{{rodzaj}} · {{klinika_nazwa}} · {{okres_nazwa}}
+
+[jeśli pole niepuste] {{mail_wstep}}
 
 W {{okres_miejscownik}} do kliniki wróciło {{szacunek_zl}} zł.
 Zwrot z abonamentu: {{zwrot_x}}×
@@ -10,6 +12,8 @@ Na plus dla kliniki: {{na_plus_zl}} zł
 [pakiet bez czatu] {{obecnosc_nie}} pacjentów odwołało wizytę z wyprzedzeniem, a terminy wróciły do grafiku.
 
 Pełny raport jest w załączniku: {{nazwa_pdf}}
+
+[jeśli pole niepuste] {{mail_zakonczenie}}
 
 Zadzwonię do Państwa {{termin_rozmowy}}, żeby omówić raport.
 

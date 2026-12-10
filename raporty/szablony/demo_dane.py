@@ -31,6 +31,7 @@ WSPOLNE = {
     "klinika_nazwa": "Klinika Uśmiech", "opiekun_imie_nazwisko": "Anna Wzorcowa", "opiekun_inicjaly": "AW",
     "opiekun_telefon": "+48 491 234 567", "opiekun_email": "anna.wzorcowa@arkanip.pl",
     "srednia_wartosc_wizyty": str(SREDNIA), "data_konsultacji": "18.12.2025",
+    "mail_wstep": "", "mail_zakonczenie": "",
 }
 
 
@@ -121,6 +122,7 @@ for pak, v in M.items():
     kanaly(d, pak, v["k"])
     pula(d, pak, 1, *v["pula"])
     zmiany(d, v["zm"])
+    d["rodzaj"] = "RAPORT MIESIĘCZNY"
     DANE[f"miesieczny:zwykly:{pak}"] = d
 
 # słabszy miesiąc (październik) — tylko wskaźniki, które się poprawiły; bez trendu; opiekun dzwoni z terminem
@@ -142,6 +144,7 @@ for pak, v in {"standard": dict(g=(0, 7, 0), k=dict(rez=198, tak=402, nie=41, pr
     kanaly(d, pak, v["k"])
     pula(d, pak, 1, *v["pula"])
     zmiany(d, v["zm"])
+    d["rodzaj"] = "RAPORT MIESIĘCZNY"
     DANE[f"miesieczny:slabszy:{pak}"] = d
 
 
@@ -203,6 +206,7 @@ for pak, v in K.items():
     zmiany(d, v["zm"])
     od_startu(d, pak, v["start"], MIES_K[:9], ABON[pak], 100, "mies", v["s10"])
     serie(d, pak, (31, 33, 36), ("lipiec", "sierpień", "wrzesień"))
+    d.update(rodzaj="PRZEGLĄD KWARTALNY", nazwa_pdf="Przegląd ARKANIP – III kwartał 2026.pdf")
     DANE[f"kwartalny:zwykly:{pak}"] = d
 
 # ───────── raport roczny · rok 2026 (start 12 stycznia) ─────────
@@ -243,6 +247,7 @@ for pak, v in R.items():
     zmiany(d, v["zm"])
     od_startu(d, pak, v["start"], MIES_K, ABON[pak], 100, "mies", v["s10"])
     serie(d, pak, (20, 24, 27, 29), ("I kw.", "II kw.", "III kw.", "IV kw."))
+    d.update(rodzaj="RAPORT ROCZNY", nazwa_pdf="Raport roczny ARKANIP – 2026.pdf")
     DANE[f"roczny:zwykly:{pak}"] = d
 
 for pak in ("standard", "medium", "rozwoj"):

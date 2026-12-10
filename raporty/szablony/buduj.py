@@ -233,8 +233,9 @@ def mail():
     def G(html):
         return f'<div class="gm-s"><div class="gm-d">{html}</div></div>'
 
-    def wiersz(html, pad="0 8% 0", extra=""):
-        return (f'<tr><td class="px" bgcolor="#070F3A"{extra} style="background-color:#070F3A;background-image:linear-gradient(#070F3A,#070F3A);'
+    def wiersz(html, pad="0 8% 0", extra="", opc=""):
+        o = f' data-opc="{opc}"' if opc else ""
+        return (f'<tr{o}><td class="px" bgcolor="#070F3A"{extra} style="background-color:#070F3A;background-image:linear-gradient(#070F3A,#070F3A);'
                 f'padding:{pad};font-family:{FONT};font-size:16px;line-height:1.6;color:#FFFFFF;font-weight:500;text-align:center;">{html}</td></tr>')
 
     def kw(et, pole, minus=False, mocno=False):
@@ -282,19 +283,25 @@ def mail():
               + link("ikona-www.png", "https://arkanip.pl", "arkanip.pl", "left") + link("ikona-ig.png", "https://www.instagram.com/arkanip.pl", "Instagram", "center")
               + link("ikona-fb.png", "https://www.facebook.com/profile.php?id=61578468789429", "Facebook", "right") + '</tr></table>')
 
+    def akapit(pole, pad):
+        """Pole tekstowe opiekuna: pusty = generator usuwa cały wiersz (data-opc), bez pustego odstępu."""
+        return wiersz(G(f'<div style="font-size:16px;line-height:1.6;font-weight:500;color:#FFFFFF;white-space:pre-line;">{P(pole)}</div>'), pad, opc=pole)
+
     tresc = "".join([
         f'<tr><td bgcolor="#070F3A" style="background-color:#070F3A;background-image:linear-gradient(#070F3A,#070F3A);padding:0;line-height:0;font-size:0;">'
         f'<img src="{GH}naglowek-noc.jpg" width="600" alt="ARKANIP — Wirtualna Recepcja dla Stomatologii" style="display:block;border:0;outline:none;width:100%;max-width:600px;height:auto;border-radius:20px 20px 0 0;"></td></tr>',
-        wiersz(G(f'<div style="font-size:11.5px;line-height:1.3;font-weight:700;letter-spacing:.1em;color:#C9D0DE;">RAPORT MIESIĘCZNY</div>'
+        wiersz(G(f'<div style="font-size:11.5px;line-height:1.3;font-weight:700;letter-spacing:.1em;color:#C9D0DE;">{P("rodzaj")}</div>'
                  f'<div style="padding-top:6px;font-size:19px;line-height:1.25;font-weight:700;color:#FFFFFF;">{P("klinika_nazwa")}</div>'
                  f'<div style="padding-top:4px;font-size:13px;line-height:1.4;font-weight:500;color:rgba(255,255,255,.6);">{P("okres_nazwa")}</div>'), "36px 8% 0"),
+        akapit("mail_wstep", "22px 8% 0"),
         wiersz(G(f'<div class="h1" style="font-size:28px;line-height:1.22;font-weight:700;letter-spacing:-.03em;color:#FFFFFF;">'
                  f'W&nbsp;{P("okres_miejscownik")} do kliniki wróciło<br>{P("szacunek_zl")}&nbsp;zł</div>'), "22px 8% 0"),
         wiersz(karta, "24px 8% 0"),
         wiersz(G(f'<div style="font-size:16px;line-height:1.6;font-weight:500;color:#FFFFFF;">{zdanie_czat}{zdanie_std}</div>'), "24px 8% 0"),
         wiersz(G(f'<div style="font-size:15px;line-height:1.6;font-weight:500;color:rgba(255,255,255,.82);">Pełny raport jest w&nbsp;załączniku:<br>'
                  f'<span style="color:#FFFFFF;font-weight:600;">{P("nazwa_pdf")}</span></div>'), "18px 8% 0"),
-        wiersz(G(f'<div style="font-size:16px;line-height:1.6;font-weight:500;color:#FFFFFF;padding-bottom:18px;">Zadzwonię do Państwa {P("termin_rozmowy")}, żeby omówić raport.</div>'
+        akapit("mail_zakonczenie", "18px 8% 0"),
+        wiersz(G(f'<div style="font-size:16px;line-height:1.6;font-weight:500;color:#FFFFFF;padding-bottom:18px;">Zadzwonię do Państwa {P("termin_rozmowy")}<span class="m-dok">, żeby omówić raport.</span></div>'
                  '<div style="font-size:14px;line-height:21px;color:#FFFFFF;font-weight:400;">Z&nbsp;wyrazami szacunku,</div>') + podpis
                + '<div style="height:1px;line-height:1px;font-size:0;background:rgba(255,255,255,.14);margin:30px 0 18px;">&nbsp;</div>' + stopka, "36px 8% 30px"),
         f'<tr><td bgcolor="#070F3A" style="background-color:#070F3A;background-image:linear-gradient(#070F3A,#070F3A);padding:0;line-height:0;font-size:0;">'
@@ -306,7 +313,8 @@ def mail():
 <title>Raport ARKANIP · {D["okres_maly"]} · {D["klinika_nazwa"]}</title>
 <!-- Runda 18 (9.12.2026): mail z raportem miesięcznym w szablonie Noc. Składany przez buduj.py. Pola jak w raporcie (data-p).
      Generator: wstawia wartości, usuwa elementy spoza pakietu (data-mod / data-bez-mod) i oba <script> na dole, dołącza PDF.
-     Temat: „Raport ARKANIP · okres_maly · klinika_nazwa” (pola). Część tekstowa: mail-raport.txt. -->
+     Temat: „Raport ARKANIP · okres_maly · klinika_nazwa” (pola). Część tekstowa: mail-raport.txt.
+     Ten sam mail dla raportu miesięcznego, kwartalnego i rocznego (pole rodzaj). Wiersze data-opc: puste pole = generator usuwa cały wiersz. -->
 <style type="text/css">:root{{color-scheme:light;supported-color-schemes:light}}a[x-apple-data-detectors],u + .body .adr a{{color:inherit !important;text-decoration:none !important}}u + .body .gm-s{{background:#000 !important;mix-blend-mode:screen !important}}u + .body .gm-d{{background:#000 !important;mix-blend-mode:difference !important}}@media only screen and (max-width:520px){{.px{{padding-left:22px !important;padding-right:22px !important}}.kp{{padding-left:18px !important;padding-right:18px !important}}.h1{{font-size:24px !important}}.kw{{font-size:50px !important}}}}@media only screen and (max-width:380px){{.px{{padding-left:16px !important;padding-right:16px !important}}.sk{{width:15px !important;height:15px !important}}.sl{{font-size:11.5px !important}}.sg{{padding-right:5px !important}}}}</style>
 </head><body bgcolor="#FFFFFF" class="body" style="margin:0;padding:0;background-color:#FFFFFF;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">W {D["okres_miejscownik"]} do kliniki wróciło {D["szacunek_zl"]} zł — zwrot z abonamentu {D["zwrot_x"]}×.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
@@ -320,7 +328,9 @@ def mail():
 '''.replace("{tresc}", tresc)
 
 
-TXT = """Raport miesięczny · {{klinika_nazwa}} · {{okres_nazwa}}
+TXT = """{{rodzaj}} · {{klinika_nazwa}} · {{okres_nazwa}}
+
+[jeśli pole niepuste] {{mail_wstep}}
 
 W {{okres_miejscownik}} do kliniki wróciło {{szacunek_zl}} zł.
 Zwrot z abonamentu: {{zwrot_x}}×
@@ -332,6 +342,8 @@ Na plus dla kliniki: {{na_plus_zl}} zł
 [pakiet bez czatu] {{obecnosc_nie}} pacjentów odwołało wizytę z wyprzedzeniem, a terminy wróciły do grafiku.
 
 Pełny raport jest w załączniku: {{nazwa_pdf}}
+
+[jeśli pole niepuste] {{mail_zakonczenie}}
 
 Zadzwonię do Państwa {{termin_rozmowy}}, żeby omówić raport.
 

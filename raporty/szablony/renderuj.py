@@ -4,12 +4,29 @@ Wynik: wydruk/<raport>[-slabszy]-<pakiet>.pdf, wydruk/png/<to samo>-s<N>.png, wy
 Kontrola: wejście na stopkę, wyjście poza kartkę, ucięcie, nachodzenie tekstu, wdowy (jedno słowo w ostatnim wierszu),
 pole bez wartości dla pakietu, puste kolumny / karty bez treści, ślady telefonów recepcji, opinii Google i nazw systemów."""
 import sys, pathlib
+from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 
 TU = pathlib.Path(__file__).resolve().parent
 WYJ = TU / "wydruk"; PNG = WYJ / "png"
 PNG.mkdir(parents=True, exist_ok=True)
 PAKIETY = ["standard", "medium", "rozwoj"]
+WSTEP = "Dzień dobry, przesyłam raport za listopad. W tym miesiącu najwięcej wizyt wróciło dzięki czatowi na stronie — szczegóły są w raporcie."
+ZAKONCZENIE = "Od grudnia asystent odpowiada też na pytania o cennik implantów, więc w kolejnym raporcie zobaczą Państwo te rozmowy osobno."
+KONTROLA_MAIL = r"""() => {
+  const wyn = [], W = innerWidth;
+  if (document.documentElement.scrollWidth > W) wyn.push(`szerszy niż ekran: ${document.documentElement.scrollWidth} > ${W}`);
+  const linie = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = tw.nextNode())) { if (!n.nodeValue.trim() || n.parentNode.closest('script,style') || n.parentNode.closest('[style*="display:none"]')) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    for (const r of rg.getClientRects()) { if (r.width > 1) { linie.push({ r, n }); if (r.right > W + .5 || r.left < -.5) wyn.push('poza ekranem: ' + n.nodeValue.trim().slice(0, 30)); } } }
+  for (let a = 0; a < linie.length; a++) for (let b = a + 1; b < linie.length; b++) {
+    const A = linie[a].r, B = linie[b].r, x = Math.min(A.right, B.right) - Math.max(A.left, B.left), y = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top);
+    if (x > 2 && y > Math.min(A.height, B.height) * .35)
+      wyn.push(`NACHODZI „${linie[a].n.nodeValue.trim().slice(0, 25)}” na „${linie[b].n.nodeValue.trim().slice(0, 25)}”`); }
+  document.querySelectorAll('[data-opc]').forEach(e => { if (!e.innerText.trim()) wyn.push('pusty wiersz ' + e.dataset.opc); });
+  return wyn;
+}"""
 nazwy = sys.argv[1:] or ["miesieczny", "kwartalny", "roczny", "mail"]
 
 KONTROLA = r"""() => {
@@ -72,7 +89,10 @@ KONTROLA = r"""() => {
 zadania = []
 for n in nazwy:
     if n == "mail":
-        zadania += [("mail-raport", f"?pakiet={p}", f"mail-{p}") for p in PAKIETY]
+        pola = "&p_mail_wstep=" + quote(WSTEP) + "&p_mail_zakonczenie=" + quote(ZAKONCZENIE)
+        for p in PAKIETY:
+            zadania += [("mail-raport", f"?pakiet={p}", f"mail-{p}"), ("mail-raport", f"?pakiet={p}{pola}", f"mail-pola-{p}")]
+        zadania += [("mail-raport", f"?pakiet=medium&raport={r}", f"mail-{r}-medium") for r in ("kwartalny", "roczny")]
         continue
     zadania += [(n, f"?pakiet={p}", f"{n}-{p}") for p in PAKIETY]
     if n == "miesieczny":
@@ -88,10 +108,16 @@ with sync_playwright() as pw:
         s.on("pageerror", lambda e: bledy.append(str(e)))
         s.goto((TU / f"{plik}.html").as_uri() + q)
         if plik == "mail-raport":
-            s.wait_for_timeout(600)
-            s.screenshot(path=str(PNG / f"{wyj}.png"), full_page=True)
+            s.close()
+            for w in (600, 390):
+                s = b.new_page(viewport={"width": w, "height": 900}, device_scale_factor=2)
+                s.on("pageerror", lambda e: bledy.append(str(e)))
+                s.goto((TU / f"{plik}.html").as_uri() + q)
+                s.wait_for_load_state("networkidle"); s.wait_for_timeout(500)
+                log += [f"{wyj}-{w} {l}" for l in s.evaluate(KONTROLA_MAIL)]
+                s.screenshot(path=str(PNG / f"{wyj}-{w}.png"), full_page=True); s.close()
             log += [f"{wyj}: BŁĄD JS {e}" for e in bledy]
-            s.close(); continue
+            continue
         s.wait_for_function("document.documentElement.dataset.gotowe === '1' && document.fonts.status === 'loaded'")
         for linia in s.evaluate(KONTROLA):
             if "-pola" in wyj and ("pole bez" in linia or "WDOWA" in linia or "zapas" in linia):

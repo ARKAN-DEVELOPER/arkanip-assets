@@ -8,6 +8,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Listopad 2026",
 "okres_maly": "listopad 2026",
 "okres_miejscownik": "listopadzie",
@@ -55,7 +57,8 @@ window.RAPORT_DEMO = {
 "zm3_nazwa": "Obecność potwierdzona SMS-em",
 "zm3_poprz": "Październik: 402",
 "zm3_wartosc": "431",
-"zm3_zmiana": "↑ 29 więcej"
+"zm3_zmiana": "↑ 29 więcej",
+"rodzaj": "RAPORT MIESIĘCZNY"
 },
 "miesieczny:zwykly:medium": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -65,6 +68,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Listopad 2026",
 "okres_maly": "listopad 2026",
 "okres_miejscownik": "listopadzie",
@@ -118,7 +123,8 @@ window.RAPORT_DEMO = {
 "zm3_nazwa": "Nieobecności bez uprzedzenia",
 "zm3_poprz": "Październik: 12",
 "zm3_wartosc": "9",
-"zm3_zmiana": "↓ 3 mniej"
+"zm3_zmiana": "↓ 3 mniej",
+"rodzaj": "RAPORT MIESIĘCZNY"
 },
 "miesieczny:zwykly:rozwoj": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -128,6 +134,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Listopad 2026",
 "okres_maly": "listopad 2026",
 "okres_miejscownik": "listopadzie",
@@ -181,7 +189,8 @@ window.RAPORT_DEMO = {
 "zm3_nazwa": "Nieobecności bez uprzedzenia",
 "zm3_poprz": "Październik: 14",
 "zm3_wartosc": "11",
-"zm3_zmiana": "↓ 3 mniej"
+"zm3_zmiana": "↓ 3 mniej",
+"rodzaj": "RAPORT MIESIĘCZNY"
 },
 "miesieczny:slabszy:standard": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -191,6 +200,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Październik 2026",
 "okres_maly": "październik 2026",
 "okres_miejscownik": "październiku",
@@ -234,7 +245,8 @@ window.RAPORT_DEMO = {
 "_usun": [
 "zm2",
 "zm3"
-]
+],
+"rodzaj": "RAPORT MIESIĘCZNY"
 },
 "miesieczny:slabszy:medium": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -244,6 +256,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Październik 2026",
 "okres_maly": "październik 2026",
 "okres_miejscownik": "październiku",
@@ -296,7 +310,8 @@ window.RAPORT_DEMO = {
 "zm2_zmiana": "↑ 2 więcej",
 "_usun": [
 "zm3"
-]
+],
+"rodzaj": "RAPORT MIESIĘCZNY"
 },
 "miesieczny:slabszy:rozwoj": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -306,6 +321,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Październik 2026",
 "okres_maly": "październik 2026",
 "okres_miejscownik": "październiku",
@@ -358,7 +375,8 @@ window.RAPORT_DEMO = {
 "zm2_zmiana": "↑ 4 więcej",
 "_usun": [
 "zm3"
-]
+],
+"rodzaj": "RAPORT MIESIĘCZNY"
 },
 "kwartalny:zwykly:standard": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -368,6 +386,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "III kwartał 2026",
 "okres_maly": "III kwartał 2026",
 "okres_miejscownik": "III kwartale",
@@ -436,7 +456,9 @@ window.RAPORT_DEMO = {
 "obecnosc_potwierdzone_okresy": "450,479,523",
 "obecnosc_potwierdzone_okresy_etykiety": "lipiec,sierpień,wrzesień",
 "sms_przypomnienia_okresy": "461,491,536",
-"sms_przypomnienia_okresy_etykiety": "lipiec,sierpień,wrzesień"
+"sms_przypomnienia_okresy_etykiety": "lipiec,sierpień,wrzesień",
+"rodzaj": "PRZEGLĄD KWARTALNY",
+"nazwa_pdf": "Przegląd ARKANIP – III kwartał 2026.pdf"
 },
 "kwartalny:zwykly:medium": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -446,6 +468,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "III kwartał 2026",
 "okres_maly": "III kwartał 2026",
 "okres_miejscownik": "III kwartale",
@@ -521,7 +545,9 @@ window.RAPORT_DEMO = {
 "wizyty_umowione_okresy": "46,49,53",
 "wizyty_umowione_okresy_etykiety": "lipiec,sierpień,wrzesień",
 "wiadomosci_wyslane_okresy": "3370,3587,3913",
-"wiadomosci_wyslane_okresy_etykiety": "lipiec,sierpień,wrzesień"
+"wiadomosci_wyslane_okresy_etykiety": "lipiec,sierpień,wrzesień",
+"rodzaj": "PRZEGLĄD KWARTALNY",
+"nazwa_pdf": "Przegląd ARKANIP – III kwartał 2026.pdf"
 },
 "kwartalny:zwykly:rozwoj": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -531,6 +557,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "III kwartał 2026",
 "okres_maly": "III kwartał 2026",
 "okres_miejscownik": "III kwartale",
@@ -608,7 +636,9 @@ window.RAPORT_DEMO = {
 "wizyty_umowione_okresy": "73,78,86",
 "wizyty_umowione_okresy_etykiety": "lipiec,sierpień,wrzesień",
 "wiadomosci_wyslane_okresy": "2980,3172,3460",
-"wiadomosci_wyslane_okresy_etykiety": "lipiec,sierpień,wrzesień"
+"wiadomosci_wyslane_okresy_etykiety": "lipiec,sierpień,wrzesień",
+"rodzaj": "PRZEGLĄD KWARTALNY",
+"nazwa_pdf": "Przegląd ARKANIP – III kwartał 2026.pdf"
 },
 "roczny:zwykly:standard": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -618,6 +648,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Rok współpracy 2026",
 "okres_maly": "rok 2026",
 "okres_miejscownik": "pierwszym roku współpracy",
@@ -686,7 +718,9 @@ window.RAPORT_DEMO = {
 "obecnosc_potwierdzone_okresy": "1162,1394,1569,1685",
 "obecnosc_potwierdzone_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw.",
 "sms_przypomnienia_okresy": "1184,1421,1598,1717",
-"sms_przypomnienia_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw."
+"sms_przypomnienia_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw.",
+"rodzaj": "RAPORT ROCZNY",
+"nazwa_pdf": "Raport roczny ARKANIP – 2026.pdf"
 },
 "roczny:zwykly:medium": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -696,6 +730,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Rok współpracy 2026",
 "okres_maly": "rok 2026",
 "okres_miejscownik": "pierwszym roku współpracy",
@@ -771,7 +807,9 @@ window.RAPORT_DEMO = {
 "wizyty_umowione_okresy": "114,137,154,166",
 "wizyty_umowione_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw.",
 "wiadomosci_wyslane_okresy": "8436,10123,11389,12232",
-"wiadomosci_wyslane_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw."
+"wiadomosci_wyslane_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw.",
+"rodzaj": "RAPORT ROCZNY",
+"nazwa_pdf": "Raport roczny ARKANIP – 2026.pdf"
 },
 "roczny:zwykly:rozwoj": {
 "klinika_nazwa": "Klinika Uśmiech",
@@ -781,6 +819,8 @@ window.RAPORT_DEMO = {
 "opiekun_email": "anna.wzorcowa@arkanip.pl",
 "srednia_wartosc_wizyty": "784",
 "data_konsultacji": "18.12.2025",
+"mail_wstep": "",
+"mail_zakonczenie": "",
 "okres_nazwa": "Rok współpracy 2026",
 "okres_maly": "rok 2026",
 "okres_miejscownik": "pierwszym roku współpracy",
@@ -858,6 +898,8 @@ window.RAPORT_DEMO = {
 "wizyty_umowione_okresy": "204,244,275,295",
 "wizyty_umowione_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw.",
 "wiadomosci_wyslane_okresy": "7422,8906,10020,10762",
-"wiadomosci_wyslane_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw."
+"wiadomosci_wyslane_okresy_etykiety": "I kw.,II kw.,III kw.,IV kw.",
+"rodzaj": "RAPORT ROCZNY",
+"nazwa_pdf": "Raport roczny ARKANIP – 2026.pdf"
 }
 };
