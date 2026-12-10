@@ -10,7 +10,7 @@ Baza = szablon Booking Page (Blue 1:1). Na nią, po `assets/booking.css`, w tej 
 | `potw-b.css` | B „Paragon” — wąska kolumna na środku, wartości do prawej, cena domyka tabelę |
 | `potw-c.css` | C „Pismo” — tabela z pełnymi liniami, etykiety na jasnoszarym polu |
 
-Teksty, kroki, walidacja i kontrakt 4 webhooków bez zmian (`booking.js` nietknięty) — CSS tylko układa istniejące elementy.
+Wersja 2: `narzedzia/teksty_r5.py` zmienia 3 teksty ekranu potwierdzenia w `booking.js` — zdanie „Wizyta zarezerwowana”, wiersz „Nr rezerwacji”, etykieta „Cena” z dopiskiem „płatność na miejscu” (każda podmiana dokładnie raz, inaczej błąd). Poza tym kroki, walidacja i kontrakt 4 webhooków bez zmian.
 
 Podglądy: `podglad/r5{a,b,c}_{blue,nd}.html` (atrapa terminów, bez sieci). Budowa: `sh narzedzia/buduj5.sh <szablon-blue> <dist ND> <zdjęcia ND> <buduj4.py z rundy 4> <wyjście>`.
 

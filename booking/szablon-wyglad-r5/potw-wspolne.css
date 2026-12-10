@@ -31,6 +31,11 @@
 .bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:nth-child(4) > span { order: 4 }
 .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child > div:first-child > * { order: 5 }
 .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child > div:last-child > * { order: 6 }
+/* nr rezerwacji (wiersz dodany w rundzie 5) — pierwszy wiersz tabeli */
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:nth-child(5) > span { order: 0 }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:nth-child(5) > span:last-child { font-variant-numeric: tabular-nums; letter-spacing: .02em }
+/* dopisek pod ceną */
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 p .bk-dopisek { display: block; padding: 0; margin-top: 2px; border: 0; font-size: 12.5px; font-weight: 400 !important; color: #64748b !important; letter-spacing: 0; background: none !important; border-right: 0 !important }
 /* adres (z prośbą o wcześniejsze przyjście) — wiersz na całą szerokość */
 .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:last-child > span { order: 7; grid-column: 1 / -1; font-size: 13.5px; color: #334155; font-weight: 400; border-bottom: 1px solid #e2e8f0 }
 .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:last-child strong { color: #0f172a; font-weight: 600 }

@@ -4,7 +4,7 @@
 .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 :is(div > span, h4, p) { padding: 10px 14px; border-top: 1px solid #e2e8f0 }
 .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child span, .bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div > span:first-child {
   background: #f8fafc; border-right: 1px solid #e2e8f0; color: #475569 }
-.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:nth-child(1) > span { border-top: 0 }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:nth-child(5) > span { border-top: 0 }
 .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:last-child > span { border-bottom: 0; background: #fff }
 .bm-okno:has(.bg-emerald-100) > aside > :not(.logo-kliniki):not(:last-child) { display: none }
 @media (max-width: 520px) { .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 { grid-template-columns: 122px minmax(0, 1fr) }
