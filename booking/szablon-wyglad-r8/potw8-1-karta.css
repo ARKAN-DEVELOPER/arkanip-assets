@@ -1,0 +1,22 @@
+/* Wersja 1 „Karta pokładowa” (odchudzona): karta w kolorze akcentu wypełnia okno — dzień, bardzo duża godzina, usługa i specjalista; QR na odcinku (komputer). */
+.bk8-karta { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--bk-akcent); color: #fff; border-radius: 28px; overflow: hidden; min-height: 300px;
+  box-shadow: 0 30px 56px -36px color-mix(in srgb, var(--bk-akcent-ciemny) 80%, transparent) }
+.bk8-karta-tresc { display: flex; flex-direction: column; justify-content: center; padding: 32px 36px }
+.bk8-karta .bk8-dzien { font-size: 24px; line-height: 1.2; font-weight: 600 }
+.bk8-karta .bk8-godz { margin: 4px 0 20px; font-size: 112px; line-height: .95; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+.bk8-karta .bk8-usluga { font-size: 24px; line-height: 1.25; color: #fff }
+.bk8-karta .bk8-kto { margin-top: 4px; font-size: 18px; color: #fff; font-weight: 400 }
+.bk8-odcinek { display: none }
+@media (min-width: 1024px) {
+  .bk8-karta { grid-template-columns: minmax(0, 1fr) 188px }
+  .bk8-odcinek { display: flex; align-items: center; justify-content: center; padding: 20px 16px; background: color-mix(in srgb, var(--bk-akcent) 86%, black) }
+  .bk8-odcinek .bk7-qr p { color: #fff }
+  .bk8-odcinek .bk7-qr-kod { padding: 14px }
+}
+@media (max-width: 520px) {
+  .bk8-karta { min-height: 340px }
+  .bk8-karta-tresc { padding: 26px 24px }
+  .bk8-karta .bk8-dzien { font-size: 20px }
+  .bk8-karta .bk8-godz { font-size: 84px }
+  .bk8-karta .bk8-usluga { font-size: 21px }
+}

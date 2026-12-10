@@ -1,0 +1,11 @@
+/* Wersja 3 „Zdjęcie i zdanie” (odchudzona): duże zdjęcie usługi, pod nim dzień i godzina jako jedno duże zdanie, usługa — specjalista; QR obok (komputer). */
+.bk8-foto { height: 200px; border-radius: 24px; overflow: hidden; background: #f1f5f9 }
+.bk8-foto img { display: block; width: 100%; height: 100%; object-fit: cover }
+.bk8-nad { margin-top: 24px !important; font-size: 16px; font-weight: 600; color: var(--bk-akcent) }
+.bk8-tryb-zdjecie .bk8-uklad { margin-top: 8px; align-items: end }
+.bk8-zdanie { font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -.035em; color: var(--p-tekst) }
+.bk8-akc { color: var(--bk-akcent) }
+.bk8-tryb-zdjecie .bk8-usluga { margin-top: 16px !important; font-size: 20px; font-weight: 600 }
+.bk8-tryb-zdjecie .bk8-kto { font-weight: 400 }
+@media (min-width: 1024px) { .bk8-tryb-zdjecie .bk7-qr-kod { box-shadow: 0 0 0 1px var(--p-linia) } }
+@media (max-width: 520px) { .bk8-foto { height: 180px } .bk8-zdanie { font-size: 30px } .bk8-tryb-zdjecie .bk8-usluga { font-size: 18px } }
