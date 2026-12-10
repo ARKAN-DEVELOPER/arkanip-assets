@@ -1,0 +1,65 @@
+/* Booking Page — warstwa wspólna rund 4–5 na szablonie Blue 1:1 (ładowana po booking.css): termin, godzina i checkboxy (zaakceptowane w rundzie 4).
+   Wybór terminu i godziny (język W1 „Szkło”) oraz checkboxy (W1). Ekran potwierdzenia — osobny plik wariantu (runda 5).
+   Kolory tylko ze zmiennych palety szablonu (--color-blue-*), więc ten sam plik działa dla Blue i Naturaldens. */
+:root {
+  --r4-akcent: var(--color-blue-600);
+  --r4-gradient: linear-gradient(135deg, var(--color-blue-700) 0%, var(--color-blue-800) 55%, var(--color-blue-900) 100%); /* zapas dla starszych przeglądarek */
+  /* kolor marki przyciemniany tylko tyle, ile trzeba: ciemna marka (ND) zostaje sobą, jasna (Blue) schodzi do kontrastu bieli ≥ 4,5:1 */
+  --r4-gradient: linear-gradient(135deg, oklch(from var(--color-blue-600) min(l, .63) c h) 0%, oklch(from var(--color-blue-600) min(l, .545) c h) 50%, oklch(from var(--color-blue-600) min(l, .46) c h) 100%);
+  --r4-cien-kafel: inset 0 1px 0 #fff, inset 0 0 0 1px color-mix(in srgb, var(--color-blue-600) 14%, transparent), 0 1px 2px rgb(16 40 110 / .06), 0 4px 10px -6px rgb(16 40 110 / .22);
+  --r4-cien-wybor: inset 0 1px 0 rgb(255 255 255 / .28), 0 10px 22px -10px color-mix(in srgb, var(--color-blue-800) 85%, transparent);
+  --r4-krzywa: cubic-bezier(.3, 1.22, .42, 1);
+}
+
+/* ——— wybór terminu: dni jako białe kafelki ——— */
+button.num-kal:not(:disabled):not(.bg-blue-600) {
+  background: linear-gradient(180deg, #fff, #fbfcff) !important; border-color: transparent !important;
+  box-shadow: var(--r4-cien-kafel); color: #0f172a;
+  transition: transform .18s var(--r4-krzywa), box-shadow .18s ease, background .18s ease;
+}
+button.num-kal:not(:disabled):not(.bg-blue-600):hover {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-blue-600) 55%, transparent), 0 6px 14px -8px rgb(16 40 110 / .3); transform: translateY(-1px);
+}
+button.num-kal.bg-blue-600 {
+  background: var(--r4-gradient) !important; box-shadow: var(--r4-cien-wybor) !important; border-radius: 14px !important;
+  animation: r4-wybor .32s var(--r4-krzywa);
+}
+/* dni bez terminów i nazwy dni tygodnia: czytelne (≥ 4,5:1), ale bez kafla — klikalne są tylko dni na kafelkach */
+button.num-kal:disabled, .bm-okno .text-slate-300[title] { opacity: 1; color: #6b7588 !important; font-weight: 500 !important; background: transparent !important; box-shadow: none !important }
+.bm-okno .text-\[10px\].tracking-wider.py-2 { color: #64748b !important }
+
+/* ——— godziny: kafelki, wybrana z gradientem marki ——— */
+button.num-godz { border-color: transparent !important; background: #fff !important; box-shadow: var(--r4-cien-kafel); color: #0f172a !important;
+  transition: transform .18s var(--r4-krzywa), box-shadow .18s ease }
+button.num-godz:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-blue-600) 55%, transparent), 0 8px 16px -10px rgb(16 40 110 / .35) !important; transform: translateY(-1px) }
+button.num-godz.bg-blue-600, button.num-godz.text-white {
+  background: var(--r4-gradient) !important; color: #fff !important; box-shadow: var(--r4-cien-wybor) !important; animation: r4-wybor .32s var(--r4-krzywa) }
+@keyframes r4-wybor { 0% { transform: scale(.94) } 60% { transform: scale(1.03) } 100% { transform: none } }
+
+/* wybrany specjalista nad kalendarzem: cienka obwódka zamiast grubej ramki */
+.bm-okno button.ring-blue-600 { border-color: transparent !important; --tw-ring-shadow: 0 0 #0000 !important;
+  box-shadow: inset 0 0 0 1.5px var(--color-blue-600), 0 8px 18px -12px color-mix(in srgb, var(--color-blue-700) 60%, transparent) !important }
+
+/* ——— checkboxy (W1): własny kwadrat, gradient marki po zaznaczeniu, sprężynka ——— */
+.bm-okno input[type=checkbox], div.z-\[999\] input[type=checkbox] {
+  appearance: none; -webkit-appearance: none; flex: none; width: 22px !important; height: 22px !important; margin: 0; border-radius: 7px !important;
+  background: #fff; box-shadow: inset 0 0 0 1.5px #8a99b4, 0 1px 2px rgb(16 40 110 / .08); cursor: pointer; display: inline-grid; place-content: center;
+  transition: box-shadow .18s ease, background .18s ease, transform .18s var(--r4-krzywa);
+}
+.bm-okno input[type=checkbox]::after {
+  content: ""; width: 12px; height: 12px; transform: scale(0); transition: transform .22s var(--r4-krzywa);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3l2.5 2.4 5.1-5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.bm-okno input[type=checkbox]:hover { box-shadow: inset 0 0 0 1.5px var(--color-blue-600), 0 1px 2px rgb(16 40 110 / .08) }
+.bm-okno input[type=checkbox]:checked { background: var(--r4-gradient); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 4px 10px -4px color-mix(in srgb, var(--color-blue-700) 70%, transparent) }
+.bm-okno input[type=checkbox]:checked::after { transform: scale(1) }
+.bm-okno input[type=checkbox]:active { transform: scale(.9) }
+.bm-okno input[type=checkbox]:focus-visible { outline: 2px solid var(--color-blue-600); outline-offset: 2px }
+.bm-okno input[type=checkbox].outline-red-300 { outline: 0 !important; box-shadow: inset 0 0 0 2px #dc2626, 0 0 0 4px rgb(220 38 38 / .12) }
+/* „Rezerwuję wizytę dla dziecka” — kafel; po zaznaczeniu w kolorze marki */
+.bm-okno label[for=bm-dziecko] { background: #fff !important; border-color: transparent !important; box-shadow: var(--r4-cien-kafel); border-radius: 14px !important; transition: box-shadow .18s ease, background .18s ease }
+.bm-okno label[for=bm-dziecko]:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-blue-600) 45%, transparent) }
+.bm-okno label[for=bm-dziecko]:has(:checked) { background: var(--color-blue-50) !important; box-shadow: inset 0 0 0 1.5px var(--color-blue-600) }
+
+
+@media (prefers-reduced-motion: reduce) { .bm-okno *, .bm-okno *::after { animation: none !important; transition: none !important } }

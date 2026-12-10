@@ -1,0 +1,11 @@
+/* Wariant C „Pismo”: tabela z pełnymi liniami jak wydruk z systemu, etykiety na jasnoszarym tle; lewa kolumna okna (komputer) tylko logo i adres kliniki. */
+.bm-cialo div:has(> .bg-emerald-100) span.bg-emerald-50 { font-size: 18px; margin-bottom: 14px }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 { grid-template-columns: 186px minmax(0, 1fr); border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #fff }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 :is(div > span, h4, p) { padding: 10px 14px; border-top: 1px solid #e2e8f0 }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child span, .bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div > span:first-child {
+  background: #f8fafc; border-right: 1px solid #e2e8f0; color: #475569 }
+.bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div:nth-child(1) > span { border-top: 0 }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:last-child > span { border-bottom: 0; background: #fff }
+.bm-okno:has(.bg-emerald-100) > aside > :not(.logo-kliniki):not(:last-child) { display: none }
+@media (max-width: 520px) { .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 { grid-template-columns: 122px minmax(0, 1fr) }
+  .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 :is(div > span, h4, p) { padding: 10px 11px } }

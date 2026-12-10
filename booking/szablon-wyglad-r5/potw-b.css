@@ -1,0 +1,11 @@
+/* Wariant B „Paragon”: wąska kolumna na środku, etykieta po lewej, wartość po prawej; cena domyka tabelę; lewa kolumna okna (komputer) tylko logo i adres kliniki. */
+.bm-cialo > div:has(> .bg-emerald-100) { max-width: 440px; margin: 0 auto; padding-top: 8px }
+.bm-cialo div:has(> .bg-emerald-100) span.bg-emerald-50 { text-align: center; margin-bottom: 20px }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 { grid-template-columns: auto minmax(0, 1fr) }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 h4, .bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child p, .bm-cialo div:has(> .bg-emerald-100) .grid.grid-cols-2 > div > span:last-child { text-align: right !important }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child > div:last-child > * { border-top: 1.5px solid #0f172a; font-weight: 700; color: #0f172a }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:first-child > div:last-child > span { font-weight: 600 }
+.bm-cialo div:has(> .bg-emerald-100) > .bg-slate-50 > div:last-child > span { border-bottom: 0; text-align: center; padding-top: 14px; color: #475569 }
+.bm-cialo div:has(> .bg-emerald-100) h3 + p { text-align: center; margin-top: 10px !important }
+.bm-cialo div:has(> .bg-emerald-100) > div.flex-wrap { justify-content: center; margin-top: 18px !important }
+.bm-okno:has(.bg-emerald-100) > aside > :not(.logo-kliniki):not(:last-child) { display: none }
