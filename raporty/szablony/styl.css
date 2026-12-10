@@ -1,0 +1,1055 @@
+/* ARKANIP · raporty · wygląd docelowy (runda 3, 3.12.2026 — wybór Arka po rundzie 2)
+   Okładka ciemna („Noc”: granat, kula ARKANIP ze światłem, szklana karta z metryką), środek jasny w języku arkanip.pl:
+   biel z atmosferą błękitu, białe karty z obrysem błękitu i długim cieniem, nadtytuły zwykłymi literami w błękicie,
+   kluczowe kwoty na błękitnej karcie jak kalkulator na stronie, paski i słupki w gradiencie marki z połyskiem.
+   Ładowany PO raport.css. Uchylone (nie przywracać): szeryf w tytułach, nadtytuły wersalikami w pigułkach (runda 2 A),
+   numerowane rozdziały na marginesie i granatowy pas na każdej stronie (runda 2 B), kula ucięta krawędzią strony (runda 1). */
+
+:root {
+  --noc: #0B1230;
+  --b50: #F3F6FF; --b100: #E6EDFF; --b200: #C9D7FF; --b-jasny: #8FB0FF;
+  --gradient: linear-gradient(180deg, #5B86FF 0%, #1546E0 100%);
+  --gradient-karta: linear-gradient(155deg, #3F6EF7 0%, #1546E0 52%, #0F2E9E 100%);
+  --obrys: rgba(21, 70, 224, .11);
+  --cien: 0 1.2mm 2.4mm rgba(14, 22, 48, .04), 0 6mm 14mm -5mm rgba(21, 46, 120, .17);
+  --cien-niebieski: inset 0 .3mm 0 rgba(255, 255, 255, .32), 0 7mm 16mm -6mm rgba(21, 70, 224, .55);
+  --wyk-tor: #E6EDFF;
+}
+
+body { font-weight: 450; font-size: 10.5pt; color: #262E42; }
+
+/* ——— strona wnętrza: biel z atmosferą błękitu, która gaśnie przed krawędzią ——— */
+.strona { padding: 15mm 17mm 0; background:
+  radial-gradient(130mm 95mm at 100% 0%, rgba(79, 123, 255, .12), rgba(79, 123, 255, 0) 72%),
+  radial-gradient(110mm 80mm at 0% 100%, rgba(79, 123, 255, .07), rgba(79, 123, 255, 0) 72%), #fff; }
+.glowka { border-bottom: 0; padding-bottom: 0; margin-bottom: 7mm; }
+.glowka img { height: 4.6mm; }
+.glowka .meta { background: rgba(255, 255, 255, .85); border: .25mm solid var(--obrys); border-radius: 99mm; padding: 1.6mm 4mm; font-size: 8pt;
+  color: #4A5468; box-shadow: 0 2mm 5mm -2mm rgba(21, 46, 120, .18); }
+
+/* ——— typografia ——— */
+h1.tytul { font-family: "Inter", sans-serif; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+h2 { font-size: 17pt; font-weight: 760; letter-spacing: -.022em; line-height: 1.2; }
+h3 { font-weight: 700; }
+.nadtytul { font-size: 9pt; font-weight: 650; letter-spacing: 0; text-transform: none; color: var(--blekit); }
+.etykieta { font-weight: 700; font-size: 9pt; }
+.lead { font-size: 12.5pt; color: #2B3346; }
+.podpis { font-size: 8.6pt; color: #5A6377; }
+
+/* ——— sekcje = białe karty ——— */
+.tresc { gap: 4.5mm; }
+.sekcja, .krok, .blok, .metryka, .szacunek, .odznaki { flex-shrink: 0; }
+.sekcja { margin-bottom: 0; background: #fff; border: .25mm solid var(--obrys); border-radius: 4.5mm; box-shadow: var(--cien);
+  padding: 5.5mm 6.5mm 6mm; display: flex; flex-direction: column; }
+.sekcja > h2 { margin-top: 2mm; }
+.sekcja > h2 + * { margin-top: 4.5mm; }
+.kreska-g { border-top: 0; }
+
+/* ——— liczby ——— */
+.bohater .liczba { font-size: 72pt; font-weight: 800; letter-spacing: -.045em; }
+.bohater .jedn { font-weight: 700; color: var(--blekit); }
+.srednia .liczba { font-weight: 800; font-size: 34pt; letter-spacing: -.03em; }
+.srednia .jedn { color: var(--blekit); font-weight: 700; }
+.wiersze-bohater .bohater .liczba { font-size: 44pt; }
+.wklad .liczba { font-weight: 800; letter-spacing: -.03em; }
+
+/* ——— kwota szacunku = błękitna karta (jak kalkulator na arkanip.pl): logo, opis, wielka kwota, połysk ——— */
+.szacunek { border: 0; border-radius: 5mm; padding: 13mm 7mm 6.5mm; color: #fff; position: relative; overflow: hidden;
+  background: radial-gradient(70mm 45mm at 100% 0%, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 70%), var(--gradient-karta);
+  box-shadow: var(--cien-niebieski); }
+.szacunek::before { content: ""; position: absolute; left: 7mm; top: 5.6mm; width: 22mm; height: 3.7mm;
+  background: url("zasoby/logo-biale.webp") left center / contain no-repeat; }
+.szacunek::after { content: ""; position: absolute; right: -9mm; top: -9mm; width: 30mm; height: 30mm; border-radius: 50%;
+  background: url("zasoby/kula.webp") center / contain no-repeat; opacity: .95; filter: drop-shadow(0 2mm 3mm rgba(5, 12, 50, .35)); }
+.szacunek .etykieta { color: rgba(255, 255, 255, .86); }
+.szacunek .kwota { color: #fff; font-weight: 800; font-size: 32pt; letter-spacing: -.035em; }
+.szacunek .kto { color: var(--b-jasny); }
+.szacunek .zal { color: rgba(255, 255, 255, .92); }
+.szacunek .zrodlo { color: rgba(255, 255, 255, .72); }
+
+/* ——— tabele: nagłówek na jasnym pasie z zaokrągleniem ——— */
+table { font-size: 9.8pt; }
+th { border-bottom: 0; background: var(--b50); color: #3B4660; padding: 2.2mm 0; font-size: 7.6pt; font-weight: 700; }
+th:first-child { padding-left: 3.5mm; border-radius: 2.4mm 0 0 2.4mm; }
+th:last-child { padding-right: 3.5mm; border-radius: 0 2.4mm 2.4mm 0; }
+td { padding: 2.4mm 0; border-bottom: .2mm solid #E8ECF4; }
+td:first-child { padding-left: 3.5mm; } td:last-child { padding-right: 3.5mm; }
+tbody tr:last-child td { border-bottom: 0; }
+td.l { font-weight: 650; }
+tr.suma td { border-bottom: 0; border-top: .35mm solid var(--atrament); font-weight: 750; padding-top: 3mm; }
+.stan { font-size: 7.4pt; font-weight: 700; letter-spacing: .06em; border-radius: 99mm; padding: .9mm 2.6mm; }
+.stan.dziala { background: var(--b100); color: var(--blekit); }
+.stan.wstrzymany { background: #FBEDE6; color: var(--cegla); }
+.stan.brak { background: #EEF0F5; color: #5A6377; }
+
+/* ——— paski: gradient z połyskiem ——— */
+.pasek { background: var(--b100); box-shadow: inset 0 .25mm .5mm rgba(14, 22, 48, .06); }
+.pasek > i { background: var(--gradient); box-shadow: inset 0 .35mm 0 rgba(255, 255, 255, .38), 0 .6mm 1.4mm rgba(21, 70, 224, .28); }
+
+/* ——— jeden krok = błękitna karta, punkt skupienia ——— */
+.krok { border: 0; border-radius: 5mm; padding: 6.5mm 7.5mm; color: #fff; position: relative; overflow: hidden;
+  background: radial-gradient(90mm 60mm at 100% 0%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 70%), var(--gradient-karta);
+  box-shadow: var(--cien-niebieski); }
+.krok .nadtytul { color: var(--b-jasny); }
+.krok .co { color: #fff; font-weight: 700; font-size: 14pt; padding-right: 22mm; }
+.krok .podpis { color: rgba(255, 255, 255, .8); }
+.krok::after { content: ""; position: absolute; right: 6mm; top: 50%; width: 20mm; height: 20mm; margin-top: -10mm;
+  background: url("zasoby/kula.webp") center / contain no-repeat; filter: drop-shadow(0 2mm 3mm rgba(5, 12, 50, .4)); }
+.blok { background: linear-gradient(180deg, #F6F8FF, #EEF3FF); border: .25mm solid var(--obrys); border-radius: 4.5mm; }
+
+.zastrzezenia { border-top: .2mm solid #E3E8F2; padding-top: 4mm !important; font-size: 8.2pt; }
+.stopka { border-top: .2mm solid #E3E8F2; }
+
+/* metryka we wnętrzu (karta) */
+.metryka { background: #fff; border: .25mm solid var(--obrys); border-radius: 4.5mm; box-shadow: var(--cien); padding: 5.5mm 6.5mm; font-size: 9.8pt; row-gap: 2.4mm; }
+.metryka dd { font-weight: 600; }
+.sekcja .metryka { box-shadow: none; background: var(--b50); }
+
+/* ——— Tarcza Rozwoju: odznaki jako płytki, zdobyta w gradiencie z połyskiem ——— */
+.odznaka { border-radius: 4.5mm; border: .25mm solid var(--obrys); background: #fff; box-shadow: 0 3mm 7mm -4mm rgba(21, 46, 120, .18); min-height: 34mm; }
+.odznaka .poz { font-family: "Inter", sans-serif; font-weight: 800; letter-spacing: -.03em; }
+.odznaka.zdobyta { border: 0; background: radial-gradient(30mm 20mm at 100% 0%, rgba(255,255,255,.28), rgba(255,255,255,0) 70%), var(--gradient-karta); box-shadow: var(--cien-niebieski); }
+.odznaka.zdobyta .poz, .odznaka.zdobyta .co, .odznaka.zdobyta .prog { color: #fff; }
+.odznaka.nastepna { border: .5mm solid var(--blekit); }
+
+/* ——— karta liczb na stronie 2 raportu miesięcznego ——— */
+.bohater-sekcja .siatka-2 { align-items: stretch; }
+.bohater-sekcja .srednia { padding: 5mm 0 0 2mm !important; }
+
+/* ——— okładka „Noc”: granat, światło za kulą gaśnie przed krawędzią, szklana karta metryki ——— */
+.okladka { padding: 0; background: var(--noc);
+  background-image: radial-gradient(150mm 120mm at 74% 70%, rgba(43, 98, 255, .36), rgba(43, 98, 255, 0) 68%),
+    radial-gradient(90mm 70mm at 0% 0%, rgba(79, 123, 255, .16), rgba(79, 123, 255, 0) 70%); color: #fff; }
+.okladka::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image: radial-gradient(.35mm .35mm at 12% 18%, #fff, transparent), radial-gradient(.3mm .3mm at 31% 9%, #fff, transparent),
+    radial-gradient(.25mm .25mm at 54% 22%, #fff, transparent), radial-gradient(.35mm .35mm at 83% 12%, #fff, transparent),
+    radial-gradient(.25mm .25mm at 92% 34%, #fff, transparent), radial-gradient(.3mm .3mm at 8% 46%, #fff, transparent),
+    radial-gradient(.25mm .25mm at 40% 41%, #fff, transparent), radial-gradient(.3mm .3mm at 68% 31%, #fff, transparent); }
+.okladka .logo-duze { content: url("zasoby/logo-biale.webp"); height: 7mm; }
+.okladka .nadtytul { color: var(--b-jasny); }
+.okladka h1.tytul { color: #fff; font-size: 42pt !important; }
+.okladka h1.tytul > span:last-of-type { color: var(--b-jasny); }
+.okladka .lead { color: rgba(255, 255, 255, .8); max-width: 92mm !important; }
+.okladka .kula { right: 12mm; top: 120mm; width: 90mm; height: 90mm; }
+.okladka .kula::before { inset: -42%; background: radial-gradient(closest-side, rgba(43, 98, 255, .44), rgba(43, 98, 255, .13) 50%, rgba(43, 98, 255, 0) 100%); }
+.okladka .kula::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: -10%; height: 9%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0)); }
+.okladka .metryka { background: rgba(255, 255, 255, .07); border: .25mm solid rgba(255, 255, 255, .16); border-radius: 5mm; max-width: 112mm;
+  padding: 6mm 7mm; box-shadow: inset 0 .3mm 0 rgba(255, 255, 255, .18), 0 8mm 18mm -8mm rgba(0, 0, 0, .55); }
+.okladka .metryka dt { color: rgba(255, 255, 255, .58); }
+.okladka .metryka dd { color: #fff; }
+.okladka .stopka { border-top-color: rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .6); }
+.okladka .stopka b, .okladka .poufne { color: #fff; }
+.okladka .stopka .nr b { color: #fff; }
+.krok .kontakt { margin-top: 4mm; padding-top: 3.2mm; border-top: .2mm solid rgba(255, 255, 255, .22); font-size: 8.8pt; color: rgba(255, 255, 255, .86); padding-right: 22mm; }
+.krok .kontakt b { color: #fff; font-weight: 650; }
+.krok > .zastrzezenia { display: none; }
+/* poprawki po podglądzie: kula nigdy ucięta krawędzią, tekst nie wchodzi pod kulę */
+.szacunek::after { right: 5.5mm; top: 4.6mm; width: 12mm; height: 12mm; }
+.krok .podpis, .krok .kontakt { padding-right: 26mm; }
+.okladka .metryka { max-width: 128mm; }
+.okladka .kula { top: 100mm; right: 10mm; width: 86mm; height: 86mm; }
+/* karta w karcie (np. kamienie milowe w rocznym) bez drugiej ramy */
+.sekcja .sekcja { background: none; border: 0; box-shadow: none; padding: 0; }
+.sekcja > .list { padding-top: 0 !important; }
+.sekcja:has(> .list) { flex: 1 1 auto; padding: 9mm 10mm; }
+.tresc > .zastrzezenia { padding-top: 3mm !important; font-size: 8pt; }
+
+/* ═══════ RUNDA 4 (3.12.2026, Arek: „krótko — czy ARKANIP na siebie zarabia”) ═══════ */
+/* Wynik: błękitna karta z odpowiedzią na pierwszej stronie treści — ile razy abonament wrócił do kliniki */
+.wynik { flex-shrink: 0; position: relative; overflow: hidden; border-radius: 6mm; padding: 9mm 9mm 7mm; color: #fff;
+  background: radial-gradient(110mm 70mm at 100% 0%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 70%), var(--gradient-karta); box-shadow: var(--cien-niebieski); }
+.wynik::after { content: ""; position: absolute; right: 8mm; top: 8mm; width: 24mm; height: 24mm; background: url("zasoby/kula.webp") center / contain no-repeat;
+  filter: drop-shadow(0 3mm 4mm rgba(5, 12, 50, .4)); }
+.wynik .nadtytul { color: var(--b-jasny); }
+.wynik h2 { color: #fff; font-size: 24pt; font-weight: 800; line-height: 1.12; letter-spacing: -.03em; margin-top: 2.5mm; max-width: 130mm; }
+.wynik .wynik-x { color: #fff; background: rgba(255, 255, 255, .16); border-radius: 2.4mm; padding: 0 2mm; box-shadow: inset 0 .25mm 0 rgba(255, 255, 255, .3); white-space: nowrap; }
+.wynik-lead { color: rgba(255, 255, 255, .86); font-size: 11pt; margin-top: 3mm; max-width: 125mm; }
+.wynik-rzad { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 7mm; border-top: .25mm solid rgba(255, 255, 255, .22); }
+.wynik-rzad > div { padding: 4.5mm 4mm 0 0; }
+.wynik-rzad > div + div { padding-left: 5mm; border-left: .25mm solid rgba(255, 255, 255, .18); }
+.w-et { font-size: 8.6pt; color: rgba(255, 255, 255, .78); font-weight: 600; }
+.w-l { font-size: 21pt; font-weight: 800; letter-spacing: -.03em; margin-top: 1mm; font-feature-settings: var(--cyfry); white-space: nowrap; }
+.w-l i { font-style: normal; font-size: 11pt; font-weight: 700; margin-left: 1mm; opacity: .85; }
+.w-plus .w-l { color: #fff; }
+.wynik-przypis { font-size: 7.8pt; color: rgba(255, 255, 255, .7); margin-top: 4mm; max-width: none; }
+
+/* Bez ARKANIP i z ARKANIP: dwa paski w tej samej skali + źródła */
+.pz { display: grid; gap: 4mm; margin-top: 5mm; }
+.pz-w { display: grid; grid-template-columns: 1fr 44mm; column-gap: 5mm; row-gap: 1.6mm; align-items: center; }
+.pz-et { grid-column: 1 / -1; font-size: 9pt; font-weight: 650; color: var(--atrament); }
+.pz-bar { height: 5mm; border-radius: 2.5mm; background: var(--b50); overflow: hidden; }
+.pz-bar i { display: block; height: 100%; border-radius: 2.5mm; }
+.pz-bar.bez i { background: linear-gradient(180deg, #E9B9A3, #C96B45); box-shadow: inset 0 .35mm 0 rgba(255, 255, 255, .35); }
+.pz-bar.z i { background: var(--gradient); box-shadow: inset 0 .35mm 0 rgba(255, 255, 255, .38), 0 .6mm 1.4mm rgba(21, 70, 224, .28); }
+.pz-kw { font-size: 12pt; font-weight: 800; text-align: right; color: var(--atrament); font-feature-settings: var(--cyfry); white-space: nowrap; }
+.pz-kw.cegla { color: var(--cegla); }
+.pz-zrodla { display: grid; gap: 2.2mm; margin-top: 5mm; padding-top: 4mm; border-top: .2mm solid #E8ECF4; }
+.pz-zr { display: grid; grid-template-columns: 44mm 1fr 30mm; column-gap: 5mm; align-items: center; font-size: 9.4pt; }
+.pz-zr span { color: #3B4660; font-weight: 600; }
+.pz-zr .pasek { height: 2.4mm; }
+.pz-zr b { text-align: right; color: var(--atrament); font-weight: 700; font-feature-settings: var(--cyfry); white-space: nowrap; }
+
+/* Co ARKANIP zrobił: cztery liczby */
+.kpi4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 3.5mm; }
+.kpi { background: var(--b50); border: .25mm solid var(--obrys); border-radius: 4mm; padding: 4.5mm 4mm; }
+.kpi-l { font-size: 22pt; font-weight: 800; letter-spacing: -.035em; color: var(--atrament); line-height: 1; font-feature-settings: var(--cyfry); }
+.kpi-l i { font-style: normal; font-size: 12pt; color: var(--blekit); margin-left: .6mm; }
+.kpi-e { font-size: 8.4pt; color: #4A5468; margin-top: 2mm; line-height: 1.35; }
+
+.moduly-krotko p { margin-top: 2.5mm; font-size: 10pt; max-width: none; }
+.moduly-krotko b { color: var(--atrament); }
+.list-krotki p { font-size: 10.5pt; line-height: 1.6; margin-bottom: 3mm; max-width: none; }
+.list-krotki .podpis-listu { margin-top: 7mm; }
+.list-krotki .linia-podpisu { width: 62mm; border-top: .2mm solid var(--atrament); margin-bottom: 2mm; }
+.list-krotki .kto { font-weight: 700; color: var(--atrament); }
+.cele { list-style: none; counter-reset: cel; display: grid; gap: 3mm; margin-top: 4mm; }
+.cele li { counter-increment: cel; display: grid; grid-template-columns: 10mm 1fr auto; align-items: center; gap: 3mm; padding: 3.5mm 4mm; border-radius: 4mm;
+  background: var(--b50); border: .25mm solid var(--obrys); }
+.cele li::before { content: counter(cel); display: inline-flex; align-items: center; justify-content: center; width: 8mm; height: 8mm; border-radius: 50%;
+  background: var(--gradient); color: #fff; font-weight: 800; font-size: 10pt; box-shadow: inset 0 .3mm 0 rgba(255, 255, 255, .35); }
+.cele li b { color: var(--atrament); font-weight: 700; }
+.cele li span { font-size: 8.6pt; color: #5A6377; white-space: nowrap; }
+.kontakt-k { margin-top: 4mm; font-size: 9pt; color: #4A5468; }
+.kontakt-k b { color: var(--atrament); }
+.krok .co { font-size: 13pt; }
+.wynik { padding: 7.5mm 8.5mm 6mm; }
+.wynik h2 { font-size: 22pt; }
+.wynik-rzad { margin-top: 5.5mm; }
+.moduly-zd b{color:var(--atrament)} .moduly-zd{font-size:8.8pt;max-width:none}
+/* runda 5: skąd wróciły wizyty — bez straty z konsultacji (Arek: tylko bezpieczne dane, to co klient chce zobaczyć) */
+.zr { display: grid; gap: 3mm; margin-top: 4.5mm; }
+.zr-w { display: grid; grid-template-columns: 58mm 22mm 1fr 30mm; column-gap: 4mm; align-items: center; font-size: 9.8pt; }
+.zr-w span { color: var(--atrament); font-weight: 650; }
+.zr-w em { font-style: normal; color: #5A6377; font-size: 9pt; font-feature-settings: var(--cyfry); white-space: nowrap; }
+.zr-w .pasek { height: 3mm; }
+.zr-w b { text-align: right; color: var(--atrament); font-weight: 750; font-feature-settings: var(--cyfry); white-space: nowrap; }
+.zr-w.suma { padding-top: 3mm; border-top: .35mm solid var(--atrament); }
+.zr-w.suma span, .zr-w.suma b { font-weight: 800; }
+.karta-k { flex-shrink: 0; background: #fff; border: .25mm solid var(--obrys); border-radius: 4.5mm; box-shadow: var(--cien); padding: 4.5mm 6.5mm; margin-top: 0; font-size: 9.4pt; }
+.list-krotki{flex:1 1 auto;padding:9mm 10mm}.list-krotki p{font-size:11pt}
+.list-krotki { flex: 0 0 auto; padding: 6.5mm 8mm; }
+.list-krotki p { font-size: 10.5pt; }
+.list-krotki .podpis-listu { margin-top: 4mm; }
+.strona:not(.okladka) .tresc:has(> .zastrzezenia){justify-content:space-between}.strona:not(.okladka) .tresc > .zastrzezenia{margin-top:0!important}
+
+/* ═══════ RUNDA 6 (3.12.2026) — 14 poprawek rady klinik ═══════
+   p2 większe pismo i ciemniejszy szary · p3 strona bez dziur: stały odstęp, wolne miejsce bierze karta .rosnie,
+   karty o różnej wadze (.lekka bez cienia) · p1 bohater „9,9×” · p9 wynik na okładce · p13 opiekun jako karta.
+   UCHYLONE (nie przywracać): rozsuwanie kart po stronie (dziury), kula na niebieskiej karcie, pismo 7,6–8,6 pt w treści. */
+.r6 { --szary: #4A5366; }
+.r6 .tresc { gap: 5mm; justify-content: flex-start !important; }
+.r6 .tresc > .rosnie { flex: 1 0 auto; }
+.r6 .glowka .meta { font-size: 8.6pt; color: #3F475A; }
+.r6 .nadtytul { font-size: 9.6pt; }
+.r6 h2 { font-size: 16.5pt; }
+.r6 .podpis { font-size: 9.6pt; color: #4A5366; }
+.r6 table { font-size: 10.6pt; }
+.r6 th { font-size: 8.4pt; color: #2F3850; }
+.r6 td { padding: 2.6mm 0; }
+.r6 .zm { font-weight: 700; }
+.r6 .zastrzezenia { font-size: 8.6pt; color: #4A5366; padding-top: 3.5mm !important; }
+.r6 .sekcja { padding: 6mm 7mm 6.5mm; }
+.r6 .sekcja.lekka { box-shadow: none; background: rgba(255, 255, 255, .78); border-color: rgba(21, 70, 224, .13); }
+
+/* p1 + p8 + p12: wynik jako bohater */
+.wynik.w6 { display: flex; flex-direction: column; justify-content: space-between; padding: 8mm 9mm 7mm; }
+.wynik.w6::after { display: none; }
+.w6-gora { display: grid; grid-template-columns: auto 1fr; gap: 8mm; align-items: center; }
+.w6-x { display: flex; flex-direction: column; align-items: flex-start; padding-right: 8mm; border-right: .25mm solid rgba(255, 255, 255, .25); }
+.w6-x b { font-size: 76pt; font-weight: 800; letter-spacing: -.05em; line-height: .9; font-feature-settings: var(--cyfry);
+  text-shadow: 0 1mm 4mm rgba(5, 12, 50, .25); }
+.w6-x b i { font-style: normal; font-size: 42pt; font-weight: 700; margin-left: 1mm; color: var(--b-jasny); }
+.w6-x > span { font-size: 10pt; font-weight: 650; color: rgba(255, 255, 255, .86); margin-top: 2.5mm; line-height: 1.3; }
+.w6-txt h2 { font-size: 19pt !important; line-height: 1.2; margin-top: 2mm; max-width: none; color: #fff; font-weight: 750; }
+.wynik.w6 .wynik-rzad { margin-top: 7mm; }
+.wynik.w6 .w-et { font-size: 9.6pt; color: rgba(255, 255, 255, .84); }
+.wynik.w6 .w-l { font-size: 22pt; }
+.w6-dol { display: grid; grid-template-columns: 1fr 64mm; gap: 8mm; align-items: end; margin-top: 6mm; padding-top: 4mm; border-top: .25mm solid rgba(255, 255, 255, .18); }
+.w6-formula { font-size: 10pt; color: rgba(255, 255, 255, .9); max-width: none; line-height: 1.45; }
+.w6-trend-k .w-et { margin-bottom: 1mm; }
+.w6-trend { display: block; width: 100%; height: auto; overflow: visible; font-family: Inter, sans-serif; }
+
+/* p2: liczby i listy większe */
+.r6 .zr-w { font-size: 10.6pt; grid-template-columns: 62mm 22mm 1fr 32mm; }
+.r6 .zr-w em { font-size: 9.8pt; color: #4A5366; }
+.r6 .kpi { padding: 4.5mm 4.2mm; }
+.r6 .kpi-l { font-size: 23pt; }
+.r6 .kpi-e { font-size: 9.4pt; color: #3F475A; line-height: 1.38; }
+.r6 .moduly-zd { font-size: 9.8pt; }
+.r6 .list-krotki p { font-size: 11pt; }
+
+/* p6: jedna sytuacja — cytat w karcie, rośnie i wypełnia stronę */
+.syt { display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;
+  background: radial-gradient(90mm 60mm at 100% 0%, rgba(79, 123, 255, .10), rgba(79, 123, 255, 0) 70%), #fff; }
+.syt::before { content: "„"; position: absolute; right: 7mm; top: -6mm; font: 800 64pt/1 Georgia, serif; color: rgba(21, 70, 224, .10); }
+.syt-kiedy { font-size: 10pt; font-weight: 700; color: var(--atrament); margin-top: 2.5mm; }
+.syt-tresc { font-size: 13.5pt; line-height: 1.5; color: var(--atrament); font-weight: 550; margin: 2.5mm 0 3mm; max-width: 150mm; }
+
+/* p7: kiedy pacjenci piszą i dzwonią */
+.kd-pas { display: flex; height: 6mm; border-radius: 3mm; overflow: hidden; margin-top: 4.5mm; box-shadow: inset 0 .25mm .5mm rgba(14, 22, 48, .06); }
+.kd-pas i { display: block; height: 100%; }
+.kd-pas i + i { border-left: .5mm solid #fff; }
+.kd-pas .g, .kd-leg i.g { background: var(--b100); }
+.kd-pas .w, .kd-leg i.w { background: var(--gradient); }
+.kd-pas .s, .kd-leg i.s { background: linear-gradient(180deg, #2C4FC7, #0F2E9E); }
+.kd-leg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 3.5mm; }
+.kd-leg b { display: block; font-size: 18pt; font-weight: 800; letter-spacing: -.03em; color: var(--atrament); font-feature-settings: var(--cyfry); }
+.kd-leg span { display: flex; align-items: center; gap: 2mm; font-size: 9.6pt; color: #3F475A; }
+.kd-leg span i { width: 3mm; height: 3mm; border-radius: 1mm; flex: none; }
+
+/* p13: opiekun jako podpisana karta */
+.opiekun { flex-shrink: 0; display: grid; grid-template-columns: auto 1fr auto; gap: 5mm; align-items: center; padding: 5mm 6.5mm;
+  background: #fff; border: .25mm solid var(--obrys); border-radius: 4.5mm; box-shadow: var(--cien); }
+.op-av { width: 13mm; height: 13mm; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 12pt;
+  background: var(--gradient-karta); box-shadow: var(--cien-niebieski); }
+.op-kto b { display: block; font-size: 12pt; color: var(--atrament); margin-top: .5mm; }
+.op-kto span { font-size: 9.8pt; color: #3F475A; }
+.op-r { text-align: right; font-size: 10pt; font-weight: 650; color: var(--atrament); }
+.op-r span { display: block; font-size: 9.4pt; font-weight: 500; color: #4A5366; margin-top: 1mm; }
+
+/* p9: wynik na okładce */
+.okl-wynik { display: inline-flex; align-items: center; gap: 4mm; margin-top: 8mm; padding: 3.5mm 6mm 3.5mm 5mm; border-radius: 99mm;
+  background: rgba(255, 255, 255, .08); border: .25mm solid rgba(255, 255, 255, .18);
+  box-shadow: inset 0 .3mm 0 rgba(255, 255, 255, .2), 0 6mm 14mm -6mm rgba(0, 0, 0, .5); }
+.okl-wynik b { font-size: 26pt; font-weight: 800; letter-spacing: -.04em; color: #fff; line-height: 1; font-feature-settings: var(--cyfry); }
+.okl-wynik b i { font-style: normal; color: var(--b-jasny); font-size: 18pt; margin-left: .5mm; }
+.okl-wynik > span { font-size: 9.6pt; line-height: 1.3; color: rgba(255, 255, 255, .8); font-weight: 550; }
+/* runda 6 — dopasowanie do strony */
+.r6 .sekcja { padding: 5.5mm 6.5mm 6mm; }
+.r6 .sekcja > h2 + * { margin-top: 4mm; }
+.r6 td { padding: 2.2mm 0; }
+.wynik.w6 { padding: 7mm 8.5mm 6mm; }
+.wynik.w6 .wynik-rzad { margin-top: 6mm; }
+.wynik.w6 .wynik-rzad > div { padding-top: 4mm; }
+.w6-dol { margin-top: 5mm; padding-top: 3.5mm; grid-template-columns: 1fr 60mm; }
+.w6-x b { font-size: 70pt; }
+.r6 .kpi4 { margin-top: 3mm; }
+.r6 .kpi { padding: 4mm 4mm; }
+.r6 .kpi-l { font-size: 22pt; }
+.opiekun { padding: 4.2mm 6mm; gap: 4.5mm; }
+.op-av { width: 12mm; height: 12mm; font-size: 11pt; }
+.op-kto span { white-space: nowrap; }
+.op-r { max-width: 58mm; }
+.r6 .zastrzezenia { font-size: 8.4pt; padding-top: 3mm !important; }
+.r6 .list-krotki { padding: 5.5mm 7mm; }
+.r6 .list-krotki p { margin-bottom: 2mm; }
+.r6 .list-krotki .podpis-listu { margin-top: 3mm; }
+.syt { min-height: 40mm; }
+.kd-leg b { font-size: 17pt; }
+.r6 .tresc { gap: 4.5mm; }
+.syt-dop { color: #5A6377; font-weight: 500; }
+.syt-tresc { font-size: 12.5pt; margin: 2mm 0 0; }
+.kd-leg > div { display: flex; align-items: baseline; gap: 2.5mm; }
+.kd-leg b { display: inline; font-size: 16pt; }
+.op-r { max-width: 76mm; }
+.r6 td { padding: 2mm 0; }
+.r6 .sekcja.syt { padding: 5mm 6.5mm 5.5mm; min-height: 0; }
+.syt-tresc { font-size: 12pt; line-height: 1.45; }
+.r6 .zastrzezenia { font-size: 8.2pt; line-height: 1.42; }
+.r6 .moduly-zd { margin-top: 2.5mm !important; }
+.kd-leg { grid-template-columns: auto auto auto; justify-content: space-between; }
+.kd-leg span { white-space: nowrap; }
+
+/* ═══════ RUNDA 7 (3.12.2026) — rada klinik, 10 nowych archetypów: wszystkie poprawki wprowadzone ═══════
+   UCHYLONE (nie przywracać): duża kula na okładce (zasłaniała wynik), cudzysłów „ w karcie rozmowy, KPI w 4 wąskich kolumnach
+   (opisy po 4 wiersze), kwadrat legendy za liczbą, trend z etykietami 7,5 pt, abonament tej samej wagi co „na plus”. */
+.wynik.w6 .nadtytul { color: #C9D7FF; }
+.wynik.w6 .w-et { color: rgba(255, 255, 255, .9); }
+.w-abon .w-l { font-size: 17pt !important; font-weight: 650; opacity: .82; }
+.w-plus .w-l { font-size: 25pt !important; }
+.w6-dol { grid-template-columns: 1fr 74mm; align-items: center; }
+.w6-formula { font-size: 9.8pt; line-height: 1.55; }
+.w6-formula b { font-weight: 700; color: #fff; }
+.r6 .kpi4 { grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+.r6 .kpi { display: grid; grid-template-columns: 30mm 1fr; align-items: center; gap: 3mm; padding: 3.6mm 4.5mm; }
+.r6 .kpi-e { margin-top: 0; font-size: 9.6pt; }
+.syt::before { content: none; }
+.kd-leg > div { align-items: center; }
+.kd-leg i { width: 3.2mm; height: 3.2mm; border-radius: 1mm; flex: none; display: inline-block; }
+.kd-leg span i { display: none; }
+.op-r { white-space: nowrap; max-width: none; }
+.r6 .zastrzezenia { font-size: 8.6pt; }
+.okladka .kula { width: 66mm !important; height: 66mm !important; right: 16mm !important; top: 112mm !important; }
+.okl-wynik { padding: 4.5mm 7mm 4.5mm 6mm; gap: 5mm; }
+.okl-wynik b { font-size: 36pt; }
+.okl-wynik b i { font-size: 22pt; }
+.okl-wynik > span { font-size: 10.5pt; }
+.r6 .kpi { grid-template-columns: minmax(20mm, auto) 1fr; gap: 4mm; padding: 3mm 4.5mm; min-height: 0; }
+.r6 .kpi-l { font-size: 21pt; }
+.r6 .kpi-e { font-size: 9.4pt; line-height: 1.32; }
+.r6 .kpi4 { gap: 3mm; margin-top: 2.5mm; }
+.w6-x b { font-size: 64pt; }
+.w6-dol { margin-top: 4mm; padding-top: 3mm; }
+.wynik.w6 .wynik-rzad { margin-top: 5mm; }
+.wynik.w6 .wynik-rzad > div { padding-top: 3mm; }
+.wynik.w6 { padding: 6.5mm 8.5mm 5.5mm; }
+.syt-tresc { font-size: 11.6pt; line-height: 1.42; }
+
+/* ═══════ RUNDA 8 (3.12.2026) — Arek: profesjonalna okładka, kanały (telefony / czat / wysłane wiadomości), rozmowa miesiąca
+   wybrana przez system, opiekun dzwoni sam, wariant „trudny miesiąc”. UCHYLONE (nie przywracać): metryczka na okładce
+   (numer raportu, okres, „przygotowano dla”, współpraca), pigułka wyniku pod leadem, cztery kafle KPI z długimi opisami. ═══════ */
+/* okładka */
+.o8 .wnetrze { display: flex; flex-direction: column; height: 100%; }
+.o8 .kula { right: -14mm !important; top: 22mm !important; width: 92mm !important; height: 92mm !important; opacity: .95; }
+.o8-gora { display: flex; justify-content: space-between; align-items: center; position: relative; }
+.o8-gora span { font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); font-weight: 600; }
+.o8-tytul { margin-top: 78mm; position: relative; }
+.o8-tytul .nadtytul { color: #9DB6FF; letter-spacing: .16em; }
+.o8 h1.tytul { font-size: 46pt !important; line-height: 1.02; margin-top: 5mm; color: #fff; }
+.o8 h1.tytul > span:last-of-type { color: #fff; }
+.o8-okres { margin-top: 3.5mm; font-family: "Source Serif 4", Georgia, serif; font-size: 22pt; font-weight: 500; color: #9DB6FF; letter-spacing: -.01em; }
+.o8-lead { margin-top: 7mm; max-width: 112mm; font-size: 11pt; line-height: 1.55; color: rgba(255,255,255,.74); }
+.o8-wyniki { margin-top: auto; display: grid; grid-template-columns: 1.05fr 1.25fr 1fr; border-top: .3mm solid rgba(255,255,255,.22); position: relative; }
+.o8-wyniki > div { padding: 6mm 5mm 7mm 0; display: flex; flex-direction: column; gap: 2mm; }
+.o8-wyniki > div + div { padding-left: 6mm; border-left: .3mm solid rgba(255,255,255,.14); }
+.o8-wyniki b { font-size: 30pt; font-weight: 700; letter-spacing: -.03em; color: #fff; line-height: 1; white-space: nowrap; }
+.o8-wyniki b i { font-style: normal; font-size: 15pt; font-weight: 600; color: #9DB6FF; letter-spacing: 0; }
+.o8-wyniki span { font-size: 9.4pt; color: rgba(255,255,255,.68); }
+.o8-dol { display: flex; justify-content: space-between; padding: 4.5mm 0 9mm; border-top: .3mm solid rgba(255,255,255,.14); font-size: 8.6pt; color: rgba(255,255,255,.55); position: relative; }
+.o8-dol b { color: #fff; font-weight: 600; }
+/* kanały */
+.k8 h2 { margin-bottom: 1mm; }
+.k8-karty { display: grid; grid-template-columns: 1fr 1fr 1.18fr; gap: 3.5mm; margin-top: 5mm; }
+.k8-k { border-radius: 4.5mm; padding: 5mm 5mm 4.5mm; background: linear-gradient(180deg, #F7F9FF, #F1F5FF); box-shadow: inset 0 0 0 .25mm rgba(21,70,224,.10); display: flex; flex-direction: column; }
+.k8-et { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1546E0; }
+.k8-l { margin-top: 3mm; font-size: 27pt; font-weight: 750; letter-spacing: -.03em; line-height: 1; color: var(--atrament); }
+.k8-op { margin-top: 1.8mm; font-size: 9.4pt; line-height: 1.35; color: #4A5366; min-height: 2.7em; }
+.k8-pas { margin-top: auto; height: 2.4mm; border-radius: 2mm; background: #D9E2FB; overflow: hidden; display: flex; }
+.k8-pas > i { display: block; height: 100%; background: #1546E0; }
+.k8-sms > i:nth-child(2) { background: #4F7BFF; } .k8-sms > i:nth-child(3) { background: #8FAEFF; } .k8-sms > i:nth-child(4) { background: #BFD0FF; }
+.k8-pod { margin-top: 2.6mm; display: flex; flex-wrap: wrap; gap: 1.2mm 4mm; font-size: 8.8pt; color: #4A5366; }
+.k8-pod i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: .8mm; margin-right: 1.4mm; vertical-align: -.2mm; }
+.k8-pod i.a { background: #1546E0; } .k8-pod i.r { background: #D9E2FB; }
+.k8-pod b { color: var(--atrament); font-weight: 700; margin-right: .8mm; }
+.k8-pod1 { margin-top: auto; line-height: 1.5; }
+.k8-pod1 span [data-p] { font-weight: 700; color: var(--atrament); }
+.k8-leg { list-style: none; margin: 2.6mm 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8mm 3mm; font-size: 8.4pt; color: #4A5366; }
+.k8-leg b { color: var(--atrament); font-weight: 700; }
+.k8-leg li::before { content: ""; display: inline-block; width: 2.2mm; height: 2.2mm; border-radius: .7mm; margin-right: 1.3mm; background: #1546E0; vertical-align: -.1mm; }
+.k8-leg li:nth-child(2)::before { background: #4F7BFF; } .k8-leg li:nth-child(3)::before { background: #8FAEFF; } .k8-leg li:nth-child(4)::before { background: #BFD0FF; }
+.k8-mini { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 5mm; border-top: .3mm solid #E3E8F3; }
+.k8-mini > div { padding: 4mm 3mm 0 0; display: flex; flex-direction: column; gap: 1.2mm; }
+.k8-mini > div + div { padding-left: 4mm; border-left: .3mm solid #E3E8F3; }
+.k8-mini b { font-size: 17pt; font-weight: 750; letter-spacing: -.02em; color: var(--atrament); line-height: 1; }
+.k8-mini b i { font-style: normal; font-size: 10pt; font-weight: 600; color: #4A5366; }
+.k8-mini span { font-size: 8.8pt; line-height: 1.35; color: #4A5366; }
+/* rozmowa miesiąca */
+.r8roz-g { display: grid; grid-template-columns: 1fr 62mm; gap: 7mm; margin-top: 3mm; align-items: start; }
+.r8roz .syt-tresc { font-size: 11.6pt; line-height: 1.5; }
+.r8roz-dl { margin-top: 4mm; display: flex; flex-wrap: wrap; gap: 1.6mm; align-items: center; }
+.r8roz-dl em { font-style: normal; font-size: 8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4A5366; margin-right: 1mm; }
+.r8roz-dl span { font-size: 8.6pt; font-weight: 600; color: #1546E0; background: #EEF3FF; border-radius: 10mm; padding: 1mm 2.8mm; }
+.r8roz-os { list-style: none; margin: 0; padding: 0 0 0 5mm; position: relative; }
+.r8roz-os::before { content: ""; position: absolute; left: 1.2mm; top: 2mm; bottom: 2mm; width: .4mm; background: #C9D6FB; }
+.r8roz-os li { position: relative; padding: 0 0 3.6mm 3mm; display: flex; flex-direction: column; gap: .6mm; }
+.r8roz-os li:last-child { padding-bottom: 0; }
+.r8roz-os li::before { content: ""; position: absolute; left: -5mm; top: 1.1mm; width: 2.8mm; height: 2.8mm; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 .6mm #1546E0; }
+.r8roz-os li:last-child::before { background: #1546E0; }
+.r8roz-os b { font-size: 9.6pt; font-weight: 700; color: var(--atrament); }
+.r8roz-os span { font-size: 9pt; color: #4A5366; }
+/* od początku współpracy */
+.od8 { border-radius: 4.5mm; padding: 5mm 6mm 5.5mm; background: linear-gradient(135deg, #0E1630, #18275A); color: #fff; }
+.od8 .nadtytul { color: #9DB6FF; }
+.od8-r { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; margin-top: 3.5mm; }
+.od8-r > div { display: flex; flex-direction: column; gap: 1.4mm; }
+.od8-r > div + div { padding-left: 5mm; border-left: .3mm solid rgba(255,255,255,.16); }
+.od8-r b { font-size: 20pt; font-weight: 750; letter-spacing: -.025em; line-height: 1; }
+.od8-r b i { font-style: normal; font-size: 11pt; color: #9DB6FF; font-weight: 600; }
+.od8-r span { font-size: 9pt; color: rgba(255,255,255,.7); }
+/* opiekun — dzwoni sam */
+.o8op .op-r { font-size: 10pt; font-weight: 650; color: var(--atrament); }
+.o8op .op-r span { color: #1546E0; font-weight: 700; }
+/* plan (tylko słabszy okres) */
+.plan8 ol { list-style: none; margin: 4mm 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; counter-reset: p8; }
+.plan8 li { counter-increment: p8; border-radius: 4mm; padding: 4mm 4.5mm; background: #F4F7FF; box-shadow: inset 0 0 0 .25mm rgba(21,70,224,.10); display: flex; flex-direction: column; gap: 1.4mm; }
+.plan8 li::before { content: counter(p8, decimal-leading-zero); font-size: 8pt; font-weight: 800; color: #1546E0; letter-spacing: .08em; }
+.plan8 li b { font-size: 10.6pt; color: var(--atrament); }
+.plan8 li span { font-size: 9.4pt; line-height: 1.45; color: #4A5366; }
+/* narastająco zamiast trendu */
+.w8-nar { display: flex; flex-direction: column; gap: 1.5mm; }
+.w8-nar b { font-size: 24pt; font-weight: 750; color: #fff; letter-spacing: -.02em; line-height: 1.05; }
+.w8-nar b i { font-style: normal; font-size: 12pt; color: #C9D7FF; margin-left: 1mm; }
+.w8-nar span { font-size: 9pt; color: rgba(255,255,255,.75); }
+/* r8 poprawki po pierwszym renderze: selektory tylko dla bezpośrednich dzieci (span[data-p] w <b> dziedziczył mały krój) */
+.o8-wyniki span, .od8-r span, .k8-mini span { font-size: inherit; color: inherit; }
+.o8-wyniki > div > span { font-size: 9.4pt; color: rgba(255,255,255,.68); }
+.od8-r > div > span { font-size: 9pt; color: rgba(255,255,255,.7); }
+.k8-mini > div > span { font-size: 8.8pt; line-height: 1.35; color: #4A5366; }
+.o8 .kula { top: 58mm !important; right: -10mm !important; width: 84mm !important; height: 84mm !important; }
+.o8-tytul { margin-top: 96mm; }
+.od8-w { margin-top: 5mm; padding-top: 4mm; border-top: .3mm solid rgba(255,255,255,.14); }
+.od8-w > span { font-size: 8.6pt; color: rgba(255,255,255,.66); }
+.od8-w svg { display: block; width: 100%; height: auto; margin-top: 2mm; }
+.k8-k { min-height: 0; }
+.r8roz .syt-tresc { max-width: none; }
+.k8-leg { grid-template-columns: 1fr; gap: .9mm; }
+.w8-nar span { font-size: inherit; color: inherit; }
+.w8-nar > span { font-size: 9pt; color: rgba(255,255,255,.75); }
+.o8op .op-r { white-space: normal; max-width: 62mm; text-align: right; line-height: 1.35; }
+.o8op .op-r span { display: block; margin-top: .8mm; }
+
+/* ═══════ RUNDA 9 (3.12.2026) — Arek: logo z niebieską kropką, „Dokument poufny” zamiast „dla właściciela kliniki”, tytuł i okres
+   jednym krojem (Inter, bez szeryfu i rozstrzelonych wersalików), okładka i strona 2 w nowym układzie, rozmowa bez osi i „dlaczego”,
+   „Co się poprawiło” jako karty, „Od początku współpracy” narastająco we wszystkich raportach. UCHYLONE (nie przywracać): biała
+   kropka logo, szeryf okresu, nadtytuł z rozstrzeleniem, numer raportu na okładce, tabela zmian, blok „Co zmieniamy”. ═══════ */
+/* okładka */
+.o9 .wnetrze { display: flex; flex-direction: column; height: 100%; }
+.o9::before { opacity: .35; }
+.o9 .kula { right: -22mm !important; top: 30mm !important; width: 118mm !important; height: 118mm !important; }
+.o9 .kula::before { inset: -38%; background: radial-gradient(closest-side, rgba(43, 98, 255, .42), rgba(43, 98, 255, .12) 55%, rgba(43, 98, 255, 0) 100%); }
+.o9-gora { display: flex; justify-content: space-between; align-items: center; position: relative; }
+.o9-logo { height: 7.4mm; }
+.o9-gora span { font-size: 8.6pt; color: rgba(255,255,255,.62); font-weight: 500; padding: 1.4mm 3.4mm; border-radius: 10mm; box-shadow: inset 0 0 0 .25mm rgba(255,255,255,.2); }
+.o9-tytul { margin-top: 112mm; position: relative; }
+.o9-typ { display: flex; align-items: center; gap: 3.2mm; font-size: 13pt; font-weight: 500; color: rgba(255,255,255,.8); letter-spacing: -.005em; }
+.o9-typ span:first-child { color: #fff; font-weight: 600; }
+.o9-typ i { width: .35mm; height: 4.4mm; background: rgba(255,255,255,.35); }
+.o9 h1.tytul { font-size: 50pt !important; font-weight: 750; letter-spacing: -.035em; line-height: 1; margin-top: 5mm; color: #fff; }
+.o9 h1.tytul > span:last-of-type { color: #fff; }
+.o9-lead { margin-top: 6mm; max-width: 118mm; font-size: 11.5pt; line-height: 1.55; color: rgba(255,255,255,.72); }
+.o9-wyniki { margin-top: auto; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 3.5mm; position: relative; }
+.o9-k { border-radius: 4.5mm; padding: 5.5mm 5.5mm 5mm; background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.035));
+  box-shadow: inset 0 .25mm 0 rgba(255,255,255,.22), inset 0 0 0 .25mm rgba(255,255,255,.12), 0 6mm 14mm -6mm rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 2.2mm; }
+.o9-k b { font-size: 29pt; font-weight: 700; letter-spacing: -.03em; color: #fff; line-height: 1; white-space: nowrap; }
+.o9-k b span { font-size: inherit; color: inherit; }
+.o9-k b i { font-style: normal; font-size: 14pt; font-weight: 600; color: #9DB6FF; letter-spacing: 0; }
+.o9-k > span { font-size: 9.6pt; color: rgba(255,255,255,.7); }
+.o9-dol { display: flex; justify-content: space-between; padding: 6mm 0 9mm; font-size: 9pt; color: rgba(255,255,255,.6); position: relative; }
+.o9-dol b { color: #fff; font-weight: 600; }
+/* strona 2: wynik jak rachunek */
+.w9 { flex-shrink: 0; display: grid; grid-template-columns: 62mm 1fr; border-radius: 6mm; overflow: hidden; color: #fff;
+  background: radial-gradient(90mm 60mm at 0% 0%, rgba(255,255,255,.2), rgba(255,255,255,0) 70%), var(--gradient-karta); box-shadow: var(--cien-niebieski); }
+.w9-l { padding: 7mm 6mm 6mm 8mm; display: flex; flex-direction: column; gap: 3mm; border-right: .3mm solid rgba(255,255,255,.18); }
+.w9-l .nadtytul { color: #C9D7FF; }
+.w9-x { display: flex; flex-direction: column; gap: 1mm; }
+.w9-x b { font-size: 66pt; font-weight: 800; letter-spacing: -.05em; line-height: .95; }
+.w9-x b span { font-size: inherit; }
+.w9-x b i { font-style: normal; font-size: 30pt; color: #C9D7FF; margin-left: 1mm; }
+.w9-x > span { font-size: 10.5pt; color: rgba(255,255,255,.88); font-weight: 550; }
+.w9-l .w6-trend-k { margin-top: auto; }
+.w9-l .w6-trend-k .w-et { font-size: 8.8pt; color: rgba(255,255,255,.8); }
+.w9-p { padding: 7mm 8mm 6mm 7mm; display: flex; flex-direction: column; }
+.w9-p h2 { color: #fff; font-size: 21pt; font-weight: 780; letter-spacing: -.028em; line-height: 1.15; max-width: none; }
+.w9-rach { margin-top: 5.5mm; display: flex; flex-direction: column; }
+.w9-rach > div { display: flex; justify-content: space-between; align-items: baseline; padding: 3mm 0; border-top: .3mm solid rgba(255,255,255,.18); }
+.w9-rach > div > span { font-size: 10.4pt; color: rgba(255,255,255,.88); }
+.w9-rach b { font-size: 17pt; font-weight: 720; letter-spacing: -.02em; white-space: nowrap; }
+.w9-rach b span { font-size: inherit; color: inherit; }
+.w9-rach b i { font-style: normal; font-size: 10.5pt; font-weight: 600; color: #C9D7FF; }
+.w9-rach .abon b { color: rgba(255,255,255,.78); font-weight: 600; }
+.w9-rach .suma { border-top: .5mm solid rgba(255,255,255,.55); padding-top: 3.4mm; }
+.w9-rach .suma > span { color: #fff; font-weight: 650; }
+.w9-rach .suma b { font-size: 25pt; font-weight: 800; }
+.w9-jak { margin-top: auto; padding-top: 4mm; font-size: 8.8pt; line-height: 1.45; color: rgba(255,255,255,.78); }
+.w9-jak b { color: #fff; }
+.w9-nar { margin-top: auto; display: flex; flex-direction: column; gap: 1.2mm; padding-top: 3mm; border-top: .3mm solid rgba(255,255,255,.18); }
+.w9-nar > span { font-size: 9pt; color: rgba(255,255,255,.82); }
+.w9-nar b { font-size: 26pt; font-weight: 760; letter-spacing: -.02em; line-height: 1; }
+.w9-nar b span { font-size: inherit; color: inherit; }
+.w9-nar b i { font-style: normal; font-size: 13pt; color: #C9D7FF; margin-left: .6mm; }
+.w9-nar em { font-style: normal; font-size: 8.8pt; color: rgba(255,255,255,.72); }
+/* skąd + kiedy obok siebie */
+.d9 { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
+.d9 .sekcja { padding: 5.5mm 6mm 5.5mm; }
+.d9 h2 { font-size: 13.6pt; line-height: 1.22; }
+.z9-lista { display: flex; flex-direction: column; gap: 4mm; margin-top: 5mm; }
+.z9-g { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.z9-g > span { font-size: 9.8pt; font-weight: 600; color: var(--atrament); }
+.z9-g b { font-size: 11pt; font-weight: 750; color: var(--atrament); white-space: nowrap; }
+.z9-w .pasek { margin-top: 1.8mm; height: 2.6mm; }
+.z9-w em { display: block; margin-top: 1.2mm; font-style: normal; font-size: 8.8pt; color: #5A6377; }
+.z9-suma { margin-top: auto; padding-top: 3.5mm; border-top: .3mm solid var(--atrament); display: flex; justify-content: space-between; align-items: baseline; }
+.z9-lista + .z9-suma { margin-top: 4.5mm; }
+.z9-suma span { font-size: 9.8pt; font-weight: 700; color: var(--atrament); }
+.z9-suma b { font-size: 13pt; font-weight: 800; color: var(--atrament); }
+.k9-g { display: grid; grid-template-columns: 36mm 1fr; gap: 5mm; align-items: center; margin-top: 5mm; }
+.k9-d { position: relative; width: 36mm; height: 36mm; }
+.k9-d svg { width: 100%; height: 100%; display: block; }
+.k9-d > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.k9-d b { font-size: 17pt; font-weight: 800; color: var(--atrament); letter-spacing: -.02em; line-height: 1; }
+.k9-d b span { font-size: inherit; color: inherit; }
+.k9-d b i { font-style: normal; font-size: 10pt; color: #1546E0; }
+.k9-d > div > span { font-size: 7.6pt; color: #5A6377; margin-top: .8mm; }
+.k9-leg { display: flex; flex-direction: column; gap: 2.6mm; }
+.k9-leg > div { display: grid; grid-template-columns: 3mm auto 1fr; gap: 2mm; align-items: baseline; font-size: 9.2pt; color: #4A5366; }
+.k9-leg i { width: 2.8mm; height: 2.8mm; border-radius: .8mm; display: block; transform: translateY(.3mm); }
+.k9-leg i.s { background: #1546E0; } .k9-leg i.w { background: #5B86FF; } .k9-leg i.g { background: #DCE5FD; box-shadow: inset 0 0 0 .25mm #C3D1F8; }
+.k9-leg b { font-size: 11pt; font-weight: 750; color: var(--atrament); }
+.k9-pod { margin-top: auto; padding-top: 4mm; font-size: 8.6pt; color: #5A6377; }
+/* rozmowa — sama historia i efekt */
+.r9roz { padding: 6mm 7mm 6mm; }
+.r9-meta { margin-top: 2mm; font-size: 9.4pt; font-weight: 600; color: #4A5366; }
+.r9-tresc { margin-top: 3.5mm; padding-left: 5mm; border-left: .8mm solid #C9D7FF; font-size: 12pt; line-height: 1.5; color: var(--atrament); max-width: none; }
+.r9-efekt { margin-top: 4.5mm; display: flex; align-items: center; gap: 3mm; font-size: 10.4pt; font-weight: 650; color: var(--atrament); }
+.r9-efekt > span:first-child { font-size: 8.4pt; font-weight: 700; color: #fff; background: var(--gradient); border-radius: 10mm; padding: 1mm 3mm; }
+/* co się poprawiło — karty */
+.zm9-r { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-top: 4.5mm; }
+.zm9-r.n2 { grid-template-columns: 1fr 1fr; }
+.zm9-k { border-radius: 4mm; padding: 4.5mm 5mm; background: linear-gradient(180deg, #F7F9FF, #F1F5FF); box-shadow: inset 0 0 0 .25mm rgba(21,70,224,.10); display: flex; flex-direction: column; gap: 1.6mm; }
+.zm9-et { font-size: 9.2pt; font-weight: 600; color: #4A5366; line-height: 1.3; min-height: 2.6em; }
+.zm9-k b { font-size: 24pt; font-weight: 760; letter-spacing: -.03em; color: var(--atrament); line-height: 1; }
+.zm9-k em { align-self: flex-start; font-style: normal; font-size: 8.8pt; font-weight: 700; color: #1546E0; background: #E6EDFF; border-radius: 10mm; padding: .8mm 2.6mm; }
+.zm9-k small { font-size: 8.6pt; color: #6A7387; }
+/* od początku współpracy — narastająco */
+.od9 { flex-shrink: 0; border-radius: 6mm; padding: 7mm 8mm 6.5mm; color: #fff;
+  background: radial-gradient(110mm 70mm at 100% 0%, rgba(79,123,255,.32), rgba(79,123,255,0) 70%), linear-gradient(135deg, #0E1630, #18275A); box-shadow: 0 8mm 18mm -8mm rgba(14,22,48,.55); }
+.od9 .nadtytul { color: #9DB6FF; }
+.od9 h2 { color: #fff; font-size: 22pt; font-weight: 780; letter-spacing: -.03em; margin-top: 2.5mm; max-width: none; }
+.od9 h2 span { color: inherit; }
+.od9-r { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 5.5mm; }
+.od9-r > div { display: flex; flex-direction: column; gap: 1.4mm; }
+.od9-r > div + div { padding-left: 5mm; border-left: .3mm solid rgba(255,255,255,.16); }
+.od9-r b { font-size: 21pt; font-weight: 750; letter-spacing: -.025em; line-height: 1; }
+.od9-r b span { font-size: inherit; color: inherit; }
+.od9-r b i { font-style: normal; font-size: 11pt; color: #9DB6FF; font-weight: 600; }
+.od9-r > div > span { font-size: 9pt; color: rgba(255,255,255,.72); line-height: 1.35; }
+.od9-w { margin-top: 6mm; padding-top: 4.5mm; border-top: .3mm solid rgba(255,255,255,.14); }
+.od9-w > span { font-size: 8.8pt; color: rgba(255,255,255,.7); }
+.od9-w svg { display: block; width: 100%; height: auto; margin-top: 3mm; font-family: Inter, sans-serif; }
+/* r9 poprawki po pierwszym renderze */
+.d9 { flex: 1 1 auto; }
+.d9 .sekcja { height: 100%; }
+.k9-g { grid-template-columns: 34mm 1fr; gap: 4.5mm; }
+.k9-d { width: 34mm; height: 34mm; }
+.k9-leg > div { grid-template-columns: 3mm auto 1fr; white-space: nowrap; }
+.k9-leg > div > span { white-space: normal; }
+.z9-suma b span { font-size: inherit; }
+.zm9 h2 + .zm9-r { margin-top: 4.5mm; }
+/* r9: „Co się poprawiło” obok rozmowy — wiersze */
+.zm9.pion { padding: 5.5mm 6mm; }
+.zm9.pion h2 { font-size: 13.6pt; line-height: 1.22; }
+.zm9.pion .zm9-r { display: flex; flex-direction: column; gap: 0; margin-top: 3.5mm; }
+.zm9-w { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 3mm; align-items: center; padding: 3.2mm 0; border-top: .3mm solid #E3E8F3; }
+.zm9-w:first-child { border-top: 0; padding-top: 1mm; }
+.zm9-w > div { grid-row: 1 / 3; display: flex; flex-direction: column; gap: .8mm; }
+.zm9-w .zm9-et { min-height: 0; font-size: 9.4pt; color: var(--atrament); font-weight: 600; }
+.zm9-w small { font-size: 8.6pt; color: #6A7387; }
+.zm9-w b { font-size: 19pt; font-weight: 760; letter-spacing: -.025em; color: var(--atrament); line-height: 1; text-align: right; }
+.zm9-w em { font-style: normal; font-size: 8.4pt; font-weight: 700; color: #1546E0; justify-self: end; margin-top: 1mm; }
+.zm9.pion .moduly-zd { margin-top: auto; padding-top: 3mm; font-size: 8.6pt; line-height: 1.4; }
+.d9 .r9roz { padding: 5.5mm 6mm; }
+.d9 .r9-tresc { font-size: 11pt; line-height: 1.5; }
+.d9 .r9-efekt { margin-top: auto; padding-top: 4mm; align-items: flex-start; font-size: 9.8pt; line-height: 1.35; }
+.d9 .r9-efekt > span:first-child { flex-shrink: 0; }
+.od9 { flex: 1 1 auto; display: flex; flex-direction: column; }
+.od9-w { margin-top: auto; }
+/* r9 rozkład miejsca: wolne miejsce dzielą karty, treść rozłożona, bez pustych środków */
+.w9 { flex: 1 1 auto; }
+.w9-rach { margin-top: auto; padding-top: 5mm; }
+.w9-p h2 { margin-bottom: 0; }
+.d9 { flex: 1.2 1 auto; }
+.z9-lista { flex: 1; justify-content: space-evenly; }
+.k9 .k9-g { flex: 1; align-content: center; }
+.k9-d { width: 40mm; height: 40mm; } .k9-g { grid-template-columns: 40mm 1fr; }
+.k9-d b { font-size: 20pt; }
+.d9 .r9-tresc { font-size: 12.2pt; line-height: 1.58; margin-top: 4mm; }
+.zm9.pion .zm9-r { flex: 1; justify-content: space-evenly; }
+.od9 { flex: 0 0 auto; }
+.od9-w { margin-top: 6mm; }
+
+/* ═══════ RUNDA 10 (3.12.2026) — Arek: dwie strony w każdym raporcie: 1 = okres, 2 = od początku współpracy („tyle tego, tyle
+   tego”). UCHYLONE (nie przywracać): ciemna okładka jako osobna strona, strony 3–4, list od prezesa (na później). ═══════ */
+.r10 { padding-top: 12mm; }
+.r10 .tresc { gap: 3.6mm; }
+.r10 .sekcja { padding: 4.6mm 5.5mm 4.8mm; }
+.r10 h2 { font-size: 13.4pt; line-height: 1.2; }
+.r10 .nadtytul { font-size: 8.6pt; }
+/* nagłówek strony 1 */
+.n10 { margin-bottom: 4.5mm; }
+.n10-g { display: flex; justify-content: space-between; align-items: center; }
+.n10-g img { height: 4.8mm; }
+.n10-g span { font-size: 8pt; color: #5A6377; padding: 1.2mm 3mm; border-radius: 10mm; box-shadow: inset 0 0 0 .25mm rgba(21,70,224,.16); }
+.n10-t { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; margin-top: 6mm; padding-bottom: 4mm; border-bottom: .3mm solid #E3E8F3; }
+.n10-typ { display: flex; align-items: center; gap: 2.6mm; font-size: 10.5pt; font-weight: 500; color: #4A5366; }
+.n10-typ span:first-child { color: #1546E0; font-weight: 650; }
+.n10-typ i { width: .3mm; height: 3.6mm; background: #C9D3EA; }
+.n10 h1 { font-family: Inter, sans-serif; font-size: 30pt; font-weight: 780; letter-spacing: -.035em; line-height: 1.02; color: var(--atrament); margin-top: 2mm; }
+.n10 h1 span { color: inherit; }
+.n10-kto { font-size: 8.6pt; line-height: 1.5; color: #5A6377; text-align: right; }
+.n10-kto b { color: var(--atrament); font-weight: 650; }
+/* rachunek w wersji zwartej */
+.r10 .w9 { flex: 0 0 auto; grid-template-columns: 56mm 1fr; }
+.r10 .w9-l { padding: 5mm 5mm 4.5mm 6.5mm; gap: 2mm; }
+.r10 .w9-x b { font-size: 52pt; }
+.r10 .w9-x b i { font-size: 24pt; }
+.r10 .w9-p { padding: 5mm 6.5mm 4.5mm 6mm; }
+.r10 .w9-p h2 { font-size: 16pt; }
+.r10 .w9-rach { margin-top: 3mm; padding-top: 0; }
+.r10 .w9-rach > div { padding: 2.1mm 0; }
+.r10 .w9-rach b { font-size: 14pt; }
+.r10 .w9-rach .suma b { font-size: 20pt; }
+.r10 .w9-jak { padding-top: 2.6mm; font-size: 8.2pt; }
+.r10 .w9-nar b { font-size: 22pt; }
+.r10 .w6-trend { max-height: 25mm; }
+/* kanały zwarte */
+.k10-karty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 3.2mm; }
+.k10-k { border-radius: 3.6mm; padding: 3.6mm 4mm; background: linear-gradient(180deg, #F7F9FF, #F1F5FF); box-shadow: inset 0 0 0 .25mm rgba(21,70,224,.10); display: flex; flex-direction: column; gap: 1.6mm; }
+.k10-et { font-size: 8.6pt; font-weight: 650; color: #1546E0; }
+.k10-l { font-size: 22pt; font-weight: 760; letter-spacing: -.03em; line-height: 1; color: var(--atrament); }
+.k10-l span { font-size: inherit; color: inherit; }
+.k10-pas { height: 2mm; border-radius: 2mm; background: #D9E2FB; overflow: hidden; display: flex; margin-top: .8mm; }
+.k10-pas > i { display: block; height: 100%; background: #1546E0; }
+.k10-w > i:nth-child(2) { background: #5B86FF; } .k10-w > i:nth-child(3) { background: #9DB6FF; }
+.k10-pod { font-size: 8.4pt; line-height: 1.4; color: #4A5366; }
+.k10-pod b { color: var(--atrament); font-weight: 700; }
+.k10-pod b span { color: inherit; }
+.k10-mini { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.2mm; }
+.k10-mini > div { padding: 1mm 3mm 0 0; display: flex; flex-direction: column; gap: .8mm; }
+.k10-mini > div + div { padding-left: 3.5mm; border-left: .3mm solid #E3E8F3; }
+.k10-mini b { font-size: 15pt; font-weight: 760; letter-spacing: -.02em; color: var(--atrament); line-height: 1; }
+.k10-mini b span { font-size: inherit; color: inherit; }
+.k10-mini b i { font-style: normal; font-size: 9pt; color: #4A5366; }
+.k10-mini > div > span { font-size: 8.2pt; line-height: 1.3; color: #4A5366; }
+/* skąd + rozmowa */
+.r10 .d9 { flex: 1 1 auto; gap: 3.6mm; }
+.z10-lista { display: flex; flex-direction: column; gap: 2.6mm; margin-top: 3mm; flex: 1; justify-content: space-evenly; }
+.z10-g { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
+.z10-g > span { font-size: 9.2pt; font-weight: 600; color: var(--atrament); }
+.z10-g b { font-size: 10.4pt; font-weight: 750; color: var(--atrament); white-space: nowrap; }
+.z10-g b span { color: inherit; }
+.z10-w .pasek { margin-top: 1.4mm; height: 2.2mm; }
+.z10-w em { display: block; margin-top: .8mm; font-style: normal; font-size: 8.2pt; color: #5A6377; }
+.z10 .z9-suma { padding-top: 2.6mm; margin-top: 3mm; }
+.z10 .z9-suma span { font-size: 9pt; } .z10 .z9-suma b { font-size: 11.5pt; }
+.r10roz .r9-meta { font-size: 8.6pt; margin-top: 1.4mm; }
+.r10roz .r9-tresc { font-size: 10.6pt; line-height: 1.5; margin-top: 2.6mm; padding-left: 4mm; }
+.r10roz .r9-efekt { margin-top: auto; padding-top: 3mm; font-size: 9.4pt; }
+.r10roz .r9-efekt > span:first-child { flex-shrink: 0; }
+/* co się poprawiło — pas */
+.zm10 { padding: 4mm 5.5mm; }
+.zm10-r { display: grid; grid-template-columns: 30mm repeat(3, 1fr); gap: 3mm; align-items: stretch; }
+.zm10-n { display: flex; flex-direction: column; justify-content: center; gap: 1mm; }
+.zm10-n span { font-size: 8.2pt; color: #6A7387; }
+.zm10-k { border-left: .3mm solid #E3E8F3; padding-left: 3.5mm; display: grid; grid-template-columns: 1fr auto; column-gap: 2mm; row-gap: .8mm; align-items: baseline; }
+.zm10-k > span { grid-column: 1 / 3; font-size: 8.6pt; font-weight: 600; color: var(--atrament); line-height: 1.25; }
+.zm10-k b { font-size: 17pt; font-weight: 760; letter-spacing: -.02em; color: var(--atrament); line-height: 1; }
+.zm10-k em { font-style: normal; font-size: 8.2pt; font-weight: 700; color: #1546E0; justify-self: end; }
+.zm10-k small { grid-column: 1 / 3; font-size: 8pt; color: #6A7387; }
+.zm10-d { margin-top: 2.6mm; font-size: 8.4pt; color: #5A6377; }
+/* strona 2 — od początku współpracy */
+.od10 { flex-shrink: 0; border-radius: 6mm; padding: 6mm 7.5mm 5.5mm; color: #fff;
+  background: radial-gradient(110mm 70mm at 100% 0%, rgba(79,123,255,.32), rgba(79,123,255,0) 70%), linear-gradient(135deg, #0E1630, #18275A); box-shadow: 0 8mm 18mm -8mm rgba(14,22,48,.55); }
+.od10 .nadtytul { color: #9DB6FF; }
+.od10 h2 { color: #fff; font-size: 23pt !important; font-weight: 780; letter-spacing: -.03em; margin-top: 2mm; max-width: none; }
+.od10 h2 span { color: inherit; }
+.od10-o { margin-top: 2mm; font-size: 10pt; color: rgba(255,255,255,.75); }
+.od10-w { margin-top: 4.5mm; padding-top: 3.5mm; border-top: .3mm solid rgba(255,255,255,.14); }
+.od10-w > span { font-size: 8.6pt; color: rgba(255,255,255,.7); }
+.od10-w svg { display: block; width: 100%; height: auto; margin-top: 2.5mm; font-family: Inter, sans-serif; }
+.s10 { flex: 1 1 auto; display: flex; flex-direction: column; gap: 3.2mm; justify-content: space-evenly; }
+.s10-gn { font-size: 8.8pt; font-weight: 650; color: #1546E0; margin-bottom: 1.8mm; }
+.s10-r { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.8mm; }
+.s10-k { background: #fff; border-radius: 3.6mm; padding: 3.6mm 4mm; box-shadow: inset 0 0 0 .25mm rgba(21,70,224,.11), 0 3mm 7mm -4mm rgba(21,46,120,.2); display: flex; flex-direction: column; gap: 1.2mm; }
+.s10-k b { font-size: 19pt; font-weight: 770; letter-spacing: -.025em; line-height: 1; color: var(--atrament); white-space: nowrap; }
+.s10-k b span { font-size: inherit; color: inherit; }
+.s10-k b i { font-style: normal; font-size: 10pt; color: #1546E0; font-weight: 650; }
+.s10-k > span { font-size: 8.4pt; line-height: 1.3; color: #4A5366; }
+/* r10: źródła w rachunku, rozmowa + co się poprawiło obok siebie */
+.w10 .w9-rach > div.zr10 { padding: 1.2mm 0 1.2mm 4mm; border-top: 0; }
+.w10 .zr10 > span { font-size: 8.8pt !important; color: rgba(255,255,255,.75) !important; }
+.w10 .zr10 b { font-size: 10.5pt !important; font-weight: 600; color: rgba(255,255,255,.85); }
+.w10 .zr10 b i { font-size: 8.5pt; }
+.w10 .w9-rach > div.abon { margin-top: 1.2mm; }
+.r10 .zm9.pion { padding: 4.6mm 5.5mm; }
+.r10 .zm9.pion h2 { font-size: 11pt; color: #5A6377; font-weight: 600; margin-top: .6mm; }
+.r10 .zm9.pion .zm9-r { margin-top: 1.6mm; }
+.r10 .zm9-w { padding: 2.2mm 0; }
+.r10 .zm9-w b { font-size: 16pt; }
+/* r10: strona 1 mieści się na jednej kartce */
+.r10 { padding-top: 10mm; }
+.r10 .tresc { gap: 3mm; }
+.n10 { margin-bottom: 3mm; }
+.n10-t { margin-top: 4mm; padding-bottom: 3mm; }
+.n10 h1 { font-size: 26pt; }
+.r10 .w9-p h2 { font-size: 14.5pt; }
+.r10 .w9-rach { margin-top: 2mm; }
+.r10 .w9-rach > div { padding: 1.5mm 0; }
+.w10 .w9-rach > div.zr10 { padding: .6mm 0 .6mm 4mm; }
+.r10 .w9-jak { padding-top: 2mm; }
+.r10 .w9-l { gap: 1.5mm; }
+.r10 .w9-x b { font-size: 46pt; }
+.k10-k { padding: 3mm 3.6mm; gap: 1.2mm; }
+.k10-l { font-size: 20pt; }
+.k10-karty { margin-top: 2.6mm; }
+.k10-mini { margin-top: 2.6mm; }
+.r10roz .r9-tresc { font-size: 10pt; line-height: 1.45; }
+.r10 .zm9-w { padding: 1.5mm 0; }
+.r10 .zm9-w b { font-size: 14pt; }
+.r10 .zm9-w .zm9-et { font-size: 8.8pt; }
+.r10 .zm9.pion h2 { font-size: 10pt; }
+/* r11: ciemna okładka wraca jako strona 1, z rzędem danych wstępnych */
+.o11-wstep { position: relative; margin-top: 4mm; padding: 4mm 0 0; border-top: .3mm solid rgba(255,255,255,.16); }
+.o11-et { font-size: 8.6pt; color: #9DB6FF; font-weight: 600; }
+.o11-r { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2.4mm; }
+.o11-r > div { display: flex; flex-direction: column; gap: 1mm; }
+.o11-r > div + div { padding-left: 4.5mm; border-left: .3mm solid rgba(255,255,255,.14); }
+.o11-r b { font-size: 16pt; font-weight: 720; letter-spacing: -.02em; color: #fff; line-height: 1; white-space: nowrap; }
+.o11-r b span { font-size: inherit; color: inherit; }
+.o11-r b i { font-style: normal; font-size: 10pt; color: #9DB6FF; }
+.o11-r > div > span { font-size: 8.6pt; color: rgba(255,255,255,.66); }
+.o9 .o9-wyniki { margin-top: auto; }
+.o9 .o9-tytul { margin-top: 96mm; }
+.o9 .kula { top: 22mm !important; width: 108mm !important; height: 108mm !important; }
+.o9 .kula { top: 34mm !important; width: 100mm !important; height: 100mm !important; right: -20mm !important; }
+.o9-gora { z-index: 2; }
+
+/* ═══════ RUNDA 12 (3.12.2026) — Arek: „wszystko w tym ciemnym, w stylu strony pierwszej — wszystkie raporty, wszystkie strony”.
+   Strony 2–3 w języku okładki: granat z poświatą błękitu, szklane karty (półprzezroczyste tło + insetowy rant, bez blur),
+   jasne pismo, logo z niebieską kropką. UCHYLONE (nie przywracać): jasne strony wnętrza (rundy 3–11). ═══════ */
+.r10 {
+  --atrament: #FFFFFF; --obrys: rgba(255,255,255,.12); --b100: rgba(255,255,255,.10); --wyk-tor: rgba(255,255,255,.10);
+  --szklo: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.03));
+  --szklo-rant: inset 0 .25mm 0 rgba(255,255,255,.18), inset 0 0 0 .25mm rgba(255,255,255,.10);
+  --jasny-2: rgba(255,255,255,.74); --jasny-3: rgba(255,255,255,.58);
+  color: var(--jasny-2);
+  background: radial-gradient(150mm 110mm at 100% 0%, rgba(59,107,245,.30), rgba(59,107,245,0) 70%),
+              radial-gradient(130mm 100mm at 0% 100%, rgba(59,107,245,.16), rgba(59,107,245,0) 72%),
+              linear-gradient(180deg, #0B1230 0%, #0E1838 100%) !important;
+}
+.r10 .glowka img { content: url("zasoby/logo-biale-kropka.webp"); }
+.r10 .glowka .meta { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: var(--jasny-2); box-shadow: none; }
+.r10 .glowka .meta span { color: inherit; }
+.r10 .stopka { border-top-color: rgba(255,255,255,.14); color: var(--jasny-3); }
+.r10 .stopka b, .r10 .poufne, .r10 .stopka .nr b { color: #fff; }
+.r10 .nadtytul { color: #9DB6FF; }
+.r10 h2, .r10 h2 span { color: #fff; }
+/* karty */
+.r10 .sekcja { background: var(--szklo); border: 0; box-shadow: var(--szklo-rant), 0 8mm 18mm -10mm rgba(0,0,0,.55); }
+.r10 .k10-k, .r10 .s10-k { background: rgba(255,255,255,.055); box-shadow: inset 0 .25mm 0 rgba(255,255,255,.14), inset 0 0 0 .25mm rgba(255,255,255,.08); }
+.r10 .k10-et, .r10 .s10-gn { color: #9DB6FF; }
+.r10 .k10-pas, .r10 .pasek { background: rgba(255,255,255,.10); box-shadow: none; }
+.r10 .k10-pas > i { background: #5B86FF; }
+.r10 .k10-w > i:nth-child(1) { background: #5B86FF; } .r10 .k10-w > i:nth-child(2) { background: #8FB0FF; } .r10 .k10-w > i:nth-child(3) { background: #C9D7FF; }
+.r10 .pasek > i { background: linear-gradient(90deg, #3F6EF7, #8FB0FF); box-shadow: 0 0 3mm rgba(91,134,255,.45); }
+.r10 .k10-pod, .r10 .k10-mini > div > span, .r10 .s10-k > span, .r10 .z10-w em, .r10 .r9-meta, .r10 .zm9-w small, .r10 .zm9.pion h2, .r10 .zm10-n span { color: var(--jasny-3) !important; }
+.r10 .k10-mini > div + div, .r10 .zm9-w { border-color: rgba(255,255,255,.12); }
+.r10 .k10-mini b i, .r10 .s10-k b i { color: #9DB6FF; }
+.r10 .z9-suma { border-top-color: rgba(255,255,255,.4); }
+/* rozmowa i zmiany */
+.r10 .r9-tresc { color: rgba(255,255,255,.92); border-left-color: #5B86FF; }
+.r10 .r9-efekt { color: #fff; }
+.r10 .r9-efekt > span:first-child { background: linear-gradient(180deg, #5B86FF, #1546E0); }
+.r10 .zm9-w em, .r10 .zm9-k em { color: #8FB0FF; background: none; }
+/* rachunek — błękitna karta zostaje, z mocniejszą poświatą na granacie */
+.r10 .w9 { box-shadow: inset 0 .3mm 0 rgba(255,255,255,.32), 0 10mm 24mm -8mm rgba(21,70,224,.65); }
+/* od początku — na granacie jaśniejsze szkło z poświatą zamiast ciemnej karty */
+.r10 .od10 { background: radial-gradient(120mm 70mm at 100% 0%, rgba(91,134,255,.34), rgba(91,134,255,0) 70%), linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.035));
+  box-shadow: var(--szklo-rant), 0 10mm 22mm -10mm rgba(0,0,0,.6); }
+.r10 .s10-k b, .r10 .s10-k b span { color: #fff; }
+/* opiekun i zastrzeżenia */
+.r10 .opiekun { background: var(--szklo); border: 0; box-shadow: var(--szklo-rant); }
+.r10 .op-kto span, .r10 .op-r span { color: var(--jasny-3); }
+.r10 .o8op .op-r span { color: #8FB0FF; }
+.r10 .zastrzezenia { border-top-color: rgba(255,255,255,.14); color: var(--jasny-3); }
+.r10 .zastrzezenia b { color: rgba(255,255,255,.88); }
+/* r12: rozmowa bez pustego środka — historia i efekt razem, wyśrodkowane w pionie */
+.r10 .r10roz { justify-content: flex-start; }
+.r10 .r10roz .r9-tresc { font-size: 11.4pt; line-height: 1.55; margin-top: 4mm; flex: 1; display: flex; align-items: center; }
+.r10 .r10roz .r9-efekt { margin-top: 3mm; }
+
+/* ══ r14 (5.12, Arek: „w raporcie miesięcznym mają być dwie strony — zmieść się na nich”) ══
+   Okładka + JEDNA strona treści: wynik, co zrobił ARKANIP, rozmowa miesiąca obok „Co się poprawiło”,
+   opiekun i zastrzeżenia. Uchylone: strona 3 (r13) i strona „Od początku współpracy” (r12). */
+.r14 { padding-top: 9mm; }
+.r14 .tresc { gap: 3mm; justify-content: flex-start; }
+.r14 .sekcja { padding: 4mm 5mm 4.2mm; }
+.r14 h2 { font-size: 12.6pt; }
+.r14 .w9-l { padding: 4.2mm 4.5mm 4mm 6mm; gap: 1.5mm; }
+.r14 .w9-x b { font-size: 46pt; }
+.r14 .w9-x b i { font-size: 22pt; }
+.r14 .w9-p { padding: 4.2mm 6mm 4mm 5.5mm; }
+.r14 .w9-p h2 { font-size: 15pt; }
+.r14 .w9-rach { margin-top: 2mm; }
+.r14 .w9-rach > div { padding: 1.7mm 0; }
+.r14 .w9-rach > div > span { font-size: 9.6pt; }
+.r14 .w9-rach b { font-size: 14.5pt; }
+.r14 .w9-rach .suma { padding-top: 2.2mm; }
+.r14 .w9-rach .suma b { font-size: 21pt; }
+.r14 .w9-jak { padding-top: 2.4mm; font-size: 8.2pt; line-height: 1.38; }
+.r14 .w9-l .w6-trend-k .w-et { font-size: 8.2pt; }
+.r14 .w6-trend { max-height: 20mm; }
+.r14 .k10-karty { margin-top: 2.4mm; gap: 2.6mm; }
+.r14 .k10-k { padding: 2.6mm 3.4mm; gap: 1mm; }
+.r14 .k10-l { font-size: 18pt; }
+.r14 .k10-mini { margin-top: 2.4mm; }
+.r14 .k10-mini b { font-size: 13.5pt; }
+.r14 .d9 { flex: 0 0 auto; gap: 3mm; }
+.r14 .d9 .sekcja { height: auto; padding: 4mm 5mm 4.2mm; }
+.r14 .d9 .r9-tresc { font-size: 10.4pt; line-height: 1.45; margin-top: 2.4mm; }
+.r14 .d9 .r9-efekt { padding-top: 2.6mm; font-size: 9.2pt; }
+.r14 .zm9.pion .zm9-r { margin-top: 2mm; justify-content: flex-start; }
+.r14 .zm9-w { padding: 2mm 0; }
+.r14 .zm9-w b { font-size: 16pt; }
+.r14 .opiekun { padding: 3mm 5mm; gap: 4mm; }
+.r14 .opiekun .op-av { width: 10mm; height: 10mm; font-size: 9pt; }
+.r14 .o8op .op-r { font-size: 9.2pt; }
+.r14 .tresc > .zastrzezenia { padding-top: 2.4mm !important; font-size: 7.6pt; line-height: 1.4; margin-top: auto !important; }
+.r14 .w9-rach > div { padding: 1.05mm 0; }
+.r14 .w9-rach > div.zr10 > span { font-size: 8.8pt; }
+.r14 .w9-rach > div.zr10 b { font-size: 11.5pt; }
+.r14 .w9-rach .suma { padding-top: 1.8mm; }
+.r14 .w9-jak { padding-top: 1.8mm; }
+.r14 .w9-p h2 { font-size: 14pt; }
+.r14 .k10-pod { font-size: 7.9pt; line-height: 1.3; }
+.r14 .k10-mini > div > span { font-size: 7.9pt; line-height: 1.25; }
+.r14 .zm9-w { padding: 1.3mm 0; }
+.r14 .zm9-w:first-child { padding-top: .6mm; }
+.r14 .zm9-w b { font-size: 14.5pt; }
+.r14 .zm9-w small, .r14 .zm9-w em { font-size: 8pt; }
+.r14 .d9 .r9-tresc { font-size: 9.8pt; line-height: 1.42; }
+.r14 .o8op .op-r { max-width: none; white-space: nowrap; }
+.r14 .o8op .op-r span { display: inline; margin: 0 0 0 1mm; }
+.r14 .tresc > .zastrzezenia { columns: 1; font-size: 7.4pt; line-height: 1.38; padding-top: 2mm !important; }
+.r14 .tresc > .zastrzezenia p { margin-bottom: .8mm; }
+.r14 .o8op .op-r { max-width: 70mm; white-space: normal; }
+.r14 .o8op .op-r span { display: block; margin: .6mm 0 0; }
+.r14 .tresc > .zastrzezenia { max-width: none; }
+.r14 .w14-jak { margin-top: 1.5mm; padding-top: 0; font-size: 7.6pt; line-height: 1.35; color: rgba(255,255,255,.78); }
+.r14 .tresc { gap: 2.6mm; }
+.r14 .stopka { padding: 3mm 0 7mm; }
+.r14 { padding-top: 8mm; }
+.r14 .d9 .r9-efekt { padding-top: 2mm; }
+.r14 .k10 h2 { margin-top: .6mm; }
+.r14 .tresc > .zastrzezenia p { max-width: none; }
+.r14 .o8op .op-r { max-width: 82mm; }
+
+/* ═══ Runda 15 (6.12.2026) — raport pod pakiet: rzędy kart i liczb mają tyle kolumn, ile elementów zostało po pakiecie ═══ */
+.k10-karty, .k10-mini, .o11-r, .s10-r { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.k10-pod span[data-mod="chatbot"] + span[data-mod="asystent_tekstowy"]::before { content: " · "; }
+
+/* ═══ Runda 16 (6.12.2026) — poprawki Arka po rundzie 15 ═══
+   1) Karta „Wynik”: nadtytuł czytelny na błękicie (był #9DB6FF — za słaby kontrast).
+   2) Prawa karta „Klinika odzyskała”: rachunek wypełnia kartę, „Abonament” i „Na plus dla kliniki” stoją na dole karty
+      (wcześniej pod sumą zostawało puste miejsce). „Jak liczymy” we wszystkich raportach w lewej karcie.
+   3) Zastrzeżenia na dole strony: tekst wyjustowany, z przenoszeniem wyrazów — równe krawędzie. */
+.r10 .w9-l .nadtytul { color: rgba(255,255,255,.86); }
+.w9 { align-items: stretch; }
+.w9-p { display: flex; flex-direction: column; }
+.w9-p .w9-rach { flex: 1 1 auto; }
+.w10 .w9-p .w9-rach > div.abon, .r14 .w9-p .w9-rach > div.abon { margin-top: auto; }
+.w9-l .w14-jak { margin-top: 1.5mm; padding-top: 0; }
+.zastrzezenia, .zastrzezenia p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+/* R16: zastrzeżenia zawsze w jednej kolumnie na całą szerokość (w dwóch wąskich kolumnach wyjustowany tekst robił „rzeki”). */
+.tresc > .zastrzezenia { columns: 1 !important; column-count: 1 !important; }
+.r6:not(.r14) .tresc > .zastrzezenia { font-size: 7.8pt; line-height: 1.42; }
+.r6:not(.r14) .tresc > .zastrzezenia p { margin-bottom: 1mm; }
+.tresc > .zastrzezenia, .tresc > .zastrzezenia p { max-width: none; }
+/* ═══ Runda 17 (6.12.2026) — poprawki Arka po rundzie 16 ═══
+   Okładka: trzy kafle w połowie między podtytułem a „Przygotowała …” (równe marginesy auto, o9-dol bez górnego odstępu).
+   Strona 2: wiersze podziału („Telefony”, „Wolne terminy…”, „Pacjenci, którzy wrócili”) dzielą wolne miejsce po równo
+   (uchylone: wolna przestrzeń pod ostatnim wierszem). */
+.o9 .o9-wyniki { margin-top: auto; margin-bottom: auto; }
+.o9 .o9-dol { padding-top: 0; }
+.w9-p .w9-rach > div.zr10 { flex: 1 1 0; align-items: center; min-height: 0; }
+.w9-p .w9-rach > div.abon { margin-top: 0; }
+/* R17: podpis pod paskiem karty łamie się tylko między pozycjami („73 po / godzinach” uchylone). */
+.k10-pod .k10-c { white-space: nowrap; }
+
+/* ═══ Runda 18 (9.12.2026) — K2: szablony do końca. Decyzje Arka: miesięczny tylko ten miesiąc (bez trendu zwrotu z 6 miesięcy),
+   bez rozmów głosowych i opinii Google (na razie), zużycie puli: SMS / minuty / wiadomości AI w % i „X z Y”, raport pod pakiet.
+   UCHYLONE (nie przywracać): karta „Telefony odebrane”, rząd czterech małych liczb pod kartami (zastąpiony pulą),
+   „nowych opinii Google”, „godz. pracy asystentów zamiast recepcji”, telefony po godzinach, trend zwrotu w miesięcznym. ═══ */
+.r18 .w9-l { display: flex; flex-direction: column; }
+.r18 .w9-l .w14-jak { margin-top: auto; padding-top: 2.6mm; }
+.r18 .w9-l .w9-trend { margin-top: 2.6mm; }
+.r18 .w9-l:has(.w9-trend) .w14-jak { margin-top: 1.5mm; padding-top: 0; }
+.r18 .k10-k { justify-content: flex-start; }
+.r18 .k10-k .k10-pod { margin-top: auto; padding-top: .6mm; }
+.r18 .k10-k:not(:has(.k10-pas)) .k10-l { margin-bottom: 1.6mm; }
+/* pula: trzy (Standard: dwie) kolumny w karcie „Co ARKANIP zrobił”, oddzielone włosem */
+.p18 { margin-top: 3mm; padding-top: 2.8mm; border-top: .3mm solid rgba(255,255,255,.12); }
+.p18-et { font-size: 8.4pt; font-weight: 650; color: #9DB6FF; }
+.p18-r { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin-top: 2mm; }
+.p18-k { display: flex; flex-direction: column; gap: 1.3mm; padding: 0 4mm; }
+.p18-k:first-child { padding-left: 0; }
+.p18-k:last-child { padding-right: 0; }
+.p18-k + .p18-k { border-left: .3mm solid rgba(255,255,255,.12); }
+.p18-g { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+.p18-g > span { font-size: 9pt; font-weight: 600; color: #fff; }
+.p18-g b { font-size: 15pt; font-weight: 760; letter-spacing: -.02em; color: #fff; line-height: 1; white-space: nowrap; }
+.p18-g b span { color: inherit; font-size: inherit; }
+.p18-g b i { font-style: normal; font-size: 9pt; color: #9DB6FF; margin-left: .3mm; }
+.p18-pas { height: 1.8mm; border-radius: 2mm; background: rgba(255,255,255,.10); overflow: hidden; }
+.p18-pas > i { display: block; height: 100%; border-radius: 2mm; background: linear-gradient(90deg, #3F6EF7, #8FB0FF); }
+.p18-k small { font-size: 8pt; color: rgba(255,255,255,.62); }
+.p18-k small span { color: rgba(255,255,255,.9); font-weight: 650; }
+/* „Co się poprawiło” sam w pasie (pakiet bez czatu — bez rozmowy miesiąca): wiersze obok siebie na całą szerokość */
+.d9.d9-sam { display: block; }
+.d9-sam .zm9 .zm9-r { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin-top: 2.4mm; }
+.d9-sam .zm9-w { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: baseline; column-gap: 2mm;
+  padding: .4mm 4.5mm !important; border-top: 0 !important; }
+.d9-sam .zm9-w:first-child { padding-left: 0 !important; }
+.d9-sam .zm9-w + .zm9-w { border-left: .3mm solid rgba(255,255,255,.12); }
+.d9-sam .zm9-w > div { grid-column: 1 / 3; }
+.d9-sam .zm9-w b { grid-column: 1; margin-top: 1.6mm; }
+.d9-sam .zm9-w em { grid-column: 2; }
+.d9-sam .zm9 h2 { font-size: 10pt; color: rgba(255,255,255,.58); font-weight: 600; margin-top: .6mm; }
+/* r18: wiersze rachunku mają własną wysokość (przy krótkiej lewej karcie zapadały się do zera i nachodziły na siebie) */
+.w9-p .w9-rach > div.zr10 { flex: 1 0 auto; }
+/* r18: wolne miejsce strony rozkłada się równo między bloki; zastrzeżenia stoją na dole */
+.r18 .tresc { justify-content: space-between !important; }
+.r18 .tresc > .zastrzezenia { margin-top: 0 !important; }
+/* r18: krótkie podpisy bez samotnego słowa w drugim wierszu */
+.k10-pod, .s10-k > span, .zm9-et, .p18-g > span, .r9-meta, .k10-et { text-wrap: balance; }
+/* r18: strona 2 mieści się z pulą — zwarty rachunek, pula i nagłówki */
+.r18 .w9-rach > div { padding: .8mm 0 !important; }
+.r18 .w9-rach > div.zr10 { padding: .25mm 0 .25mm 4mm !important; }
+.r18 .w9-rach > div.suma { padding-top: 1.6mm !important; }
+.r18 .w9-p h2 { font-size: 13.5pt; }
+.r18 .k10-karty { margin-top: 2mm; }
+.r18 .p18 { margin-top: 2.6mm; padding-top: 2.2mm; }
+.r18 .p18-r { margin-top: 1.4mm; }
+.r18 .zm9.pion h2 { margin-top: 0; }
+.r18 .o8op .op-r { max-width: 96mm; }
+.r18 .od10 h2 { font-size: 21pt !important; }
+.r18 .od10-w { margin-top: 3.5mm; }
+.r18 .d9 .r9-tresc { font-size: 9.7pt; line-height: 1.42; margin-top: 2mm; }
+.r18 .zm9-w { padding: 1mm 0; }
+.r18 .zm9-w:first-child { padding-top: .4mm; }
+.r18 .opiekun { padding: 2.6mm 5mm; }
+/* r18: pas poziomy — etykieta z lewej, liczba i zmiana z prawej (jak w układzie pionowym) */
+.d9-sam .zm9-w { grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: start; }
+.d9-sam .zm9-w > div { grid-column: 1; grid-row: 1 / 3; }
+.d9-sam .zm9-w b { grid-column: 2; grid-row: 1; margin-top: 0; justify-self: end; }
+.d9-sam .zm9-w em { grid-column: 2; grid-row: 2; justify-self: end; }
+/* r18: gdy wierszy „Co się poprawiło” jest mniej niż trzy, rozkładają się na wysokość karty obok rozmowy */
+.r18 .zm9.pion { display: flex; flex-direction: column; }
+.r18 .zm9.pion .zm9-r { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-around; }
+/* r18: wolne miejsce strony biorą karty „Co ARKANIP zrobił” i pas rozmowy / zmian (nie puste odstępy między blokami);
+   wiersze rachunku nie rozjeżdżają się w pionie */
+.w9-p .w9-rach > div.zr10 { flex: 0 0 auto; }
+.w9-p .w9-rach > div.abon { margin-top: auto !important; }
+.r18 .tresc > .k10, .r18 .tresc > .d9 { flex: 1 1 auto; }
+.r18 .tresc > .k10 { display: flex; flex-direction: column; }
+.r18 .k10 .k10-karty { flex: 1 1 auto; }
+.r18 .d9 { display: grid; grid-template-columns: 1fr 1fr; }
+.r18 .d9.d9-sam { display: flex; }
+.r18 .d9.d9-sam > .zm9 { flex: 1; display: flex; flex-direction: column; }
+.r18 .d9-sam .zm9 .zm9-r { flex: 1 1 auto; align-items: center; }
+.r18 .k10-k .k10-l { font-size: 20pt; }
+/* r18 (po podglądzie): karty nie rosną pustym środkiem — w kwartalnym i rocznym wypełniają je słupki okresów */
+.r18 .tresc > .k10 { flex: 0 0 auto; }
+.r18 .k10 .k10-karty { flex: 0 0 auto; }
+.k18-okresy { display: block; width: 100%; height: auto; margin-top: 2.2mm; font-family: Inter, sans-serif; }
+/* „Co się poprawiło” sam na całą szerokość = tabela: nazwa | poprzednio | teraz | zmiana */
+.d9-sam .zm9 .zm9-r { display: flex !important; flex-direction: column; justify-content: space-around; margin-top: 2mm; }
+.d9-sam .zm9-w { display: grid !important; grid-template-columns: 1fr 42mm 22mm 30mm; grid-template-rows: auto; align-items: baseline;
+  padding: 2.2mm 0 !important; border-left: 0 !important; border-top: .3mm solid rgba(255,255,255,.12) !important; }
+.d9-sam .zm9-w:first-child { border-top: 0 !important; }
+.d9-sam .zm9-w > div { grid-column: 1 / 3; grid-row: 1; display: grid; grid-template-columns: 1fr 42mm; align-items: baseline; }
+.d9-sam .zm9-w > div small { grid-column: 2; margin: 0; }
+.d9-sam .zm9-w b { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
+.d9-sam .zm9-w em { grid-column: 4; grid-row: 1; justify-self: end; }
+/* r18: tabela „Co się poprawiło” (pas poziomy) — komórki w jednej siatce; karta nie rośnie pustym środkiem */
+.r18 .tresc > .d9.d9-sam { flex: 0 0 auto; }
+.d9-sam .zm9-w { grid-template-columns: 1fr 44mm 24mm 30mm !important; padding: 2.4mm 0 !important; }
+.d9-sam .zm9-w > div { display: contents !important; }
+.d9-sam .zm9-w .zm9-et { grid-column: 1; grid-row: 1; font-size: 9.6pt; font-weight: 650; color: #fff; }
+.d9-sam .zm9-w > div small { grid-column: 2; grid-row: 1; font-size: 8.6pt; }
+.d9-sam .zm9-w b { font-size: 15pt !important; }
+.d9-sam .zm9-w em { font-size: 8.8pt; }
+.d9-sam .zm9-w .zm9-et, .d9-sam .zm9-w small { justify-self: start; text-align: left; }
+/* r18: tabela na pełną szerokość karty; karta bierze wolne miejsce strony, wiersze rozłożone równo */
+.r18 .d9-sam .zm9 .zm9-r { align-items: stretch !important; justify-content: space-evenly !important; }
+.r18 .tresc > .d9.d9-sam { flex: 1 1 auto; }

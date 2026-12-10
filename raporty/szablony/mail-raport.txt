@@ -1,0 +1,31 @@
+{{rodzaj}} · {{klinika_nazwa}} · {{okres_nazwa}}
+
+[jeśli pole niepuste] {{mail_wstep}}
+
+W {{okres_miejscownik}} do kliniki wróciło {{szacunek_zl}} zł.
+Zwrot z abonamentu: {{zwrot_x}}×
+Wróciło do kliniki: {{szacunek_zl}} zł
+Abonament ARKANIP (netto): − {{abonament_okres_zl}} zł
+Na plus dla kliniki: {{na_plus_zl}} zł
+
+[pakiet z czatem] Asystenci umówili {{wizyty_umowione}} wizyt, w tym {{wizyty_poza_godzinami}} po godzinach recepcji.
+[pakiet bez czatu] {{obecnosc_nie}} pacjentów odwołało wizytę z wyprzedzeniem, a terminy wróciły do grafiku.
+
+Pełny raport jest w załączniku: {{nazwa_pdf}}
+
+[jeśli pole niepuste] {{mail_zakonczenie}}
+
+Zadzwonię do Państwa {{termin_rozmowy}}, żeby omówić raport.
+
+Z wyrazami szacunku,
+{{opiekun_imie_nazwisko}}
+Opiekun Klienta
+{{opiekun_telefon}}
+{{opiekun_email}}
+
+—
+ARKANIP sp. z o.o. · Wirtualna Recepcja dla Stomatologii
+Al. Wojciecha Korfantego 141B, 40-154 Katowice
+KRS 0001264519 · NIP 9542910915 · REGON 545098913
+Kwoty w raporcie to szacunek, nie gwarancja przychodu.
+arkanip.pl
