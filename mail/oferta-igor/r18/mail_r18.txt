@@ -4,7 +4,7 @@ CO PRZEJMUJE ARKANIP — Recepcja o każdej porze
 
 TELEFONY I WIADOMOŚCI — Odbiera i odpisuje o każdej porze
 Asystent AI ARKANIP odbiera telefony i wiadomości — także w nocy i w weekend. Umawia w wolnych terminach kliniki, a pytania medyczne przekazuje recepcji.
-Asystent AI na żywo (rozmowa testowa w przeglądarce): https://demo.arkanip.pl
+Przetestuj Asystenta AI (rozmowa testowa w przeglądarce): https://demo.arkanip.pl
 
 KALENDARZ — Wizyty same trafiają do kalendarza
 Integrujemy się z programem kliniki, np. FELG Dent czy MyDr.
@@ -43,11 +43,11 @@ Z wyrazami szacunku,
 Igor Plata
 +48 519 393 559
 plataigor@arkanip.pl
-Wizytówka do telefonu: https://arkanip.pl/wizytowka/igor-plata.vcf
+Zapisz kontakt w telefonie: https://arkanip.pl/wizytowka/igor-plata.vcf
 
 Chcieliby Państwo dowiedzieć się więcej?
-Katalog dla klinik: https://arkanip.pl/katalog-kliniki
-O ARKANIP: https://arkanip.pl
+Przejrzyj katalog dla klinik: https://arkanip.pl/katalog-kliniki
+Zobacz ARKANIP: https://arkanip.pl
 
 ARKANIP sp. z o.o. · Wirtualna Recepcja dla Stomatologii · arkanip.pl
 Al. Wojciecha Korfantego 141B, 40-154 Katowice · KRS 0001264519 · NIP 9542910915 · REGON 545098913
