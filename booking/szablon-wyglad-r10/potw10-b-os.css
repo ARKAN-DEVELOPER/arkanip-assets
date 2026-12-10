@@ -1,0 +1,21 @@
+/* Wariant B „Oś”: bez tła — dwie równe połowy (tekst | QR) między dwiema liniami, linia pionowa na środku; tekst ciemny, kolor akcentu tylko w znaku potwierdzenia, linkach i przyciskach.
+   Telefon i dół ekranu: wszystko na jednej środkowej osi. */
+.bk9-osie { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--p-linia); border-bottom: 1px solid var(--p-linia) }
+.bk9-osie .bk9-tresc { padding: 24px; align-items: center; text-align: center }
+.bk9-osie .bk9-usluga { text-wrap: balance }
+/* grupa kafel + podpis: środek kafla bliżej środka strefy (podpis nie ściąga grupy w dół) */
+.bk9-osie .bk9-pole { padding: 24px 0 }
+.bk9-osie .bk9-qr { margin-bottom: 0 }
+.bk9-osie .bk9-kto { color: var(--p-cichy) }
+.bk9-osie .bk9-qr-kafel { box-shadow: none }
+.bk9-tryb-os .bk10-nagl { text-align: center }
+html.bk9-os .bk9-dopiski { text-align: center }
+html.bk9-os .bk-info-tel { text-align: center }
+html.bk9-os .bm-okno:has(.bg-emerald-100) .bm-stopka { justify-content: center }
+html.bk9-os .bm-okno:has(.bg-emerald-100) .bm-stopka > * { margin: 0 auto }
+@media (min-width: 1024px) {
+  .bk9-osie { grid-template-columns: 1fr 1fr }
+  .bk9-osie .bk9-pole { border-left: 1px solid var(--p-linia) }
+  html.bk9-os .bm-okno:has(.bg-emerald-100) .bm-stopka button:last-child { width: 337px; flex: none }   /* szerokość jednej kolumny przycisków */
+}
+@media (max-width: 520px) { .bk9-osie .bk9-tresc { padding: 32px 0 } }

@@ -1,0 +1,10 @@
+/* Wariant A „Karta”: płaszczyzna w ciemnym odcieniu akcentu (biały tekst ≥ 6:1) tylko z dniem, godziną, usługą i specjalistą; QR obok na białym (komputer) — bez paneli w karcie.
+   Na komputerze karta i kolumna QR w tej samej siatce 2 × 1fr z odstępem 16 px co przyciski kalendarza (krawędzie się pokrywają). */
+.bk9-uklad-a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: stretch }
+.bk9-karta { display: flex; background: var(--bk-akcent-ciemny); color: #fff; border-radius: 24px }
+.bk9-karta .bk9-tresc { flex: 1; padding: 24px 32px }
+.bk9-karta .bk9-usluga { text-wrap: balance }
+@media (min-width: 1024px) { .bk9-uklad-a { grid-template-columns: 1fr 1fr } .bk9-uklad-a .bk9-qr { margin-bottom: 0 } }
+@media (max-width: 520px) { .bk9-karta .bk9-tresc { padding: 32px 24px } }
+.bk9-uklad-a .bk9-pole { align-items: flex-start }
+.bk9-karta .bk9-kto { font-weight: 500 }
